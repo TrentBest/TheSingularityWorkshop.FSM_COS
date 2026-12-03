@@ -5,6 +5,32 @@
 
 **Maintainer-only release record.** This ledger documents branch policy and the current observed state; it is not consumer documentation.
 
+## Live Sith activity audit — 2026-12-03 UTC
+
+This is the refreshed live inventory after the FSM_COS Pages implementation commits. Older dated inventories below are historical snapshots.
+
+### Branch activity — newest first
+
+| UTC committer time | Branch | Author / committer | Latest subject | Head SHA |
+|---|---|---|---|---|
+| 2026-12-03 01:35:45 | [development](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development) | The Singularity Workshop / The Singularity Workshop | docs(pages): shape FSM_COS as the Workshop Assembly Hall | [d64190492441bdae5e5677434ad58deba3b80e16](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/d64190492441bdae5e5677434ad58deba3b80e16) |
+| 2026-12-01 22:35:37 | [master](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/master) | github-actions[bot] / github-actions[bot] | chore: refresh Sith policy evidence | [494152c91b6b373dcd4ab18963ac7ac2a9b9809c](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/494152c91b6b373dcd4ab18963ac7ac2a9b9809c) |
+| 2026-11-16 05:49:11 | [fix/markdown-footer-validation](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/fix/markdown-footer-validation) | The Singularity Workshop / The Singularity Workshop | fix: safely quote CiAi evidence summary fields | [1e1b139f13d049835ed02e84f75831d9c88580f5](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/1e1b139f13d049835ed02e84f75831d9c88580f5) |
+| 2026-11-14 09:58:35 | [work/ciai-evidence-hardening](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/work/ciai-evidence-hardening) | The Singularity Workshop / The Singularity Workshop | Fail closed on missing or ambiguous CiAi source runs | [0158272cd516312e41e8ffa6282882325ddde22a](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/0158272cd516312e41e8ffa6282882325ddde22a) |
+| 2026-11-03 21:05:08 | [policy/sith-branch-activity-audit](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/policy/sith-branch-activity-audit) | The Singularity Workshop / The Singularity Workshop | Record live Sith branch activity and verification audit | [26fcd53770efdf01cedad8e9d884e0b3e13b8790](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/26fcd53770efdf01cedad8e9d884e0b3e13b8790) |
+
+### Reconciliation and exact-head evidence
+
+- Live inventory: **five branches** — canonical `development` and `master`, plus three noncanonical refs. Sith policy remains **NON-COMPLIANT** until the owner removes the reviewed extras.
+- `development` vs `master`: development is **318 commits ahead**; master is **35 commits ahead**; merge base is [56ad34dbe4722ba1edf9a4da6a00812eeaa29101](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/56ad34dbe4722ba1edf9a4da6a00812eeaa29101). Master-only history includes workflows, documentation, benchmarks, and source/tests. Preserve and review it; do not merge or replace master as part of this cleanup.
+- Exact current development SHA: [d64190492441bdae5e5677434ad58deba3b80e16](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/d64190492441bdae5e5677434ad58deba3b80e16). Its Pages, Pack and publish, Sith Policy, CiAi commit evidence, benchmark evidence, and CodeQL checks were queued/pending at the time of this snapshot. No passing result is claimed.
+- `policy/sith-branch-activity-audit`: 2 commits ahead / 163 behind development. Its unique additions are an older branch-reporting section and a 2026-11-03 ledger snapshot. The current development `AGENTS.md` already carries the mandatory exact-head reporting requirements, and this ledger now supersedes its stale snapshot. PR [#52](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/52) is closed unmerged. **Ready for owner deletion after a final ref check.**
+- `work/ciai-evidence-hardening`: 2 commits ahead / 163 behind development. Its unique file is `.github/workflows/observe-commit.yml`; the branch pins an older CiAi commit and .NET 8, while development has the newer CiAi contract pin and .NET 10 implementation. Its exact head had successful build/test, public-package-compatibility, source-integration, benchmark and CodeQL checks, with NuGet publication skipped. PR [#53](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/53) is closed unmerged. The current development workflow retains the fail-closed exact-run behavior on a newer contract. **Ready for owner deletion after a final ref check.**
+- `fix/markdown-footer-validation`: 5 commits ahead / 131 behind development. Its unique workflow change uses safe `printf` formatting and is already present in development. Its remaining unique changes move the canonical Workshop footer away from the required end of `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, and `GUILLM.md`; do not port that regression. PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open/draft. Its exact head's build/test, public-package compatibility, source-integration, benchmark and CodeQL checks passed; Sith Policy failed. **Not ready for deletion while the PR remains open.**
+- `master` has no current check runs reported by the queried GitHub endpoints; that is not a pass and its public-package-to-SHA release mapping remains unverified.
+- No branch was deleted, no branch ref was rewritten, master was not changed, no PR was merged, and no NuGet package was published.
+
+
 ## Live Sith activity audit — 2026-11-25 UTC
 
 This is the current FSM_COS branch snapshot, refreshed from live GitHub refs and exact commit metadata. Older snapshots below are historical evidence and must not be read as the current branch state.
