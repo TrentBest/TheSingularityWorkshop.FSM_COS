@@ -25,16 +25,54 @@ jobs:
     name: Verify FSM_COS and Pages artifact
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - name: Check out FSM_COS source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check out MicroBundleDomain development dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: _dependencies/MicroBundleDomain
 
       - name: Install .NET 10
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
           dotnet-version: 10.0.x
 
-      - name: Restore solution
-        run: dotnet restore TheSingularityWorkshop.FSM_COS.sln
+      - name: Build MicroBundleDomain development dependency
+        run: |
+          dotnet restore _dependencies/MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.slnx
+          dotnet build _dependencies/MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.slnx --configuration Release --no-restore
+          mkdir -p _dependencies/nuget
+          dotnet pack _dependencies/MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj --configuration Release --no-build --output _dependencies/nuget
+
+      - name: Configure development dependency feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci
+          cat > .ci/NuGet.Development.config <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="MicroBundleDomainDevelopment" value="$GITHUB_WORKSPACE/_dependencies/nuget" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+            <packageSourceMapping>
+              <packageSource key="MicroBundleDomainDevelopment">
+                <package pattern="TheSingularityWorkshop.MicroBundleDomain" />
+              </packageSource>
+              <packageSource key="nuget.org">
+                <package pattern="*" />
+              </packageSource>
+            </packageSourceMapping>
+          </configuration>
+          EOF
+
+      - name: Restore solution using development dependency
+        run: dotnet restore TheSingularityWorkshop.FSM_COS.sln --configfile .ci/NuGet.Development.config
 
       - name: Build solution
         run: dotnet build TheSingularityWorkshop.FSM_COS.sln --configuration Release --no-restore -p:WorkshopEnableTypedProviderPreparation=true
@@ -47,6 +85,8 @@ jobs:
           test -s docs/site/index.html
           grep -q 'RuntimeAssembly' docs/site/index.html
           grep -q 'not itself a runtime host' docs/site/index.html
+          grep -q 'StoryBuilder' docs/site/index.html
+          grep -q 'FSM_Execution' docs/site/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
