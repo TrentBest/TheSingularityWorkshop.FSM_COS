@@ -161,7 +161,7 @@ public sealed class PlatformMicroBundleSlotIndex
         if (ontology.Any(character =>
                 char.IsWhiteSpace(character) ||
                 char.IsControl(character) ||
-                character is '?' or '#' or '%' or '\\')
+                character is '?' or '#' or '%' or '\\'))
         {
             throw new ArgumentException(
                 "A canonical ontology identity cannot contain whitespace, control characters, or URI delimiters.",
