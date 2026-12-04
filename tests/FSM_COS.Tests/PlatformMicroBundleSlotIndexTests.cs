@@ -372,4 +372,20 @@ public sealed class PlatformMicroBundleSlotIndexTests
             return true;
         }
     }
+
+    [Theory]
+    [InlineData("workshop:capability/render value")]
+    [InlineData("workshop:capability//render")]
+    [InlineData("/workshop:capability/render")]
+    [InlineData("workshop:capability/../render")]
+    [InlineData("workshop:capability/%2F")]
+    [InlineData("workshop:capability\\\\render")]
+    [InlineData("workshop:cafe\u0301")]
+    public void Rejects_noncanonical_hierarchical_ontology_input(string ontology)
+    {
+        var index = new PlatformMicroBundleSlotIndex(new InMemoryCompareAndSwapSlotStore());
+
+        Assert.Throws<ArgumentException>(() => index.ResolveOrAssign(ontology));
+    }
+
 }
