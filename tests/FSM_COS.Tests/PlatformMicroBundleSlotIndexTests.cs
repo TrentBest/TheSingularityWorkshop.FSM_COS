@@ -379,7 +379,7 @@ public sealed class PlatformMicroBundleSlotIndexTests
     [InlineData("/workshop:capability/render")]
     [InlineData("workshop:capability/../render")]
     [InlineData("workshop:capability/%2F")]
-    [InlineData("workshop:capability\\\\render")]
+    [InlineData("workshop:capability\\render")]
     [InlineData("workshop:cafe\u0301")]
     public void Rejects_noncanonical_hierarchical_ontology_input(string ontology)
     {
