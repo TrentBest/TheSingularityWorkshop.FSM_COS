@@ -146,12 +146,36 @@ public sealed class PlatformMicroBundleSlotIndex
 
     internal static void ValidateCanonicalOntology(string ontology)
     {
-        if (string.IsNullOrWhiteSpace(ontology))
-            throw new ArgumentException("A canonical ontology identity is required.", nameof(ontology));
-        if (!string.Equals(ontology, ontology.Trim(), StringComparison.Ordinal))
+        if (string.IsNullOrWhiteSpace(ontology) ||
+            !string.Equals(ontology, ontology.Trim(), StringComparison.Ordinal) ||
+            !string.Equals(
+                ontology,
+                ontology.Normalize(System.Text.NormalizationForm.FormC),
+                StringComparison.Ordinal))
+        {
             throw new ArgumentException(
-                "A canonical ontology identity must not contain leading or trailing whitespace.",
+                "A canonical ontology identity must be non-empty, trimmed, and Unicode Form C normalized.",
                 nameof(ontology));
+        }
+
+        if (ontology.Any(character =>
+                char.IsWhiteSpace(character) ||
+                char.IsControl(character) ||
+                character is '?' or '#' or '%' or '\\\\'))
+        {
+            throw new ArgumentException(
+                "A canonical ontology identity cannot contain whitespace, control characters, or URI delimiters.",
+                nameof(ontology));
+        }
+
+        if (ontology.Split('/').Any(segment =>
+                segment.Length == 0 ||
+                segment is "." or ".."))
+        {
+            throw new ArgumentException(
+                "A canonical ontology identity must use non-empty, non-relative hierarchy segments.",
+                nameof(ontology));
+        }
     }
 
     private static void ValidateSnapshot(PlatformMicroBundleSlotSnapshot snapshot)
