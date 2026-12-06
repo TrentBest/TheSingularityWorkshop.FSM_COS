@@ -96,7 +96,8 @@ The broader ecosystem has several important responsibilities:
 | **MicroBundle** | focused capability/content/behavior |
 | **FSM_Serialization** | representation and byte boundary |
 | **Warehouse** | storage and delivery |
-| **Host** | execution and manifestation |
+| **FSM_Execution** | workflow execution and retained lifecycle for its workflow contract |
+| **Host** | capability registration, platform integration, and manifestation |
 | **Experience** | what is encountered |
 
 FSM_COS is not a replacement for any of those domains. This document only summarizes how FSM_COS consumes the contracts it needs; the authoritative explanation of each dependency remains in that dependency's repository.
@@ -384,7 +385,7 @@ RuntimeAssembly
       HOST
 ```
 
-The host decides what execution or manifestation means in its environment.
+FSM_Execution owns workflow execution for its own contract when integrated. The host supplies platform capabilities and decides how the assembled computation is manifested. The current FSM_COS `RuntimeAssembly` is not yet adapted to FSM_Execution's `WorkflowDefinition` contract; that bridge requires an explicit, tested design.
 
 This is the point at which FSM_COS stops being the owner of the journey.
 
