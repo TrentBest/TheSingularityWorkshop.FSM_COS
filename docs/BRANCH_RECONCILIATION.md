@@ -243,5 +243,15 @@ After the prior checkpoint, FSM_COS documentation was reconciled with the rename
 - The Pages workflow for site revision [`cae098a8d33182964b7bea70f3e6a458b6c1df63`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/cae098a8d33182964b7bea70f3e6a458b6c1df63) was still queued/pending. No deployment was performed.
 - No merge, branch deletion/ref rewrite, package publication, or deployment was performed.
 
+
+## StoryBuilder brief and index checkpoint — 2026-12-06 UTC
+
+- Added [docs/EXPERIENCE_BRIEF.md](EXPERIENCE_BRIEF.md), a draft for owner review based on StoryBuilder's shared template. It distinguishes the current static Assembly Hall portal from proposed cinematic/interactive work, records source/test evidence, accessibility, and current non-integrations, and explicitly does not claim a Pages deployment.
+- Updated `DOCUMENTATION_INDEX.md` to link the brief and to state the current FSM_Execution boundary: FSM_Execution owns workflow execution for its separate contract, but no RuntimeAssembly adapter is implemented.
+- StoryBuilder's [Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) now links the FSM_COS brief. StoryBuilder #28 and FSM_COS #38 record the coordination.
+- Latest FSM_COS development checkpoint before this ledger entry: [`a39ddb8618e44dd47f1dc485f1cc5fc91f802b4f`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/a39ddb8618e44dd47f1dc485f1cc5fc91f802b4f). Its combined status endpoint returned no entries; package/CiAi/CodeQL were queued and benchmark/Sith pending when inspected. No green result is claimed.
+- Live branches remain `development`, `master`, and `fix/markdown-footer-validation`; Sith policy remains non-compliant. The extra branch remains a manual deletion candidate after PR #56 is resolved.
+- The Pages workflow remains behind explicit manual dispatch with `deploy=true`; no deployment was performed.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
