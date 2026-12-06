@@ -5,7 +5,7 @@
 
 ## 01 — What is FSM_COS?
 
-FSM_COS is The Singularity Workshop's **Compute Operating System for assembling composable runtime systems**. A host declares what computation it wants; FSM_COS resolves the required MicroBundles, checks their dependency relationships, loads the composition in dependency order, runs bounded arbitration, and returns a `RuntimeAssembly` for the host to use.
+FSM_COS is The Singularity Workshop's **Compute Operating System for assembling composable runtime systems**. A host declares what computation it wants; FSM_COS resolves the required MicroBundles, checks their dependency relationships, loads the composition in dependency order, runs bounded arbitration, and returns a `RuntimeAssembly` across the execution boundary. FSM_Execution owns workflow execution for its separate contract, but a direct RuntimeAssembly adapter is not implemented yet.
 
 “Operating system” here describes the **runtime composition layer** of the Workshop architecture. FSM_COS is not a general-purpose desktop operating system, a hardware kernel, or the application's execution loop. Its job is to turn a composition request into a validated, assembled result at a well-defined boundary.
 
@@ -27,7 +27,7 @@ Host supplies:
                   RuntimeAssembly
                          │
                          ▼
-             host executes or presents it
+       FSM_Execution (when integrated)\n             host presents it
 ```
 
 The request names the root MicroBundles and requested versions. FSM_COS discovers their dependency closure through the supplied catalog. It validates the reachable composition, loads prerequisites before dependents, and runs arbitration for a bounded number of rounds. If a required step fails or arbitration does not converge, composition fails rather than returning a successful assembly.
@@ -42,7 +42,7 @@ A successful `RuntimeAssembly` is a composition handoff. It is not proof that al
 | **MicroBundle** | A unit that implements the MicroBundleDomain contract and can participate in composition. It is not merely any small library or NuGet package. |
 | **RuntimeManifest** | The request: root MicroBundles and their requested versions, plus optional supported metadata. |
 | **Catalog** | A host-supplied resolver that makes requested MicroBundles available to FSM_COS. It is not automatically an artifact downloader. |
-| **RuntimeAssembly** | The successful composition result handed back to the host. |
+| **RuntimeAssembly** | The successful composition result handed across the execution/host boundary. |\n| **FSM_Execution** | Workflow execution and lifecycle for its own contract; no direct RuntimeAssembly adapter yet. |
 
 The MicroBundle contract is owned by [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain). FSM_COS consumes that domain contract and provides the composition algorithm.
 
@@ -62,7 +62,7 @@ FSM_COS is worth using when you need one or more of these properties:
 
 - **Combinations are selected at runtime.** Different manifests can request different roots without requiring a separate hard-wired host for every combination.
 - **Dependencies matter.** A requested capability can bring in the prerequisites it declares.
-- **Hosts share composition rules.** A website, desktop app, service, simulation, or headless process can use the same composition algorithm while retaining its own execution model.
+- **Hosts share composition rules.** A website, desktop app, service, simulation, or headless process can use the same composition algorithm. FSM_Execution owns workflow execution where integrated; hosts retain platform-specific capabilities and manifestation.
 - **Failures must stop the handoff.** Missing dependencies, invalid dependency relationships, cycles, and failure to converge are treated as composition failures.
 - **Composition stays separate from infrastructure.** The catalog may use in-memory objects, local resources, or a repository integration supplied by the host; FSM_COS does not dictate that implementation.
 
@@ -85,7 +85,7 @@ FSM_COS is not mandatory for every program. It earns its place when reusable cap
 - verifying the bytes represented by a content hash;
 - activating deferred bundles inside an already-running assembly;
 - automatically refreshing, replacing, or retiring a running composition;
-- scheduling application work, rendering UI, or owning the host lifecycle.
+- workflow scheduling/execution (owned by FSM_Execution for its own contract), rendering UI, or owning the host's platform lifecycle. A RuntimeAssembly adapter is not yet implemented.
 
 These distinctions separate implemented behavior from future architecture. See [Staged Manifest Loading](STAGED_MANIFEST_LOADING.md) and [Runtime Boundary](RUNTIME_BOUNDARY.md) for the precise current contract.
 
