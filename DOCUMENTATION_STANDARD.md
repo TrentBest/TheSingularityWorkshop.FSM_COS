@@ -293,5 +293,94 @@ The initial SURPS extension should be a thin adapter/fixture set in Gauntlet tha
 - [ ] Offline tabletop rules remain understandable independently of the digital harness.
 - [ ] Existing links, Pages workflows, and CI are verified after adoption.
 
+
+## Ecosystem identity and repository-specific experiences
+
+Every Workshop repository is both an independent domain and part of one recognizable ecosystem. A visitor should feel continuity of identity, quality, and navigation when moving between repositories, while immediately understanding what makes the current repository distinct.
+
+### Shared identity, distinct domain stories
+
+- Preserve the Workshop's shared visual identity, editorial quality, evidence language, and recognizable navigation conventions.
+- Give each repository its own domain-specific opening, visual metaphor, feature demonstration, and reason to exist. Do not clone another repository's landing page or reduce every domain to the same generic template.
+- Explain **what this repository owns**, **why that responsibility matters**, **what it enables**, **when to use it**, and **when not to use it**. Make the boundary with neighboring repositories explicit.
+- Show the repository's strongest real capabilities early. Prefer a small, memorable demonstration grounded in the implementation over a broad list of aspirational features.
+- Make the visitor's next step obvious: try the capability, inspect the contract, follow the learning path, examine evidence, or visit the owning neighboring repository.
+- Keep navigation reciprocal and contextual. A link to another repository should explain why the visitor is crossing the boundary and what that repository owns.
+- Maintain shared identity without erasing domain authorship. The Workshop is the common home; the domain repository remains the authority for its own implementation, contracts, and evidence.
+
+### Pages experience and visitor continuity
+
+For repositories with a public Pages experience, treat the site as an intentional product experience rather than a README rendered as a web page.
+
+- Coordinate the ecosystem-level visitor journey with StoryBuilder. StoryBuilder owns shared narrative patterns, visitor continuity, and reusable experience guidance; each domain repository owns its technical truth, feature priorities, examples, and evidence.
+- Provide a recognizable Workshop arrival and departure/next-step language while making the repository's own identity unmistakable.
+- Use a purposeful opening, an immediate feature reveal, and progressive exploration. Do not make visitors scroll through a conventional document before they encounter the repository's value.
+- Offer skip, replay, pause, and direct navigation where motion or staged storytelling is used. Respect reduced-motion preferences; never require sound, narration, animation, or a particular input device to understand or use the experience.
+- Provide captions or equivalent text for audio, accessible names and keyboard operation for controls, visible focus, semantic structure, and useful static fallbacks.
+- Keep the experience responsive and legible across viewport sizes. Do not trade usability or accessibility for spectacle.
+- Treat audio, cinematic transitions, living visuals, maps, cards, and interaction as enhancements to a clear information architecture—not as substitutes for it.
+- Keep a direct route to documentation, API/contracts, examples, verification, repository status, and source. A visitor must be able to inspect evidence without completing the narrative.
+- Distinguish the existence of a Pages workflow, a generated artifact, a successful build, and a published deployment. Never claim a public experience is live merely because its workflow or artifact exists.
+- Do not deploy or publish Pages without the repository owner's explicit authorization.
+
+### Domain-story and feature proof
+
+Each repository's landing experience and README should establish a compact proof chain:
+
+1. **Identity:** what domain this repository owns.
+2. **Problem:** the recognizable problem or opportunity that makes the domain necessary.
+3. **Capability:** the smallest meaningful real feature that demonstrates its value.
+4. **Boundary:** what this repository deliberately does not own, and which neighboring capability handles it.
+5. **Evidence:** the source, test, executable example, benchmark, trace, or published artifact that supports the claim.
+6. **Invitation:** a clear next action for readers, builders, integrators, or researchers.
+
+A feature may be presented as implemented, source-checked, tested, benchmarked, experimental, planned, or conceptual only when its status is explicit and supported by evidence. A polished presentation does not raise the evidence level.
+
+### Progressive theory and research curriculum
+
+Where a repository owns meaningful domain theory, its learning path should progress from accessible intuition to precise reasoning and source-grounded evidence. The curriculum should be useful to newcomers, experienced engineers, and instructors who may adapt individual chapters.
+
+- Organize chapters as independently understandable, linkable modules with stable identities and an explicit learning path.
+- Preserve a clear distinction between domain-owned theory and shared Workshop concepts. Link to the authoritative neighboring repository rather than copying its curriculum.
+- Include motivating problems, vocabulary, assumptions, reasoning, implementation mapping, worked examples, evidence, counterexamples, exercises, and further reading in proportion to the topic.
+- Keep the research chain visible: **implementation → observation → proposition → evidence → counterexample / open question**.
+- Distinguish source inspection, test execution, measurement, formal reasoning, and anecdote. A measured result is valid only for its stated workload, environment, configuration, and revision.
+- Do not manufacture a textbook path for a repository with no meaningful domain theory; identify the owner of the relevant theory and link to it.
+
+### Analogy discipline
+
+Analogies are teaching tools, not technical contracts.
+
+- Use familiar domain-native analogies to make an unfamiliar mechanism understandable.
+- State where the analogy is useful and exactly where it stops matching the implementation.
+- Identify the real types, data, ownership, lifecycle, and execution behavior behind the analogy.
+- Never let an analogy imply guarantees—such as durability, isolation, ordering, concurrency, safety, or performance—that the implementation and tests do not establish.
+
+### Canon, experiment, and authority vocabulary
+
+Repositories that contain evolving domain models, simulations, creative systems, or competing design hypotheses must make the status of each claim explicit.
+
+Use a stable vocabulary appropriate to the domain, including distinctions such as:
+
+- **Canon / established contract:** owner-approved behavior or authoritative domain truth.
+- **Candidate / proposed:** a plausible addition awaiting review or evidence.
+- **Experiment / prototype:** an implementation or investigation used to learn; not yet an authoritative guarantee.
+- **Unresolved / open question:** a known uncertainty, disagreement, or missing proof.
+- **Verified / tested / measured:** evidence-backed status with exact revision, scope, and method.
+- **Planned:** intended work that does not yet exist as a verified capability.
+
+Identify who has authority to establish or change a rule, who implements it, who verifies it, and which neighboring domains contribute evidence. A prototype must not silently become canon through repetition, documentation polish, or a demo.
+
+### Repository-specific conformance profiles
+
+The following are domain-specific applications of this standard. They are not universal requirements for repositories where the subject does not apply.
+
+- **StoryBuilder and Pages-owning repositories:** define a distinctive visitor journey, shared Workshop continuity, accessible cinematic patterns, skip/replay behavior, reduced-motion support, and an honest distinction between built artifacts and published experiences. StoryBuilder coordinates the experience language; domain owners retain technical authority.
+- **FSM_API and theory-owning repositories:** provide a progressive, modular learning curriculum; connect intuition to exact contracts and source; preserve the research chain from implementation through observation and counterexample; distinguish conceptual diagrams from runtime traces.
+- **DataWarehouse and performance-oriented repositories:** use domain-native analogies to explain storage and data flow, state analogy limits, distinguish complexity analysis from measured performance and wall-clock guarantees, and report benchmark conditions and raw evidence.
+- **raWWar and repositories with evolving world/simulation models:** label canon, candidates, experiments, and unresolved questions; identify authority and ownership; distinguish designed, prototyped, source-checked, tested, measured, and published behavior.
+
+Adopting repositories should record each profile item as **applicable**, **not applicable with reason**, **implemented**, **planned**, or **gap** in their conformance inventory. Do not impose a cinematic Pages experience on a repository without a public visitor experience, or a domain-theory curriculum where the repository does not own theory.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
