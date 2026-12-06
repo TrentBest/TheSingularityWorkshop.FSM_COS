@@ -188,5 +188,34 @@ An old inventory or pull-request comment is not proof that a branch still exists
 Branch replacement and NuGet publication are separate actions. Keep the publication job hard-gated by && false unless the owner explicitly authorizes the exact package/version publication attempt.
 
 ---
+
+
+## Live Sith activity audit — 2026-12-06 UTC
+
+This snapshot supersedes earlier inventories above. It was refreshed from the live GitHub branch collection and exact branch heads.
+
+### Current branch inventory
+
+| UTC committer time | Branch | Author / committer | Latest subject | Head SHA |
+|---|---|---|---|---|
+| 2026-12-06 13:26:04 | [master](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/master) | github-actions[bot] / github-actions[bot] | chore: refresh Sith policy evidence | [a4a9368490f759c9a28c6abe92069ae9715bef46](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/a4a9368490f759c9a28c6abe92069ae9715bef46) |
+| 2026-12-05 04:31:42 | [development](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development) | TrentBest / TrentBest | Stamp Jazz Hands on every page and require manual Pages publication | [ffa0fb46a4b8f10257a05abccc2db085e4f3ba1b](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/ffa0fb46a4b8f10257a05abccc2db085e4f3ba1b) |
+| 2026-11-16 05:49:11 | [fix/markdown-footer-validation](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/fix/markdown-footer-validation) | TrentBest / TrentBest | fix: safely quote CiAi evidence summary fields | [1e1b139f13d049835ed02e84f75831d9c88580f5](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/1e1b139f13d049835ed02e84f75831d9c88580f5) |
+
+### Reconciliation — exact current evidence
+
+- Live branch count: **3** — canonical `development` and `master`, plus `fix/markdown-footer-validation`. The Sith policy is **NON-COMPLIANT** until the owner removes the noncanonical ref.
+- `development` head: [`ffa0fb46a4b8f10257a05abccc2db085e4f3ba1b`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/ffa0fb46a4b8f10257a05abccc2db085e4f3ba1b). Combined commit status endpoint returned no status entries; this means **no status evidence was returned**, not a pass.
+- `master` head: [`a4a9368490f759c9a28c6abe92069ae9715bef46`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/a4a9368490f759c9a28c6abe92069ae9715bef46). Its latest activity is an automated Sith evidence refresh, not a source release. The mapping from this SHA to a published NuGet package remains unverified.
+- `fix/markdown-footer-validation`: **5 commits ahead / 139 behind** `development`; compare status is diverged. Its head has no status entries. PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains **open and draft**.
+- The prior 2026-12-03 disposition stated that the branch's footer changes moved the canonical footer away from the end of four Markdown files. A direct inspection of the current branch files disproves that statement: all four branch files place the footer at the end.
+- A direct content comparison found no nonblank line present on the branch and absent from current `development` in `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, or `GUILLM.md`. The branch's `.github/workflows/observe-commit.yml` is byte-for-byte identical to current `development`. The unique branch changes are therefore already represented in current development; the branch version of `AGENTS.md` is older and lacks the current portfolio-level Sith reporting section.
+- **Disposition:** no remaining branch-only content has been identified for porting. The old ledger's "not ready" rationale is stale. The branch is a deletion candidate after PR #56 is resolved; the owner performs any PR closure and branch deletion. Do not merge the stale branch snapshot.
+- No branch was deleted, no ref was rewritten, `master` was not changed, no PR was merged or closed, no package was published, and no Pages deployment was performed.
+
+### Pages publication boundary
+
+The current `development` Pages workflow builds/verifies the artifact and stamps Jazz Hands onto every HTML page. Its deploy job runs only for an explicit `workflow_dispatch` on `development` with `deploy=true`. This is a verification/deployment gate definition, not evidence that the current artifact has passed or been published. The owner must authorize any deployment explicitly.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
