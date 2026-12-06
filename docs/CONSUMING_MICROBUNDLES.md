@@ -393,17 +393,18 @@ if (assembly.TryGetBundle<MyBundle>(bundleId, out var bundle))
 
 FSM_COS stops at the assembly boundary.
 
-The host decides what the assembly means operationally.
+[FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) owns the Workshop workflow execution/lifecycle contract. Its current `WorkflowDefinition`/runner/coordinator model is distinct from FSM_COS `RuntimeAssembly`; a direct adapter is not implemented yet. Until that seam is source-backed and tested, the integrating host remains responsible for consuming the assembly and choosing its operational behavior.
 
 ### Direct package dependencies
 
-FSM_COS currently has three direct package dependencies, each with a distinct responsibility. The host can choose its UI, repository, serialization format, configuration storage, scheduler, and rendering engine without making those systems part of the composition kernel.
+FSM_COS currently has three direct package dependencies, each with a distinct responsibility. The host can choose its UI, repository, serialization format, configuration storage, and rendering engine without making those systems part of the composition kernel. FSM_Execution is a separate workflow-execution owner; it is not currently a direct FSM_COS dependency.
 
 | Package | FSM_COS consumes | FSM_COS does not define |
 |---|---|---|
 | **FSM_API** | state/context primitives, including optional runtime experience context | state-machine semantics beyond what composition requires |
 | **MicroBundleDomain** | MicroBundle identity, version metadata, dependencies, load context, arbitration context, and runtime contract | the meaning, ontology, authoring model, or storage of MicroBundles |
 | **FSM_UserIO** | the optional `SemanticIntent` value carried from `RuntimeManifest` to `RuntimeAssembly` | input-device handling, UI presentation, or execution authority |
+| **FSM_Execution** (separate integration) | no current direct package contract; intended owner of workflow execution/lifecycle | a currently implemented RuntimeAssembly adapter or an execution dependency inside FSM_COS |
 
 ## 04 — See it in a minute
 
