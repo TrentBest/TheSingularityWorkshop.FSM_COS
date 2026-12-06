@@ -3,9 +3,9 @@
 
 # FSM_COS Runtime Boundary
 
-**FSM_COS composes a runtime; the host runs and presents it.** This page is the explicit boundary checklist. For the domain model, see [Domain](DOMAIN.md); for the execution path, see [Architecture](ARCHITECTURE.md).
+**FSM_COS composes a runtime; FSM_Execution owns workflow execution where integrated; the host supplies capabilities and manifestation.** This page is the explicit boundary checklist. For the domain model, see [Domain](DOMAIN.md); for the execution path, see [Architecture](ARCHITECTURE.md).
 
-![FSM_COS runtime boundary: the composition kernel returns RuntimeAssembly to host-owned execution, rendering, communication, and platform integration.](assets/runtime-boundary.svg)
+![FSM_COS runtime boundary: the composition kernel returns RuntimeAssembly across a boundary to execution orchestration and host-owned platform integration.](assets/runtime-boundary.svg)
 
 ## 01 — What is the runtime handoff?
 
@@ -59,12 +59,13 @@ The collection views on the alpha.7 result and plan types are read-only snapshot
 | Finding and delivering artifacts | Host/repository/catalog integration |
 | Interpreting configuration bytes | The relevant MicroBundle |
 | Serializing manifests or configuration | Serialization layer, such as [FSM_Serialization](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization) |
-| Running application work or scheduling processes | Host and its runtime infrastructure |
+| Workflow execution and retained workflow lifecycle | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution), for its own workflow contract; direct RuntimeAssembly integration is not implemented |
+| Platform capabilities, application-specific lifecycle, UI, and presentation | Host and its adapters |
 | Rendering GUI, browser pages, desktop windows, or Unity scenes | Host-specific presentation/integration layer |
 | User interaction policy, permissions, credentials, networking, and storage | Host and its chosen infrastructure |
 | Activating deferred bundles, refreshing a live assembly, replacing generations, and retirement | Not implemented by the current FSM_COS package |
 
-FSM_COS consumes the FSM_API state/context foundation; that does not make it the FSM_API process scheduler. It consumes the MicroBundleDomain contract; that does not make it the owner of the MicroBundle domain.
+FSM_COS consumes the FSM_API state/context foundation; that does not make it the FSM_API process scheduler. It consumes the MicroBundleDomain contract; that does not make it the owner of the MicroBundle domain. FSM_Execution owns the Workshop workflow execution boundary, but its current workflow contract is not yet connected to `RuntimeAssembly`.
 
 ## 04 — See it in a minute
 
@@ -74,7 +75,7 @@ Run the [minimal consumer recipe](../samples/FSM_COS.MinimalConsumer/Program.md)
 
 ### The invariant
 
-**Compose the request. Return the assembled result. Leave execution and manifestation to the host.**
+**Compose the request. Return the assembled result. Leave workflow execution to FSM_Execution where integrated, and platform manifestation to the host.**
 
 ---
 
