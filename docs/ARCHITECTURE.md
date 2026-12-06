@@ -166,6 +166,8 @@ optional configuration source
         ↓
 dependency closure and preflight validation
         ↓
+repository-source portable identity / dependency projection gate (when applicable)
+        ↓
 optional typed-provider preparation (source integration)
         ↓
 Load() in dependency-first order
@@ -175,7 +177,7 @@ bounded Arbitrate() rounds
 RuntimeAssembly
 ```
 
-The kernel validates the reachable dependency graph before calling bundle load code. It then loads dependencies before dependents and returns a `RuntimeAssembly` only when a complete arbitration round reports no changes.
+The kernel validates the reachable dependency graph before calling bundle load code. It then loads dependencies before dependents and returns a `RuntimeAssembly` only when a complete arbitration round reports no changes. In repository-source builds, if any resolved bundle implements `IPortableMicroBundle`, an explicit `PlatformMicroBundleDomainBindingSet` is mandatory and its ontology/version/digest and dependency projections are validated before the first `Load` callback. This gate validates already-materialized objects; it is not the portable artifact resolver or byte materializer. See [Consuming MicroBundles](CONSUMING_MICROBUNDLES.md#portable-experience-identity-and-the-current-runtime-boundary).
 
 This package does not localize artifact bytes, verify content hashes, load independent bundles in parallel, or replace an active experience in a running application. The schedule and load-plan types carry validated metadata and state; they do not implement those execution and lifecycle behaviors.
 
