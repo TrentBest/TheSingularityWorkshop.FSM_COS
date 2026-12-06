@@ -27,7 +27,8 @@ Host supplies:
                   RuntimeAssembly
                          │
                          ▼
-       FSM_Execution (when integrated)\n             host presents it
+       FSM_Execution (when integrated)
+             host presents it
 ```
 
 The request names the root MicroBundles and requested versions. FSM_COS discovers their dependency closure through the supplied catalog. It validates the reachable composition, loads prerequisites before dependents, and runs arbitration for a bounded number of rounds. If a required step fails or arbitration does not converge, composition fails rather than returning a successful assembly.
@@ -42,7 +43,8 @@ A successful `RuntimeAssembly` is a composition handoff. It is not proof that al
 | **MicroBundle** | A unit that implements the MicroBundleDomain contract and can participate in composition. It is not merely any small library or NuGet package. |
 | **RuntimeManifest** | The request: root MicroBundles and their requested versions, plus optional supported metadata. |
 | **Catalog** | A host-supplied resolver that makes requested MicroBundles available to FSM_COS. It is not automatically an artifact downloader. |
-| **RuntimeAssembly** | The successful composition result handed across the execution/host boundary. |\n| **FSM_Execution** | Workflow execution and lifecycle for its own contract; no direct RuntimeAssembly adapter yet. |
+| **RuntimeAssembly** | The successful composition result handed across the execution/host boundary. |
+| **FSM_Execution** | Workflow execution and lifecycle for its own contract; no direct RuntimeAssembly adapter yet. |
 
 The MicroBundle contract is owned by [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain). FSM_COS consumes that domain contract and provides the composition algorithm.
 
