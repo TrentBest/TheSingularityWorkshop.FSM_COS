@@ -3,11 +3,11 @@
 
 # Host Integration Boundary: WebPage
 
-FSM_COS is a platform-neutral composition library. It does not ship a WebPage-specific catalog, Blazor adapter, application lifecycle manager, or rendering component. A WebPage host can consume FSM_COS by implementing the host-owned contracts and deciding how to use the resulting `RuntimeAssembly`.
+FSM_COS is a platform-neutral composition library. It does not ship a WebPage-specific catalog, Blazor adapter, application lifecycle manager, or rendering component. A WebPage host can consume FSM_COS by implementing the host-owned catalog/configuration contracts and deciding how to use the resulting `RuntimeAssembly`. FSM_Execution is the Workshop workflow-execution owner; its current `WorkflowDefinition` contract is not yet adapted to `RuntimeAssembly`.
 
 ## Responsibility boundary
 
-- **WebPage / host** — owns the application lifecycle, user interface, routing, permissions, execution, and presentation.
+- **FSM_Execution** — owns workflow execution and retained workflow lifecycle for its own contract; a RuntimeAssembly adapter is not implemented yet.\n- **WebPage / host** — owns platform lifecycle, user interface, routing, permissions, capability registration, and presentation.
 - **Catalog / resolver** — locates and returns the MicroBundle instances requested by identity and version.
 - **Configuration source** — optionally supplies per-bundle configuration.
 - **FSM_COS** — validates the request and dependency closure, loads dependencies before dependents, runs bounded arbitration, and returns a `RuntimeAssembly` only after convergence.
@@ -21,7 +21,7 @@ FSM_COS does not discover artifacts by itself. A host-supplied `IMicroBundleCata
 2. Construct a `RuntimeManifest` with the requested root identities and versions.
 3. Supply an optional `IMicroBundleConfigurationSource` when the host has external configuration.
 4. Call `FsmCos.Execute`.
-5. Use the returned `RuntimeAssembly` according to the host's own lifecycle and presentation rules.
+5. Hand the returned `RuntimeAssembly` to the supported execution integration when one exists; until then, the host owns any application-specific consumption. Presentation and platform lifecycle remain host responsibilities.
 
 The [minimal consumer sample](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/samples/FSM_COS.MinimalConsumer/Program.cs) demonstrates the current dependency-first composition path with an in-memory catalog. It is a source-repository sample, not a built-in WebPage integration.
 
