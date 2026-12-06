@@ -44,7 +44,7 @@ The catalog and configuration source are injected boundaries. FSM_COS does not r
 
 ### The design invariant
 
-**The manifest says what is requested. FSM_COS assembles what must exist together. The host decides what happens next.**
+**The manifest says what is requested. FSM_COS assembles what must exist together. FSM_Execution owns workflow execution where integrated; the host owns platform capabilities and manifestation.**
 
 Keep this boundary intact when adding integrations: FSM_COS should consume neighboring contracts rather than absorbing their domains.
 
@@ -72,7 +72,12 @@ bounded arbitration
 RuntimeAssembly
       │
       ▼
-host-owned execution and presentation
+FSM_Execution (workflow execution, when integrated)
+      │
+      ▼
+host adapters, platform capabilities, and presentation
+
+The current FSM_Execution workflow contract does not yet consume `RuntimeAssembly`; the adapter is an integration target, not an implemented feature.
 ```
 
 Configuration is separate from the manifest. The manifest says **which roots and versions are requested**; the configuration source optionally provides bytes; each MicroBundle interprets its own configuration. FSM_COS does not read configuration files or impose a serialization format.
@@ -84,12 +89,12 @@ FSM_COS does not own:
 - locating or downloading artifacts independently of the supplied catalog;
 - verifying the actual artifact bytes represented by a content hash;
 - converting arbitrary libraries into MicroBundles;
-- running an application's main loop or scheduling its processes;
+- running an application's main loop or scheduling its processes (FSM_Execution owns workflow execution for its own contract; a RuntimeAssembly adapter is not yet implemented);
 - GUI rendering, browser/desktop/Unity lifecycle, or user interaction policy;
 - storage, networking, credential management, or platform permissions;
 - in-place replacement, deferred activation, or retirement of a running assembly.
 
-A host can combine FSM_COS with systems that provide those capabilities. Their existence elsewhere in the Workshop ecosystem does not mean they are implemented inside this package.
+A host can combine FSM_COS with systems that provide those capabilities. FSM_Execution is the Workshop workflow execution owner, but its existence does not mean it is already connected to `RuntimeAssembly`. Neighboring systems do not become implemented FSM_COS features merely because they exist in the Workshop ecosystem.
 
 ## 04 — See it in a minute
 
