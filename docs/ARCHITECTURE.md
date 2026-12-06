@@ -141,16 +141,17 @@ The catalog stays outside the composition algorithm:
 
 The composition engine should not need to know where a bundle came from.
 
-### Host boundary
+### Execution and host boundary
 
     FSM_COS
        │
        ▼
 RuntimeAssembly
        │
-       ├── WebPage → browser experience
-       ├── AnyApp → desktop/local experience
-       └── other hosts → their own manifestation
+       ├── FSM_Execution → workflow execution/lifecycle (when integrated)
+       └── host adapters → platform capabilities and manifestation
+
+The Workshop execution owner is [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution). Its current workflow definition/runner/coordinator contract is distinct from FSM_COS's `RuntimeAssembly`; a direct adapter between them is not implemented. Do not imply that FSM_Execution currently accepts or executes a RuntimeAssembly.
 
 ### Runtime boundary
 
@@ -178,7 +179,7 @@ The kernel validates the reachable dependency graph before calling bundle load c
 
 This package does not localize artifact bytes, verify content hashes, load independent bundles in parallel, or replace an active experience in a running application. The schedule and load-plan types carry validated metadata and state; they do not implement those execution and lifecycle behaviors.
 
-The integrating system supplies the catalog and any configuration source, and owns artifact delivery, serialization, application-specific lifecycle, and presentation. FSM_COS owns the composition pass described above.
+The integrating host supplies the catalog and any configuration source, and owns artifact delivery, serialization, platform adapters, and presentation. [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) owns workflow execution and its lifecycle where that workflow contract is used. The current FSM_COS `RuntimeAssembly` is not yet adapted to FSM_Execution; this integration must be defined and tested before it is claimed. FSM_COS owns only the composition pass described above.
 
 
 ---
