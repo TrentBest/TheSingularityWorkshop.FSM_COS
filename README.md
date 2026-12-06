@@ -2,6 +2,10 @@
 
 # FSM_COS — The Compute Operating System for Composable Runtime Systems
 
+![Operational Mine — active worksite; motion is illustrative, not live telemetry](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/operational-mine.svg)
+
+> Active-worksite identity marker. Build, test, package, and deployment health are reported by the evidence links below, not by this illustration. See the [Operational Mine visual contract](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/OPERATIONAL_REPOSITORY_MARKER.md).
+
 [![FSM_COS Pages](https://img.shields.io/website?url=https%3A%2F%2Ftrentbest.github.io%2FTheSingularityWorkshop.FSM_COS%2F&label=Pages&style=flat-square)](https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/)
 [![Pages workflow](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.FSM_COS/pages.yml?branch=development&style=flat-square&label=Pages%20build)](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/workflows/pages.yml)
 
