@@ -74,7 +74,7 @@ These are the only direct runtime package references in the inspected project fi
 |---|---|---|
 | [MicroBundleRepository](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository) | Immutable artifact addresses, content integrity, storage, retrieval, publication pointers, and catalogs. | Supplies verified artifact bytes through a host/catalog adapter. It does not own MicroBundle dependency closure or runtime composition. |
 | [FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS) | Dependency closure, manifest validation, load ordering, bounded arbitration, and `RuntimeAssembly`. | The composition boundary. It does not own durable artifact storage or the application's execution loop. |
-| [FSM_Foundry](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Foundry) | Execution/stepping, workflow lifecycle, dispatch, cancellation, and execution outcomes. | Intended downstream execution owner for composed work. The RuntimeAssembly/scheduling-intent handoff is being coordinated; do not assume a direct package dependency is already present. |
+| [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) | Workflow execution/lifecycle, dispatch, cancellation, and execution outcomes. | Intended downstream execution owner for composed work. The RuntimeAssembly/scheduling-intent handoff is being coordinated; no direct package dependency or adapter is implemented yet. |
 | [FSM_REST](https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST) | HTTP transport and optional REST adapters. | Can transport artifact/catalog operations; it is not the artifact authority or composition engine. |
 | [FSM_Serialization](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization) | Serialization and representation support. | Remains independently usable; composition begins at FSM_COS rather than creating an inverse dependency. |
 
@@ -99,10 +99,10 @@ FSM_COS
 RuntimeAssembly
         |
         v
-FSM_Foundry / host execution
+FSM_Execution / host manifestation
 ```
 
-The repository supplies content; the adapter proves and materializes it; FSM_COS composes it; Foundry owns execution. These boundaries must not collapse into package-to-package coupling.
+The repository supplies content; the adapter proves and materializes it; FSM_COS composes it; FSM_Execution owns workflow execution. These boundaries must not collapse into package-to-package coupling.
 
 ### Experience authorship and hosts
 
@@ -129,8 +129,8 @@ The repository supplies content; the adapter proves and materializes it; FSM_COS
 
 - FSM_COS depends downward on FSM_API, FSM_UserIO, and MicroBundleDomain. Those contracts do not depend upward on FSM_COS.
 - MicroBundleRepository does not depend on FSM_COS; a host/catalog adapter bridges verified artifacts into the composition contract.
-- FSM_COS does not depend on FSM_REST, MicroBundleRepository, FSM_Foundry, AnyApp, WebPage, MyVR, GUI, Renderer, Visualize, or the AI packages.
-- FSM_COS returns a `RuntimeAssembly`; Foundry owns scheduling and execution lifecycle. FSM_COS must not grow a global scheduler, host loop, or workflow orchestrator.
+- FSM_COS does not depend on FSM_REST, MicroBundleRepository, FSM_Execution, AnyApp, WebPage, MyVR, GUI, Renderer, Visualize, or the AI packages.
+- FSM_COS returns a `RuntimeAssembly`; FSM_Execution owns workflow execution and lifecycle for its own contract. The RuntimeAssembly adapter remains unimplemented. FSM_COS must not grow a global scheduler, host loop, or workflow orchestrator.
 - A proposed integration is not an approved package edge. Verify the owning repository's source, tests, and CI before changing a dependency graph.
 
 ## Choose your route
