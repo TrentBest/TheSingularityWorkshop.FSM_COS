@@ -217,5 +217,18 @@ This snapshot supersedes earlier inventories above. It was refreshed from the li
 
 The current `development` Pages workflow builds/verifies the artifact and stamps Jazz Hands onto every HTML page. Its deploy job runs only for an explicit `workflow_dispatch` on `development` with `deploy=true`. This is a verification/deployment gate definition, not evidence that the current artifact has passed or been published. The owner must authorize any deployment explicitly.
 
+
+## Follow-up verification checkpoint — 2026-12-06 UTC
+
+This checkpoint supersedes the development-head and Pages-status observations in the earlier live audit above. It does not change the branch disposition.
+
+- Current `development` head after the canonical documentation-standard approval and FSM_Execution boundary correction: [`463451bd377884b78f76a97fc6e155f0277a1b61`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/463451bd377884b78f76a97fc6e155f0277a1b61) — `docs: align runtime diagrams with execution ownership`.
+- Current `master` remains [`a4a9368490f759c9a28c6abe92069ae9715bef46`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/a4a9368490f759c9a28c6abe92069ae9715bef46); its automated Sith-evidence refresh still does not establish NuGet release alignment.
+- The live branch inventory remains exactly three refs: `development`, `master`, and `fix/markdown-footer-validation`. Sith policy remains non-compliant. The extra branch remains a manual deletion candidate after PR #56 is resolved; do not merge it or delete it automatically.
+- The combined status endpoint returned no status entries for the latest development head. Exact-head workflow runs were queued/pending when inspected; no green result is claimed.
+- The Pages workflow was queued for the site-content revision [`cae098a8d33182964b7bea70f3e6a458b6c1df63`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/cae098a8d33182964b7bea70f3e6a458b6c1df63). It has not been confirmed successful or deployed. Later diagram/documentation edits do not themselves establish a Pages publication.
+- The FSM_Execution ownership correction is documentation-only. FSM_Execution's current workflow runner/coordinator contract is distinct from FSM_COS `RuntimeAssembly`; no adapter or package dependency was introduced.
+- No merge, branch deletion/ref rewrite, package publication, or Pages deployment was performed.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
