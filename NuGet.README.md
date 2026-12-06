@@ -35,7 +35,7 @@ dotnet add package TheSingularityWorkshop.FSM_COS --prerelease
 
 The repository project currently targets **.NET 10** and declares **0.1.0-alpha.7**; that source version alone does not mean alpha.7 has been published.
 
-The host supplies the catalog and optional configuration source. It also owns application lifecycle, execution, rendering, networking, storage, and presentation. FSM_COS owns composition.
+The host supplies the catalog and optional configuration source. FSM_Execution owns workflow execution and retained lifecycle for its separate contract; a RuntimeAssembly adapter is not implemented yet. The host owns platform lifecycle, capability registration, rendering, networking, storage, and presentation. FSM_COS owns composition.
 
 Related packages:
 - [FSM_API](https://www.nuget.org/packages/TheSingularityWorkshop.FSM_API) — state-machine and state/context foundation.
