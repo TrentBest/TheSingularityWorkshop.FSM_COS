@@ -27,7 +27,7 @@ FSM_COS **directly depends on [FSM_API](https://github.com/TrentBest/FSM_API)** 
 
 ## 🟦 01 — What does FSM_COS do?
 
-A runtime manifest says which capabilities and versions a host wants. A host-supplied catalog makes those MicroBundles available for resolution. FSM_COS works out the required dependency closure, validates the composition, loads prerequisites before dependents, and runs bounded arbitration. If composition succeeds, the host receives a `RuntimeAssembly`.
+A runtime manifest says which capabilities and versions a host wants. A host-supplied catalog makes those MicroBundles available for resolution. FSM_COS works out the required dependency closure, validates the composition, loads prerequisites before dependents, and runs bounded arbitration. If composition succeeds, the host receives a `RuntimeAssembly`. When the application needs workflow execution, [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) is the Workshop execution/lifecycle owner. A direct FSM_COS-to-FSM_Execution adapter is not implemented yet.
 
 ```text
 Host / authoring system
@@ -43,7 +43,7 @@ Host / authoring system
   RuntimeAssembly
         │
         ▼
-Host executes, presents, or integrates the result
+FSM_Execution / host consumes the result when an integration is supplied
 ```
 
 A MicroBundle is a domain-defined unit of capability or behavior. The MicroBundle contract belongs to [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain); FSM_COS consumes that contract and defines how the requested pieces are composed. A `RuntimeAssembly` is the result of composition—not a promise that every bundle is compatible, an application is running, or a user interface has appeared.
@@ -52,7 +52,7 @@ A MicroBundle is a domain-defined unit of capability or behavior. The MicroBundl
 
 That cost grows as applications add combinations, versions, and prerequisites. Each host otherwise has to duplicate dependency knowledge or invent its own rules for ordering and validation.
 
-**FSM_COS moves that composition problem into a reusable runtime boundary.** A host declares the capabilities it wants; FSM_COS resolves the required MicroBundles, checks the composition, loads prerequisites before dependents, and returns a `RuntimeAssembly` for the host to use.
+**FSM_COS moves that composition problem into a reusable runtime boundary.** A host declares the capabilities it wants; FSM_COS resolves the required MicroBundles, checks the composition, loads prerequisites before dependents, and returns a `RuntimeAssembly` for the execution layer or host to consume.
 
 <p align="center">
   <img src="docs/assets/dependency-resolution.svg" alt="A requested MicroBundle expands into its dependencies, which are resolved before the requested capability is assembled." width="100%">
@@ -63,10 +63,10 @@ That separation gives an application a few important advantages:
 - **Compose from intent.** Describe the requested capabilities and versions instead of embedding every combination in host-specific code.
 - **Resolve dependencies once.** Share one dependency-resolution and load-order contract across websites, desktop applications, services, simulations, and headless hosts.
 - **Fail before handoff.** Missing dependencies, invalid relationships, cycles, or failed bounded arbitration prevent a successful assembly.
-- **Keep execution where it belongs.** FSM_COS assembles the runtime; the host owns application behavior, scheduling, user interface, lifecycle, and presentation.
+- **Keep execution where it belongs.** FSM_COS assembles the runtime. FSM_Execution owns its workflow execution and lifecycle contracts; the host owns application-specific capability registration, platform integration, UI, and presentation. A RuntimeAssembly adapter is not yet implemented.
 - **Choose the boundary deliberately.** FSM_COS is useful when runtime composition is a real problem—not an extra requirement for every small application.
 
-The key distinction is simple: **the manifest says what is wanted, FSM_COS assembles what must exist together, and the host decides what happens next.**
+The key distinction is simple: **the manifest says what is wanted, FSM_COS assembles what must exist together, FSM_Execution owns workflow execution when connected, and the host owns the application and its manifestation.**
 
 **Explore the Workshop:** [Find The Singularity Workshop packages on NuGet](https://www.nuget.org/packages?q=TheSingularityWorkshop) · [Browse the Workshop repository guide](docs/WORKSHOP_REPOSITORIES.md)
 
@@ -77,10 +77,11 @@ The key distinction is simple: **the manifest says what is wanted, FSM_COS assem
 | [FSM_API](https://github.com/TrentBest/FSM_API) | Finite-state-machine and state/context primitives used by the Workshop ecosystem. |
 | [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain) | Defines the MicroBundle domain contract consumed by FSM_COS. |
 | **FSM_COS** | Resolves, validates, loads, and arbitrates a requested MicroBundle composition; returns `RuntimeAssembly`. |
-| Host / application | Supplies the catalog and optional configuration source; owns execution, lifecycle, UI, and presentation. |
+| [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) | Owns workflow execution and lifecycle for its workflow contract; direct `RuntimeAssembly` integration is not implemented yet. |
+| Host / application | Supplies the catalog and optional configuration source; registers permitted capabilities and owns platform integration, UI, and presentation. |
 | [FSM_Serialization](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization) | Handles representation/serialization concerns; it is not the composition kernel. |
 
-FSM_COS does not download artifacts, verify artifact content hashes, activate deferred bundles in a running assembly, schedule the application, or render an experience. Those responsibilities belong to the artifact provider and host. See [Architecture](docs/ARCHITECTURE.md), [Runtime Boundary](docs/RUNTIME_BOUNDARY.md), and [Staged Manifest Loading](docs/STAGED_MANIFEST_LOADING.md) for the exact implementation boundaries.
+FSM_COS does not download artifacts, verify artifact content hashes, activate deferred bundles in a running assembly, schedule the application, or render an experience. Artifact delivery belongs to the artifact provider; workflow execution/lifecycle belongs to FSM_Execution where that contract applies; application-specific integration and presentation belong to the host. The RuntimeAssembly-to-FSM_Execution adapter remains future work. See [Architecture](docs/ARCHITECTURE.md), [Runtime Boundary](docs/RUNTIME_BOUNDARY.md), and [Staged Manifest Loading](docs/STAGED_MANIFEST_LOADING.md) for the exact implementation boundaries.
 
 ## 🟢 04 — See it in a minute
 
