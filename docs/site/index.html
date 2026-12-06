@@ -28,22 +28,22 @@ section{padding:32px 0}h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03
 <section class="hero"><div>
 <p class="eyebrow">Compute operating system · composition boundary</p>
 <h1>Bring the pieces.<br><span>Leave with an assembly.</span></h1>
-<p class="lead">The Assembly Hall is where a host's declared capability request becomes a validated, dependency-ordered RuntimeAssembly. FSM_COS composes the work and returns it to the host. The host decides what happens next.</p>
+<p class="lead">The Assembly Hall is where a host's declared capability request becomes a validated, dependency-ordered RuntimeAssembly. FSM_COS composes the work; FSM_Execution is the Workshop workflow-execution owner when connected, while the host supplies platform capabilities and manifestation. Their RuntimeAssembly adapter is not implemented yet.</p>
 <div class="actions"><a class="action primary" href="#composition">Enter the composition flow ↓</a><a class="action" href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/CONSUMING_MICROBUNDLES.md">Build a consumer ↗</a></div>
-</div><div class="diagram" role="img" aria-label="A host request passes through FSM_COS dependency resolution, validation and composition, then a RuntimeAssembly is handed back to the host">
+</div><div class="diagram" role="img" aria-label="A host request passes through FSM_COS dependency resolution, validation and composition, then a RuntimeAssembly is handed to the integration boundary">
 <div class="node"><strong>HOST REQUEST</strong><div class="sub">RuntimeManifest · catalog · optional configuration</div></div><div class="arrow">↓</div>
 <div class="boundary">FSM_COS · THE ASSEMBLY HALL</div>
 <div class="node"><strong>Resolve</strong><div class="sub">Discover the complete dependency closure</div></div><div class="arrow">↓</div>
 <div class="node"><strong>Validate & order</strong><div class="sub">Check identity, versions, edges and cycles</div></div><div class="arrow">↓</div>
 <div class="node"><strong>Compose</strong><div class="sub">Load prerequisites first · bounded arbitration</div></div><div class="arrow">↓</div>
-<div class="node"><strong>RuntimeAssembly</strong><div class="sub">Returned to the requesting host</div></div><div class="arrow">↓</div><div class="node"><strong>HOST OWNS WHAT FOLLOWS</strong><div class="sub">Execution · presentation · platform lifecycle</div></div>
+<div class="node"><strong>RuntimeAssembly</strong><div class="sub">Returned to the requesting host</div></div><div class="arrow">↓</div><div class="node"><strong>EXECUTION / HOST BOUNDARY</strong><div class="sub">FSM_Execution workflow lifecycle (when integrated) · host capabilities and presentation</div></div>
 </div></section>
 <section id="composition"><p class="eyebrow">01 / Enter the Assembly Hall</p><h2>A request is not an assembly. Composition makes the boundary explicit.</h2>
 <p class="muted">A host declares the capabilities it needs. FSM_COS resolves the requested roots and their transitive prerequisites, rejects an invalid or incomplete composition, loads in dependency-first order, performs bounded arbitration, and hands the resulting assembly back. Failure is a composition failure—not a partially successful application.</p>
 <div class="grid">
 <article class="card"><span class="tag">The request</span><h3>Declare intent</h3><p class="muted">The RuntimeManifest identifies the requested roots and exact runtime versions. Configuration is supplied through a separate host-owned source.</p></article>
 <article class="card"><span class="tag">The work</span><h3>Resolve the whole</h3><p class="muted">The catalog supplies domain-owned MicroBundles. FSM_COS validates the reachable graph, detects cycles and loads prerequisites before dependents.</p></article>
-<article class="card"><span class="tag">The handoff</span><h3>Return the assembly</h3><p class="muted">RuntimeAssembly is a composition result. It is not an application, scheduler, game loop, artifact repository or execution engine.</p></article>
+<article class="card"><span class="tag">The handoff</span><h3>Return the assembly</h3><p class="muted">RuntimeAssembly is a composition result. It is not an application or workflow runner. FSM_Execution owns workflow execution for its separate contract; the RuntimeAssembly adapter is not implemented yet.</p></article>
 </div>
 <div class="route" aria-label="Composition ownership flow"><span>MicroBundleDomain<br><small class="muted">What a capability is</small></span><b>→</b><span>MicroBundleRepository<br><small class="muted">Where immutable artifacts live</small></span><b>→</b><span>FSM_COS<br><small class="muted">How capabilities compose</small></span><b>→</b><span>Host + FSM_Execution<br><small class="muted">What runs, and when</small></span></div>
 </section>
@@ -51,7 +51,7 @@ section{padding:32px 0}h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03
 <div class="grid">
 <article class="card"><h3>MicroBundleDomain</h3><p class="muted">Owns the neutral MicroBundle contract, domain identity and capability declarations.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain">Visit the Domain ↗</a></article>
 <article class="card"><h3>MicroBundleRepository</h3><p class="muted">Owns artifact storage and retrieval. Repository addresses are not portable identities or runtime slots.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository">Visit the Repository ↗</a></article>
-<article class="card"><h3>FSM_Execution</h3><p class="muted">Owns execution orchestration and lifecycle. FSM_COS does not take over its scheduling responsibilities.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution">Visit the execution substrate ↗</a></article>
+<article class="card"><h3>FSM_Execution</h3><p class="muted">Owns workflow execution and lifecycle for its own contract. A direct RuntimeAssembly adapter is not implemented; FSM_COS does not take over execution scheduling.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution">Visit the execution substrate ↗</a></article>
 <article class="card"><h3>Host applications</h3><p class="muted">Supply manifests and catalogs, then own platform resources, permissions, presentation and application lifecycle.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.WebApp">Explore WebApp ↗</a></article>
 <article class="card"><h3>FSM_API</h3><p class="muted">Provides the FSM/state/context foundation used across the Workshop. FSM_COS has the separate job of composition.</p><a href="https://github.com/TrentBest/FSM_API">Explore FSM_API ↗</a></article>
 <article class="card"><h3>StoryBuilder</h3><p class="muted">Owns narrative records, world continuity and authored story structure—not FSM_COS composition semantics.</p><a href="https://github.com/TrentBest/StoryBuilder">Explore StoryBuilder source ↗</a></article>
