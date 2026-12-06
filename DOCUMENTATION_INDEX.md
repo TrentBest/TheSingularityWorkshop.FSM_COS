@@ -5,7 +5,7 @@
 
 This is the map for learning, using, and verifying FSM_COS. Follow the five-part reader journey below; you do not need to read every reference before building a consumer.
 
-**Product contract in one sentence:** FSM_COS accepts a `RuntimeManifest`, resolves requested MicroBundles through a host-supplied catalog, validates dependency closure, loads prerequisites before dependents, performs bounded arbitration, and returns a `RuntimeAssembly` to the host.
+**Product contract in one sentence:** FSM_COS accepts a `RuntimeManifest`, resolves requested MicroBundles through a host-supplied catalog, validates dependency closure, loads prerequisites before dependents, performs bounded arbitration, and returns a `RuntimeAssembly` across the execution/host boundary; FSM_Execution owns workflow execution for its separate contract, but the RuntimeAssembly adapter is not implemented yet.
 
 ## 01 — What is it?
 
@@ -16,6 +16,7 @@ Start with the concept before learning the vocabulary.
 - [Domain Boundary](docs/DOMAIN.md) — what belongs to FSM_COS versus MicroBundleDomain.
 - [Runtime Boundary](docs/RUNTIME_BOUNDARY.md) — the contract between composition and the host.
 - [Workshop Repository Guide](docs/WORKSHOP_REPOSITORIES.md) — which neighboring package owns which concern.
+- [Repository Experience Brief](docs/EXPERIENCE_BRIEF.md) — the Assembly Hall visitor journey, evidence classifications, current static-site limits, and proposed future cinematic.
 
 ## 02 — Why is it designed this way?
 
