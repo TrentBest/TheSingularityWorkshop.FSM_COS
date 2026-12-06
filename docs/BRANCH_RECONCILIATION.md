@@ -230,5 +230,18 @@ This checkpoint supersedes the development-head and Pages-status observations in
 - The FSM_Execution ownership correction is documentation-only. FSM_Execution's current workflow runner/coordinator contract is distinct from FSM_COS `RuntimeAssembly`; no adapter or package dependency was introduced.
 - No merge, branch deletion/ref rewrite, package publication, or Pages deployment was performed.
 
+
+## Documentation and execution-boundary follow-up — 2026-12-06 UTC
+
+After the prior checkpoint, FSM_COS documentation was reconciled with the renamed [TheSingularityWorkshop.FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) repository and its existing [RuntimeAssembly execution-contract issue #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/23). The changes are documentation-only; no FSM_Execution package dependency or RuntimeAssembly adapter was introduced.
+
+- Latest implementation/documentation source checkpoint: [`2b76e7a353c8485c5b381fe31208226b6da40a5d`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/2b76e7a353c8485c5b381fe31208226b6da40a5d) — `docs: repair execution-boundary line breaks`.
+- README, domain, architecture, runtime-boundary, consumer, theory, WebPage integration, NuGet README, Workshop repository map, and the relevant source SVG diagrams now distinguish composition, FSM_Execution workflow execution, and host manifestation. The docs explicitly state that FSM_Execution's current `WorkflowDefinition`/runner/coordinator contract is not yet adapted to FSM_COS `RuntimeAssembly`.
+- All remaining `FSM_Foundry` / `Foundry owns execution` references found in the FSM_COS Workshop repository map were replaced with `FSM_Execution`; a repository-scoped code search for `FSM_Foundry` returned no indexed matches.
+- Exact-head combined status returned no status entries. Benchmark/Sith checks were pending and CiAi/pack/CodeQL runs queued when inspected; no green result is claimed.
+- The live branch inventory remains exactly `development`, `master`, and `fix/markdown-footer-validation`. Sith policy remains non-compliant; the extra branch remains a manual deletion candidate only after PR #56 is resolved.
+- The Pages workflow for site revision [`cae098a8d33182964b7bea70f3e6a458b6c1df63`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/cae098a8d33182964b7bea70f3e6a458b6c1df63) was still queued/pending. No deployment was performed.
+- No merge, branch deletion/ref rewrite, package publication, or deployment was performed.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
