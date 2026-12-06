@@ -7,7 +7,8 @@ FSM_COS is a platform-neutral composition library. It does not ship a WebPage-sp
 
 ## Responsibility boundary
 
-- **FSM_Execution** — owns workflow execution and retained workflow lifecycle for its own contract; a RuntimeAssembly adapter is not implemented yet.\n- **WebPage / host** — owns platform lifecycle, user interface, routing, permissions, capability registration, and presentation.
+- **FSM_Execution** — owns workflow execution and retained workflow lifecycle for its own contract; a RuntimeAssembly adapter is not implemented yet.
+- **WebPage / host** — owns platform lifecycle, user interface, routing, permissions, capability registration, and presentation.
 - **Catalog / resolver** — locates and returns the MicroBundle instances requested by identity and version.
 - **Configuration source** — optionally supplies per-bundle configuration.
 - **FSM_COS** — validates the request and dependency closure, loads dependencies before dependents, runs bounded arbitration, and returns a `RuntimeAssembly` only after convergence.
