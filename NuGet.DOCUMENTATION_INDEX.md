@@ -29,6 +29,7 @@ This index is designed for the **installed NuGet package**. It links to document
 - [Learning Guide](docs/LEARNING_GUIDE.md) — follow a request through the composition pipeline.
 - [Runtime Manifest](docs/RUNTIME_MANIFEST.md) — request roots, versions, and supported metadata.
 - [RuntimeAssembly](docs/RUNTIME_ASSEMBLY.md) — what a successful composition returns.
+- [Runtime Experiences and Registry](docs/RUNTIME_EXPERIENCES.md) — retain multiple composed assemblies and explicitly select a runtime identity without implying execution or disposal.
 - [Arbitration](docs/ARBITRATION.md) — bounded reconciliation, convergence, and failure.
 - [WebPage Integration](docs/WEBPAGE_INTEGRATION.md) — host integration responsibilities.
 - [Run the minimal consumer](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/samples/FSM_COS.MinimalConsumer/Program.md) — source, command, and expected output.
