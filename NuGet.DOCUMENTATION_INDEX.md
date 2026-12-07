@@ -11,6 +11,7 @@ This index is designed for the **installed NuGet package**. It links to document
 
 - [What Is FSM_COS?](docs/WHAT_IS_FSM_COS.md) — the product in plain language, use cases, and explicit non-goals.
 - [Architecture at a Glance](docs/ARCHITECTURE.md) — component responsibilities and data flow.
+- [Architecture Origins](docs/ARCHITECTURE_ORIGINS.md) — the original Compute Operating System vision and how its foundational responsibilities evolved into explicit Workshop boundaries.
 - [Domain Boundary](docs/DOMAIN.md) — what belongs to FSM_COS versus MicroBundleDomain.
 - [Runtime Boundary](docs/RUNTIME_BOUNDARY.md) — the contract between composition and the host.
 - [Workshop Repository Guide](docs/WORKSHOP_REPOSITORIES.md) — which neighboring package owns which concern.
