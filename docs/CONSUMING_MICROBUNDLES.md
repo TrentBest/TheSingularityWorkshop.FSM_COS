@@ -40,6 +40,12 @@ The source can be an in-memory catalog, a repository adapter, local artifacts, g
 
 FSM_COS does not require a particular storage or delivery mechanism.
 
+## Retaining multiple runtime experiences
+
+A host that needs to keep more than one composed result can use the optional `RuntimeExperienceHost` / `RuntimeExperienceRegistry` helpers. `ComposeAndRegister` composes and retains a new `RuntimeAssembly` but does not change the current active selection. The host calls `TryActivate(runtimeId)` explicitly when it wants to change the selected identity. `ClearActive` clears the selection; `TryRemove` forgets a registry entry only and does not unload or dispose its MicroBundles.
+
+This is useful when a host prepares a replacement before switching which runtime identity it presents. It is **not** a running-process swap, workflow execution, deferred activation, or resource-lifetime manager. See [Runtime Experiences](RUNTIME_EXPERIENCES.md) for the complete behavior and tests.
+
 ### Portable Experience identity and the current runtime boundary
 
 The portable Experience manifest is defined by canonical ontology identity + exact version, with SHA-256 where the immutable artifact contract supplies or requires it. It must not contain either a Repository storage handle or a platform-local runtime slot.
