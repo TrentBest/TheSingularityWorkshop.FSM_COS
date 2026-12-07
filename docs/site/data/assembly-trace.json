@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "captureKind": "captured-from-real-dotnet-minimal-consumer",
+  "sourceSample": "samples/FSM_COS.MinimalConsumer/Program.cs",
+  "runtimeId": 1001,
+  "request": {
+    "roots": [
+      {
+        "bundleId": 1,
+        "version": "1.0.0",
+        "name": "Report"
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "bundleId": 2,
+      "name": "Data source",
+      "version": "1.0.0",
+      "dependencies": []
+    },
+    {
+      "bundleId": 1,
+      "name": "Report",
+      "version": "1.0.0",
+      "dependencies": [
+        2
+      ]
+    }
+  ],
+  "events": [
+    {
+      "phase": "loading",
+      "action": "bundle-loaded",
+      "bundleId": 2,
+      "roundIndex": null
+    },
+    {
+      "phase": "loading",
+      "action": "bundle-loaded",
+      "bundleId": 1,
+      "roundIndex": null
+    },
+    {
+      "phase": "arbitration",
+      "action": "bundle-arbitrated",
+      "bundleId": 2,
+      "roundIndex": 0
+    },
+    {
+      "phase": "arbitration",
+      "action": "bundle-arbitrated",
+      "bundleId": 1,
+      "roundIndex": 0
+    }
+  ],
+  "arbitration": {
+    "convergedRoundIndex": 0,
+    "roundsExecuted": 1,
+    "maximumRounds": 10
+  },
+  "result": {
+    "outcome": "succeeded",
+    "runtimeAssembly": "RuntimeAssembly",
+    "bundleIds": [
+      2,
+      1
+    ]
+  },
+  "execution": {
+    "performed": false,
+    "boundary": "FSM_Execution",
+    "reason": "The RuntimeAssembly adapter is not implemented; no workflow execution was performed."
+  }
+}
