@@ -79,7 +79,7 @@ Start with the overview, then choose the exhibit closest to the question you hav
 
 **Deep dive:** [Runtime Experiences](RUNTIME_EXPERIENCES.md) · [Runtime Boundary](RUNTIME_BOUNDARY.md).
 
-### 07 — The crane metaphor
+### 08 — The crane metaphor
 
 ![FSM_COS crane illustration](assets/fsm-cos-crane.svg)
 
