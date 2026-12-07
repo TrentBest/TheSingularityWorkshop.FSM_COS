@@ -133,6 +133,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
   - [FSM_API](https://github.com/TrentBest/FSM_API) supplies FSM and state/context primitives.
   - [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) owns workflow execution/lifecycle for its own contract; the typed RuntimeAssembly bridge is tracked in [issue #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/23).
   - [StoryBuilder](https://github.com/TrentBest/StoryBuilder) coordinates the shared Workshop visitor journey; FSM_COS owns this domain's technical truth and evidence.
+  - [Renderer #29](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29) defines the renderer-neutral observer-to-presentation handoff; [Visualize #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52) tracks the host-controlled observer contract; [Visualize #53](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/53) tracks reusable Renderer-to-Visualize integration. The Assembly Hall is a prospective consumer of these contracts, not an implemented integration.
 
 ## Acceptance record
 
@@ -150,7 +151,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
 **Reviewed by repository owner:** Pending  
 **Review date (UTC):** 2026-12-07 draft  
 **Brief revision basis:** `5d1bfc9c28f5e23d2c0921093944593859bd71ca`; implementation evidence remains pinned per row above.  
-**Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach; define the captured .NET composition trace format; exact contract and acceptance tests for FSM_Execution integration.
+**Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach through existing issues #29, #52, and #53; define the captured .NET composition trace format; exact contract and acceptance tests for FSM_Execution integration.
 
 ---
 
