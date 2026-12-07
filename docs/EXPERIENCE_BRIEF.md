@@ -72,7 +72,7 @@ The current portal is a responsive static guide with section navigation, a skip 
 
 - **Scene authority:** FSM_COS owns the composition semantics and the trace/fixture that describes what the hall demonstrates.
 - **3D representation:** coordinate with Renderer and Visualize. Visualize already has a perspective-projected 3D mesh proof and a browser WebGPU Soldier Field lab; Renderer owns observer/representation policy. These are reusable foundations, not proof that a production 3D hall renderer is already integrated.
-- **Preferred proof ladder:** first generate a deterministic composition trace from the real .NET minimal consumer and render that exact trace in the scene; then add an interactive, fixture-backed composition instrument; include the real `RuntimeExperienceHost` / `RuntimeExperienceRegistry` retention-and-selection behavior as a second source-backed exhibit; only later claim live browser execution if the actual FSM_COS contract can be hosted and tested there.
+- **Preferred proof ladder:** first generate a deterministic composition trace from the real .NET minimal consumer and render that exact trace in the scene; the current candidate artifact is [`docs/site/data/assembly-trace.json`](site/data/assembly-trace.json), regenerated and drift-checked by the package workflow (verification pending); then add an interactive, fixture-backed composition instrument; include the real `RuntimeExperienceHost` / `RuntimeExperienceRegistry` retention-and-selection behavior as a second source-backed exhibit; only later claim live browser execution if the actual FSM_COS contract can be hosted and tested there.
 - **No false telemetry:** an exported .NET trace is a captured real result; an interactive browser fixture is simulated; authored lighting, particles, and ambient motion are illustrative. Label each accurately.
 - **No engine substitution:** do not introduce a third-party engine or a parallel runtime without an architecture review. Use Workshop Renderer/Visualize contracts where their current implementation supports the required behavior.
 - **Fallback:** a concise static composition summary and direct technical references remain available if WebGPU is unavailable. The 3D experience must not make the browser's graphics capability a gate to understanding or evidence.
@@ -150,7 +150,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
 
 **Reviewed by repository owner:** Pending  
 **Review date (UTC):** 2026-12-07 draft  
-**Brief revision basis:** `5d1bfc9c28f5e23d2c0921093944593859bd71ca`; implementation evidence remains pinned per row above.  
+**Brief revision basis:** `f68c97062249b3a189d2453e00097fb9222dfaf9`; implementation evidence remains pinned per row above.  
 **Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach through existing issues #29, #52, and #53; define the captured .NET composition trace format; exact contract and acceptance tests for FSM_Execution integration.
 
 ---
