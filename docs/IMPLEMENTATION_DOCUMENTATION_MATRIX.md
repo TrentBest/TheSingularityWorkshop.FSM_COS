@@ -24,10 +24,11 @@ RuntimeManifest
     -> supply resolved configuration
     -> bounded arbitration / convergence
     -> RuntimeAssembly
-    -> host owns execution, presentation, and lifecycle
+    -> optional RuntimeExperienceHost / Registry retains assemblies and tracks selected runtime identity
+    -> host / FSM_Execution own execution, presentation, and application lifecycle
 ```
 
-A failure in the composition path must not be described as a successful assembly. The host owns artifact acquisition and delivery, execution scheduling, UI/rendering, and application lifecycle.
+A failure in the composition path must not be described as a successful assembly. The the host owns artifact acquisition and delivery, execution scheduling, UI/rendering, and application lifecycle; FSM_COS optionally retains composition results and tracks active runtime identity metadata.
 
 ## Source, documentation, and tests
 
@@ -44,7 +45,7 @@ A failure in the composition path must not be described as a successful assembly
 | Load compensation / rollback contract | [IMicroBundleRollback.cs](../src/FSM_COS/IMicroBundleRollback.cs), [FsmCos.cs](../src/FSM_COS/FsmCos.cs) | [Consuming MicroBundles](CONSUMING_MICROBUNDLES.md), [Composition Failures](COMPOSITION_FAILURES.md) | [FsmCosTests.cs](../tests/FSM_COS.Tests/FsmCosTests.cs) |
 | Successful assembly lookup and configuration access | [RuntimeAssembly.cs](../src/FSM_COS/RuntimeAssembly.cs), [MicroBundleReference.cs](../src/FSM_COS/MicroBundleReference.cs) | [RuntimeAssembly](RUNTIME_ASSEMBLY.md) | [ResolvedRuntimeTests.cs](../tests/FSM_COS.Tests/ResolvedRuntimeTests.cs), [FsmCosTests.cs](../tests/FSM_COS.Tests/FsmCosTests.cs) |
 | Staged load metadata and deferred promotion evaluation | [RuntimeManifestLoadPlan.cs](../src/FSM_COS/RuntimeManifestLoadPlan.cs), [RuntimeManifestSchedule.cs](../src/FSM_COS/RuntimeManifestSchedule.cs), [ManifestLoadStage.cs](../src/FSM_COS/ManifestLoadStage.cs), [IManifestLoadEvaluator.cs](../src/FSM_COS/IManifestLoadEvaluator.cs) | [Staged Manifest Loading](STAGED_MANIFEST_LOADING.md) | [RuntimeManifestPlanningTests.cs](../tests/FSM_COS.Tests/RuntimeManifestPlanningTests.cs) |
-| Multi-experience registration, selection, and host handoff | [RuntimeExperienceHost.cs](../src/FSM_COS/RuntimeExperienceHost.cs), [RuntimeExperienceRegistry.cs](../src/FSM_COS/RuntimeExperienceRegistry.cs) | [Runtime Boundary](RUNTIME_BOUNDARY.md), [RuntimeAssembly](RUNTIME_ASSEMBLY.md) | [RuntimeExperienceRegistryTests.cs](../tests/FSM_COS.Tests/RuntimeExperienceRegistryTests.cs) |
+| Multi-experience registration, selection, and host handoff | [RuntimeExperienceHost.cs](../src/FSM_COS/RuntimeExperienceHost.cs), [RuntimeExperienceRegistry.cs](../src/FSM_COS/RuntimeExperienceRegistry.cs) | [Runtime Experiences](RUNTIME_EXPERIENCES.md), [Runtime Boundary](RUNTIME_BOUNDARY.md) | [RuntimeExperienceRegistryTests.cs](../tests/FSM_COS.Tests/RuntimeExperienceRegistryTests.cs) |
 | Dependency-direction / optional AI and GUI capability composition | [FSM_COS.csproj](../src/FSM_COS/FSM_COS.csproj) and test fixture types | [Architecture](ARCHITECTURE.md), [Domain](DOMAIN.md) | [AiGuiCapabilityHandoffTests.cs](../tests/FSM_COS.Tests/AiGuiCapabilityHandoffTests.cs) |
 | Public use-case and source relationship diagrams | [src/FSM_COS](../src/FSM_COS), [tests/FSM_COS.Tests](../tests/FSM_COS.Tests) | [UML index](UML/README.md), [UML inventory](UML/INVENTORY.md) | Diagram coverage and generation scope must be checked against the current source/test tree |
 
