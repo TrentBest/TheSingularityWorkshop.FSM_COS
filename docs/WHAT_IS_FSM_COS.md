@@ -35,7 +35,7 @@ The request names the root MicroBundles and requested versions. FSM_COS discover
 
 A successful `RuntimeAssembly` is a composition handoff. It is not proof that all bundles are semantically compatible, and it does not start an application or render an interface. FSM_COS also includes optional `RuntimeExperienceHost` and `RuntimeExperienceRegistry` helpers for retaining multiple assemblies and selecting a runtime ID; that selection is metadata only and does not execute, launch, unload, or dispose anything. See [Runtime Experiences](RUNTIME_EXPERIENCES.md).
 
-### Five important terms
+### Core terms
 
 | Term | Meaning |
 |---|---|
