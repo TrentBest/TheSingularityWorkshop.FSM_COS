@@ -66,7 +66,8 @@ FSM_COS also provides optional `RuntimeExperienceHost` and `RuntimeExperienceReg
 | Interpreting configuration bytes | The relevant MicroBundle |
 | Serializing manifests or configuration | Serialization layer, such as [FSM_Serialization](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization) |
 | Workflow execution and retained workflow lifecycle | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution), for its own workflow contract; direct RuntimeAssembly integration is not implemented |
-| Selected runtime identity metadata among retained composition results | `RuntimeExperienceRegistry` (optional FSM_COS helper) |\n| Platform capabilities, application-specific lifecycle, UI, and presentation | Host and its adapters |
+| Selected runtime identity metadata among retained composition results | `RuntimeExperienceRegistry` (optional FSM_COS helper) |
+| Platform capabilities, application-specific lifecycle, UI, and presentation | Host and its adapters |
 | Rendering GUI, browser pages, desktop windows, or Unity scenes | Host-specific presentation/integration layer |
 | User interaction policy, permissions, credentials, networking, and storage | Host and its chosen infrastructure |
 | Executing a selected assembly, switching a running application/process, activating deferred bundles, refreshing a live assembly, unloading/disposal, and retirement | Not implemented by the current FSM_COS package |
