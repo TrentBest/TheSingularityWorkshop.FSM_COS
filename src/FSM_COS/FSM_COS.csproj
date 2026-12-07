@@ -65,6 +65,7 @@
     <None Include="../../samples/FSM_COS.MinimalConsumer/Program.cs" Pack="true" PackagePath="samples/FSM_COS.MinimalConsumer/" />
     <None Include="../../docs/ARBITRATION.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/RUNTIME_ASSEMBLY.md" Pack="true" PackagePath="docs/" />
+    <None Include="../../docs/RUNTIME_EXPERIENCES.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/RUNTIME_BOUNDARY.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/RUNTIME_MANIFEST.md" Pack="true" PackagePath="docs/" />
     <None Include="../../docs/STAGED_MANIFEST_LOADING.md" Pack="true" PackagePath="docs/" />
