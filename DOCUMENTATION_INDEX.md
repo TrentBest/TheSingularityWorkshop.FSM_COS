@@ -16,7 +16,7 @@ Start with the concept before learning the vocabulary.
 - [Domain Boundary](docs/DOMAIN.md) — what belongs to FSM_COS versus MicroBundleDomain.
 - [Runtime Boundary](docs/RUNTIME_BOUNDARY.md) — the contract between composition and the host.
 - [Workshop Repository Guide](docs/WORKSHOP_REPOSITORIES.md) — which neighboring package owns which concern.
-- [Repository Experience Brief](docs/EXPERIENCE_BRIEF.md) — the Assembly Hall visitor journey, evidence classifications, current static-site limits, and proposed future cinematic.
+- [Repository Experience Brief](docs/EXPERIENCE_BRIEF.md) — the first-person 3D Assembly Hall direction, spatial grammar, evidence classifications, and current static-site limits.
 
 ## 02 — Why is it designed this way?
 
