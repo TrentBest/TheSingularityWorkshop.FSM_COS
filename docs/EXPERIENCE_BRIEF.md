@@ -1,3 +1,5 @@
+![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
+
 # FSM_COS Repository Experience Brief
 
 > **Status: draft for repository-owner review.** This brief records the current truth and a proposed visitor journey. It is not evidence that a cinematic, interactive runtime, or Pages deployment exists.
@@ -7,7 +9,7 @@
 - **Repository:** [TheSingularityWorkshop.FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS)
 - **Accountable owner:** Repository owner
 - **Purpose in one sentence:** Compose a host-declared request into a validated, dependency-ordered MicroBundle RuntimeAssembly, without becoming the application or its execution engine.
-- **Intended visitor:** Software architects, runtime/integration engineers, Workshop domain builders, and curious developers learning how independently authored capabilities can be composed.
+- **Intended visitor:** Technically fluent builders and game-literate players who can read a space through movement, interaction, and system feedback. This is not a beginner game tutorial or a controller lesson.
 - **What the visitor should understand after the opening:** A manifest expresses what is wanted; a host-supplied catalog makes capabilities resolvable; FSM_COS validates and composes the dependency closure; the result is handed across a separate execution/host boundary.
 - **Primary destination / Pages URL:** https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/
 - **Return path to the Workshop:** [StoryBuilder Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) and the local [Workshop Repository Guide](WORKSHOP_REPOSITORIES.md).
@@ -36,12 +38,55 @@
 
 ## Navigation model
 
-- [ ] FPS / first-person
+- [x] FPS / first-person (target experience; not yet implemented)
 - [ ] RPG / point-and-click
-- [x] Domain-specific guided/static composition observatory
-- [ ] Static / guided authoring journey (the current portal is a static technical guide; a more immersive guided experience remains proposed)
+- [ ] Domain-specific guided/static composition observatory
+- [x] Static / guided technical reference (current implementation only)
 
-The current portal is a responsive static guide with section navigation, a skip link, and direct routes to source, contracts, and evidence. It is not a live .NET runtime, interactive composition editor, or application host.
+The current portal is a responsive static guide with section navigation, a skip link, and direct routes to source, contracts, and evidence. The target experience is a first-person 3D Assembly Hall. Do not describe the target as implemented until the scene, controls, interaction loop, browser tests, and Pages artifact exist.
+
+## 3D Assembly Hall — experience direction
+
+**Design rule:** the visitor enters an operating composition facility. They are not asked to read a README, complete a beginner tutorial, or learn a game controller. The intended player already understands first-person movement and environmental interaction. The space itself communicates the package's purpose.
+
+### Spatial grammar
+
+1. **Arrival / Host Intake:** a manifest console presents the host's requested roots and versions. A host-supplied catalog is represented as independently authored capability modules arriving from distinct bays.
+2. **Dependency Atrium:** the player can move among modules. Selecting a requested root reveals its dependency closure as physical links/conduits. Missing dependencies and cycles must appear as visibly blocked composition states, not silently disappear.
+3. **Validation Gate:** a preflight chamber exposes identity, version, relationship, and resource-limit checks. Invalid composition cannot proceed to the assembly floor.
+4. **Load Sequence:** capability modules move or illuminate in prerequisite-first order. The sequence must be derived from a real FSM_COS result or an exact captured output from the minimal consumer—not an invented animation order.
+5. **Arbitration Core:** a bounded convergence instrument shows arbitration iterations and its configured limit. Convergence and exhaustion have distinct terminal presentations.
+6. **Assembly Handoff:** successful composition forms the RuntimeAssembly at a transfer gantry. A separate, clearly marked boundary leads toward FSM_Execution / host consumption. Do not animate workflow execution as though the adapter exists.
+7. **Inspection Catwalk:** source, tests, API contracts, Gallery, theory, and evidence remain available as in-world inspection points without turning the whole experience into floating documentation panels.
+
+### Player model and interaction
+
+- Primary mode: first-person traversal with familiar mouse-look and WASD movement; gamepad support is optional, not a prerequisite.
+- Interaction is contextual and deliberate: inspect, select, activate, compare, and observe. Avoid forced tutorial popups, quiz gates, arbitrary collectibles, XP, or unrelated combat.
+- The visitor should be able to approach the machinery in any order, then activate a composed demonstration when ready.
+- No artificial difficulty should obscure the domain. The challenge is understanding a real composition system through its behavior, not mastering a game mechanic.
+- Preserve direct access to Skip, Replay, source/evidence inspection, and a fast route to the central demonstration.
+
+### Technical implementation and evidence boundary
+
+- **Scene authority:** FSM_COS owns the composition semantics and the trace/fixture that describes what the hall demonstrates.
+- **3D representation:** coordinate with Renderer and Visualize. Visualize already has a perspective-projected 3D mesh proof and a browser WebGPU Soldier Field lab; Renderer owns observer/representation policy. These are reusable foundations, not proof that a production 3D hall renderer is already integrated.
+- **Preferred proof ladder:** first generate a deterministic composition trace from the real .NET minimal consumer and render that exact trace in the scene; then add an interactive, fixture-backed composition instrument; only later claim live browser execution if the actual FSM_COS contract can be hosted and tested there.
+- **No false telemetry:** an exported .NET trace is a captured real result; an interactive browser fixture is simulated; authored lighting, particles, and ambient motion are illustrative. Label each accurately.
+- **No engine substitution:** do not introduce a third-party engine or a parallel runtime without an architecture review. Use Workshop Renderer/Visualize contracts where their current implementation supports the required behavior.
+- **Fallback:** a concise static composition summary and direct technical references remain available if WebGPU is unavailable. The 3D experience must not make the browser's graphics capability a gate to understanding or evidence.
+
+### Experience acceptance
+
+- The hall is genuinely navigable in 3D, not a 2D page with a perspective background.
+- Every major space maps to a real FSM_COS responsibility or an explicitly labelled integration boundary.
+- A dependency-first assembly sequence is traceable to a real test/sample result.
+- Missing dependency, invalid graph, arbitration exhaustion, and successful assembly are distinguishable.
+- The RuntimeAssembly handoff is visually separate from FSM_Execution execution, which remains unimplemented until its typed adapter is delivered.
+- The player can skip, replay, inspect, and leave without forced onboarding.
+- Browser interaction, keyboard focus, reduced motion, sound-off equivalence, and no-WebGPU fallback are tested.
+- The exact source revision, scene artifact, and browser acceptance evidence are linked from the visitor-facing status panel.
+
 
 ## Technical truth and evidence
 
@@ -66,11 +111,11 @@ A successful RuntimeAssembly proves composition convergence under the documented
 ## Visual and audio ownership
 
 - **Visualization source / owner:** FSM_COS owns its authored composition diagrams and their source/provenance. GUI.SVG/Visualize integration must be claimed only where the generator and source revision are documented.
-- **Rendering source / owner:** The current Pages portal is static HTML/CSS/SVG. It does not claim Renderer runtime integration.
+- **Rendering source / owner:** The current Pages portal is static HTML/CSS/SVG. The proposed 3D hall should consume Renderer/Visualize contracts only where exact source and test evidence support the integration.
 - **Audio or score source / owner:** None currently.
 - **Asset provenance and approval:** Repository-authored SVG/HTML; no external media.
 - **Fallback when an optional provider is unavailable:** Text, static diagrams, and direct documentation/source links remain the complete fallback.
-- **Unverified integrations that must not be implied:** RuntimeAssembly-to-FSM_Execution adapter, live execution trace, interactive .NET runtime in the browser, Renderer-owned scene, live GUI.SVG data binding, audio playback, and published Pages deployment.
+- **Unverified integrations that must not be implied:** RuntimeAssembly-to-FSM_Execution adapter, live execution trace, interactive .NET runtime in the browser, production Renderer/Visualize 3D scene integration, live GUI.SVG data binding, audio playback, and published Pages deployment.
 
 ## Status and visitor handoff
 
@@ -100,6 +145,11 @@ A successful RuntimeAssembly proves composition convergence under the documented
 - [ ] Future cinematic/interactive experience has been implemented and tested.
 
 **Reviewed by repository owner:** Pending  
-**Review date (UTC):** 2026-12-06 draft  
-**Source revision:** `4358ab3ca36a6a43902cca359f6be527a66ff618`  
+**Review date (UTC):** 2026-12-07 draft  
+**Brief revision basis:** `5d1bfc9c28f5e23d2c0921093944593859bd71ca`; implementation evidence remains pinned per row above.  
 **Outstanding decisions:** Owner review of the opening premise and visitor journey; whether a live composition explorer is a suitable first interactive exhibit; exact contract and acceptance tests for FSM_Execution integration.
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
