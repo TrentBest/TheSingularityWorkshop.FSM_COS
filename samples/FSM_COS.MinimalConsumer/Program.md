@@ -8,7 +8,7 @@
 
 ## Purpose
 
-Demonstrates the smallest useful consumer path: define two MicroBundles, declare that the requested report depends on a data source, resolve them through an in-memory `IMicroBundleCatalog`, submit a `RuntimeManifest`, and let `FsmCos.Execute` return a dependency-ordered `RuntimeAssembly`.
+Demonstrates the smallest useful consumer path: define two MicroBundles, declare that the requested report depends on a data source, resolve them through an in-memory `IMicroBundleCatalog`, submit a `RuntimeManifest`, and let `FsmCos.Execute` return a dependency-ordered `RuntimeAssembly`. With `--write-trace`, the same execution emits a deterministic JSON record of observed load/arbitration callbacks and the returned assembly for the future Assembly Hall scene.
 
 The sample is illustrative. It does not implement persistence, network resolution, application execution, or a production catalog.
 
@@ -62,6 +62,7 @@ The diagram summarizes the sample's local types and their roles. Public API sign
 2. **Observe dependency closure:** request only the report bundle and see the catalog resolve its prerequisite.
 3. **Verify order:** inspect the printed assembly order; the data source must precede the report.
 4. **Replace the catalog:** implement `IMicroBundleCatalog` against a real host-owned source without changing the manifest/composition boundary.
+5. **Capture the Assembly Hall trace:** run with `--write-trace docs/site/data/assembly-trace.json`; the committed JSON is regenerated and checked by CI from the real .NET sample.
 
 ## Important boundaries
 
@@ -72,7 +73,13 @@ The diagram summarizes the sample's local types and their roles. Public API sign
 
 ## Reproduce
 
-Run `samples/FSM_COS.MinimalConsumer/FSM_COS.MinimalConsumer.csproj` under the repository's supported .NET SDK and dependency setup. CI's consumer verification is the authoritative automated check; this companion page is documentation, not evidence of a fresh run.
+Run `samples/FSM_COS.MinimalConsumer/FSM_COS.MinimalConsumer.csproj` under the repository's supported .NET SDK and dependency setup. To regenerate the captured trace from the same execution:
+
+```bash
+dotnet run --project samples/FSM_COS.MinimalConsumer/FSM_COS.MinimalConsumer.csproj --configuration Release -- --write-trace docs/site/data/assembly-trace.json
+```
+
+The trace records callback order, the zero-based convergence round index, and the actual returned assembly order. It explicitly records that downstream FSM_Execution was not invoked. CI regenerates the file and requires a clean diff; this companion page is documentation, not evidence of a fresh run.
 
 ---
 
