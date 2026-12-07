@@ -40,6 +40,8 @@ The kernel owns the algorithm that composes the requested set. It does not own t
 
 The catalog and configuration source are injected boundaries. FSM_COS does not require a specific database, blob store, network protocol, artifact repository, or editor.
 
+The registry behavior is documented in [Runtime Experiences](RUNTIME_EXPERIENCES.md), including duplicate identity, selection, removal, and non-disposal semantics.
+
 ## 02 — Why keep ownership explicit?
 
 ### The design invariant
