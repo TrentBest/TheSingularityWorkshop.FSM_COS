@@ -27,7 +27,7 @@
 
 FSM_COS **directly depends on [FSM_API](https://github.com/TrentBest/FSM_API)** for finite-state-machine and state/context primitives used by the Workshop runtime model. The COS layer has a different job: **composition**. FSM_COS does not schedule every process, run the application loop, render the GUI, or become the finished application.
 
-**[Run the minimal consumer](#-04-see-it-in-a-minute)** · **[Why use FSM_COS?](#-02-why-use-a-compute-operating-system)** · **[Browse the living Gallery](docs/GALLERY.md)** · **[Read the consumer guide](docs/CONSUMING_MICROBUNDLES.md)**
+**[Run the minimal consumer](#-04-see-it-in-a-minute)** · **[Why use FSM_COS?](#-02-why-use-a-compute-operating-system)** · **[Browse the living Gallery](docs/GALLERY.md)** · **[Runtime experiences](docs/RUNTIME_EXPERIENCES.md)** · **[Read the consumer guide](docs/CONSUMING_MICROBUNDLES.md)**
 
 ## 🟦 01 — What does FSM_COS do?
 
@@ -50,7 +50,7 @@ Host / authoring system
 FSM_Execution / host consumes the result when an integration is supplied
 ```
 
-A MicroBundle is a domain-defined unit of capability or behavior. The MicroBundle contract belongs to [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain); FSM_COS consumes that contract and defines how the requested pieces are composed. A `RuntimeAssembly` is the result of composition—not a promise that every bundle is compatible, an application is running, or a user interface has appeared.
+A MicroBundle is a domain-defined unit of capability or behavior. The MicroBundle contract belongs to [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain); FSM_COS consumes that contract and defines how the requested pieces are composed. A `RuntimeAssembly` is the result of composition—not a promise that every bundle is compatible, an application is running, or a user interface has appeared. `RuntimeExperienceHost` and `RuntimeExperienceRegistry` can retain multiple assemblies and track an explicitly selected runtime ID; they do not execute, activate, unload, or dispose those bundles. See [Runtime Experiences](docs/RUNTIME_EXPERIENCES.md).
 
 ## 🟣 02 — Why use a Compute Operating System?
 
@@ -80,7 +80,7 @@ The key distinction is simple: **the manifest says what is wanted, FSM_COS assem
 |---|---|
 | [FSM_API](https://github.com/TrentBest/FSM_API) | Finite-state-machine and state/context primitives used by the Workshop ecosystem. |
 | [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain) | Defines the MicroBundle domain contract consumed by FSM_COS. |
-| **FSM_COS** | Resolves, validates, loads, and arbitrates a requested MicroBundle composition; returns `RuntimeAssembly`. |
+| **FSM_COS** | Resolves, validates, loads, and arbitrates a requested MicroBundle composition; returns `RuntimeAssembly`; optionally retains multiple assemblies and tracks selected runtime identity. |
 | [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) | Owns workflow execution and lifecycle for its workflow contract; direct `RuntimeAssembly` integration is not implemented yet. |
 | Host / application | Supplies the catalog and optional configuration source; registers permitted capabilities and owns platform integration, UI, and presentation. |
 | [FSM_Serialization](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization) | Handles representation/serialization concerns; it is not the composition kernel. |
