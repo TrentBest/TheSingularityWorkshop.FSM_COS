@@ -73,6 +73,12 @@ Start with the overview, then choose the exhibit closest to the question you hav
 
 **Deep dive:** [Consuming MicroBundles](CONSUMING_MICROBUNDLES.md) · [Theory](THEORY.md).
 
+### 07 — Runtime Experience Registry
+
+**See:** multiple successfully composed assemblies retained side by side, with an explicit selected-runtime marker. The selection changes registry metadata only; it does not start or stop an application or workflow, and removal does not unload bundles.
+
+**Deep dive:** [Runtime Experiences](RUNTIME_EXPERIENCES.md) · [Runtime Boundary](RUNTIME_BOUNDARY.md).
+
 ### 07 — The crane metaphor
 
 ![FSM_COS crane illustration](assets/fsm-cos-crane.svg)
