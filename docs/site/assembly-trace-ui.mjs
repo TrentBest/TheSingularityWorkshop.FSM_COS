@@ -44,6 +44,9 @@ async function start() {
     const trace = await response.json();
     const model = createAssemblyHallModel(trace);
     const rootIds = new Set(model.roots.map(bundle => bundle.bundleId));
+    rootsHost.replaceChildren();
+    orderHost.replaceChildren();
+    eventsHost.replaceChildren();
 
     status.textContent = `Captured .NET result verified · runtime ${model.runtimeId} · schema v1`;
     for (const root of model.roots) {
