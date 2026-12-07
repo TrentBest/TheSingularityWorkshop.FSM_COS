@@ -57,7 +57,8 @@ The current portal is a responsive static guide with section navigation, a skip 
 4. **Load Sequence:** capability modules move or illuminate in prerequisite-first order. The sequence must be derived from a real FSM_COS result or an exact captured output from the minimal consumer—not an invented animation order.
 5. **Arbitration Core:** a bounded convergence instrument shows arbitration iterations and its configured limit. Convergence and exhaustion have distinct terminal presentations.
 6. **Assembly Handoff:** successful composition forms the RuntimeAssembly at a transfer gantry. A separate, clearly marked boundary leads toward FSM_Execution / host consumption. Do not animate workflow execution as though the adapter exists.
-7. **Inspection Catwalk:** source, tests, API contracts, Gallery, theory, and evidence remain available as in-world inspection points without turning the whole experience into floating documentation panels.
+7. **Experience Registry Gallery:** multiple retained RuntimeAssembly bays show that a host can compose and register a replacement before explicitly changing the selected runtime ID. The active marker changes; the registry does not launch, execute, unload, or dispose the bundles.
+8. **Inspection Catwalk:** source, tests, API contracts, Gallery, theory, and evidence remain available as in-world inspection points without turning the whole experience into floating documentation panels.
 
 ### Player model and interaction
 
@@ -71,7 +72,7 @@ The current portal is a responsive static guide with section navigation, a skip 
 
 - **Scene authority:** FSM_COS owns the composition semantics and the trace/fixture that describes what the hall demonstrates.
 - **3D representation:** coordinate with Renderer and Visualize. Visualize already has a perspective-projected 3D mesh proof and a browser WebGPU Soldier Field lab; Renderer owns observer/representation policy. These are reusable foundations, not proof that a production 3D hall renderer is already integrated.
-- **Preferred proof ladder:** first generate a deterministic composition trace from the real .NET minimal consumer and render that exact trace in the scene; then add an interactive, fixture-backed composition instrument; only later claim live browser execution if the actual FSM_COS contract can be hosted and tested there.
+- **Preferred proof ladder:** first generate a deterministic composition trace from the real .NET minimal consumer and render that exact trace in the scene; then add an interactive, fixture-backed composition instrument; include the real `RuntimeExperienceHost` / `RuntimeExperienceRegistry` retention-and-selection behavior as a second source-backed exhibit; only later claim live browser execution if the actual FSM_COS contract can be hosted and tested there.
 - **No false telemetry:** an exported .NET trace is a captured real result; an interactive browser fixture is simulated; authored lighting, particles, and ambient motion are illustrative. Label each accurately.
 - **No engine substitution:** do not introduce a third-party engine or a parallel runtime without an architecture review. Use Workshop Renderer/Visualize contracts where their current implementation supports the required behavior.
 - **Fallback:** a concise static composition summary and direct technical references remain available if WebGPU is unavailable. The 3D experience must not make the browser's graphics capability a gate to understanding or evidence.
@@ -79,6 +80,7 @@ The current portal is a responsive static guide with section navigation, a skip 
 ### Experience acceptance
 
 - The hall is genuinely navigable in 3D, not a 2D page with a perspective background.
+- The Experience Registry Gallery demonstrates compose/register, explicit selection, clear selection, and registry removal without depicting execution or disposal.
 - Every major space maps to a real FSM_COS responsibility or an explicitly labelled integration boundary.
 - A dependency-first assembly sequence is traceable to a real test/sample result.
 - Missing dependency, invalid graph, arbitration exhaustion, and successful assembly are distinguishable.
@@ -95,6 +97,7 @@ The current portal is a responsive static guide with section navigation, a skip 
 | FSM_COS resolves requested roots through a host-supplied catalog | Implemented / source-checked | `src/FSM_COS/FsmCos.cs` | `tests/FSM_COS.Tests/FsmCosTests.cs`; minimal consumer | `4358ab3ca36a6a43902cca359f6be527a66ff618` |
 | FSM_COS validates reachable dependency closure before bundle loading | Implemented / source-checked | `src/FSM_COS/FsmCos.cs` | dependency, cycle, identity, and resource-limit tests | `4358ab3ca36a6a43902cca359f6be527a66ff618` |
 | Dependencies load before dependents; arbitration is bounded; successful composition returns RuntimeAssembly | Implemented / source-checked | `src/FSM_COS/FsmCos.cs`, `src/FSM_COS/RuntimeAssembly.cs` | `tests/FSM_COS.Tests/FsmCosTests.cs`; [minimal consumer recipe](../samples/FSM_COS.MinimalConsumer/Program.md) | `4358ab3ca36a6a43902cca359f6be527a66ff618` |
+| RuntimeExperienceHost composes/registers without activation; RuntimeExperienceRegistry retains multiple assemblies and tracks selected runtime identity | Implemented / source-checked | `src/FSM_COS/RuntimeExperienceHost.cs`, `src/FSM_COS/RuntimeExperienceRegistry.cs` | `tests/FSM_COS.Tests/RuntimeExperienceRegistryTests.cs`; [Runtime Experiences](RUNTIME_EXPERIENCES.md) | Current development source; exact-head CI verification pending |
 | Animated dependency diagrams show actual live composition | Not claimed | `docs/assets/*.svg` | Diagrams are authored explanatory visuals, not runtime telemetry | `4358ab3ca36a6a43902cca359f6be527a66ff618` |
 | FSM_Execution consumes RuntimeAssembly | Planned / not implemented | Cross-repository contract: [FSM_Execution #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/23) | Current WorkflowDefinition/runner/coordinator contract is distinct; no adapter exists | Not applicable |
 | Portable ontology/digest resolution is the public packaged API | Not claimed | Source-integration path is gated; see [FSM_COS #51](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/51) | Public package compatibility remains the numeric ID/version path | Not applicable |
