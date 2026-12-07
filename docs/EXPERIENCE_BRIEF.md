@@ -120,8 +120,8 @@ A successful RuntimeAssembly proves composition convergence under the documented
 ## Status and visitor handoff
 
 - **Build status source:** [FSM_COS GitHub Actions](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions).
-- **Test status source:** Exact-head workflow evidence; latest documentation checkpoint was queued/pending when this brief was drafted.
-- **Pages artifact / workflow evidence:** [Pages workflow](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/workflows/pages.yml). The workflow verifies the static artifact and stamps the Workshop Jazz Hands signature. Deployment requires an explicit manual dispatch on development with deploy=true; no deployment is authorized or claimed.
+- **Test status source:** Exact-head workflow evidence. The latest source checkpoint recorded in this brief is c59072e9997744e324b9fb0aae84fc826631b697; its package, CiAi, Sith, benchmark, and CodeQL runs were queued/pending when this revision was written. See the Actions page for subsequent results.
+- **Pages artifact / workflow evidence:** [Pages workflow](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/workflows/pages.yml). The workflow verifies the static artifact and stamps the Workshop Jazz Hands signature. Deployment requires an explicit manual dispatch on development with deploy=true; no deployment is authorized or claimed. The 3D experience is tracked in [FSM_COS #61](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/61).
 - **Known limitations:** Current Pages experience is a static composition guide; cinematic and interactive runtime portrayal remain unverified; FSM_Execution does not yet consume RuntimeAssembly; the permanent branch inventory still includes the noncanonical fix/markdown-footer-validation branch.
 - **Next meaningful action for the visitor:** Run the [minimal consumer](../samples/FSM_COS.MinimalConsumer/Program.md), then explore [Architecture](ARCHITECTURE.md), [Theory](THEORY.md), [Runtime Boundary](RUNTIME_BOUNDARY.md), and [Gallery](GALLERY.md).
 - **Related repository handoffs and why they matter:**
@@ -134,20 +134,20 @@ A successful RuntimeAssembly proves composition convergence under the documented
 ## Acceptance record
 
 - [x] Opening explains this repository's actual purpose through the current static portal.
-- [ ] Future cinematic has Skip and Replay.
+- [ ] Future first-person 3D experience has Skip and Replay.
 - [x] Essential meaning survives sound-off; no audio is required.
 - [x] Reduced-motion handling exists for current static content and SVG diagrams.
-- [x] Current guided/static navigation is clearly distinguished from FPS/RPG.
+- [x] Current static guide is clearly distinguished from the planned first-person 3D experience.
 - [x] Status and source evidence are linked.
 - [x] Live, illustrative, and planned claims are distinguished.
 - [ ] Return-to-Workshop path has been owner-reviewed and browser-verified.
 - [ ] Latest exact-head build/test and Pages artifact checks have passed for the revision presented.
-- [ ] Future cinematic/interactive experience has been implemented and tested.
+- [ ] First-person 3D scene, interactions, and browser acceptance tests have been implemented.
 
 **Reviewed by repository owner:** Pending  
 **Review date (UTC):** 2026-12-07 draft  
 **Brief revision basis:** `5d1bfc9c28f5e23d2c0921093944593859bd71ca`; implementation evidence remains pinned per row above.  
-**Outstanding decisions:** Owner review of the opening premise and visitor journey; whether a live composition explorer is a suitable first interactive exhibit; exact contract and acceptance tests for FSM_Execution integration.
+**Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach; define the captured .NET composition trace format; exact contract and acceptance tests for FSM_Execution integration.
 
 ---
 
