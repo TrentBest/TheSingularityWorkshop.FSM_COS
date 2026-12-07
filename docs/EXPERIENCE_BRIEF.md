@@ -14,25 +14,25 @@
 - **Primary destination / Pages URL:** https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/
 - **Return path to the Workshop:** [StoryBuilder Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) and the local [Workshop Repository Guide](WORKSHOP_REPOSITORIES.md).
 
-## Opening cinematic
+## Opening sequence
 
 **Premise:** A host has a computation to assemble, but its capabilities were authored independently. The visitor enters the Assembly Hall to see how a declared request becomes a coherent composition.
 
-**Target duration:** 20–45 seconds for a future cinematic. The current site does not yet implement this opening.
+**Target duration:** 20–45 seconds for an optional in-world arrival sequence. The player enters in first person; this is not a mandatory cutscene or tutorial. The current site does not yet implement this opening.
 
-| Beat | Visitor sees / hears | Purpose | Evidence classification |
+| Beat | Player sees / experiences | Purpose | Evidence classification |
 |---|---|---|---|
 | Threshold | A host faces a set of independent capability modules and dependency relationships | Establish the real composition problem | Illustrative / proposed |
 | Reveal | A RuntimeManifest names requested roots and versions; a host-supplied catalog makes the bundles available | Show the actual inputs and ownership boundary | Source-grounded concept |
 | Demonstration | A requested capability expands into its dependency closure; prerequisites load first; bounded arbitration converges | Demonstrate the core value without pretending the diagram is live telemetry | Source-grounded illustration; live execution not yet connected to the cinematic |
 | Identity | “FSM_COS — The Assembly Hall” and its role as the Workshop composition boundary | Name the domain and why it exists | Factual statement |
-| Invitation | Visitor chooses the minimal consumer, technical Gallery, exact contracts, theory path, or neighboring execution owner | Hand control to the visitor and support different learning paths | Existing links; future cinematic handoff |
+| Invitation | Visitor chooses the minimal consumer, technical Gallery, exact contracts, theory path, or neighboring execution owner | Hand control to the visitor and support different learning paths | Existing links; future in-world handoff |
 
-- **Skip:** The current static portal has a skip link to the main Assembly Hall content. A future cinematic must expose an explicit skip control.
-- **Replay:** No cinematic exists to replay yet. Add Replay only with the future opening.
+- **Skip:** The current static portal has a skip link to the main Assembly Hall content. The future 3D arrival sequence must expose an explicit skip control.
+- **Replay:** No 3D arrival sequence exists to replay yet. Replay belongs to the optional opening sequence, never a forced tutorial.
 - **Sound-off equivalent:** The current portal uses no audio; essential meaning is textual.
 - **Captions / transcript:** No audio is used. Any future narration requires captions and an equivalent text transcript.
-- **Reduced-motion behavior:** The static portal and source SVG diagrams include reduced-motion handling. A future cinematic must provide a reduced-motion summary/transition.
+- **Reduced-motion behavior:** The static portal and source SVG diagrams include reduced-motion handling. The future 3D arrival and camera effects must provide a reduced-motion summary/transition.
 - **Media sources and rights/provenance:** Current visuals are repository-authored SVG/HTML. No external music or narration is used.
 - **Autoplay audio:** None. Any future sound must begin only after an intentional visitor action.
 
@@ -107,7 +107,7 @@ Keep these separate:
 - **Live:** current implementation and source/test evidence support the behavior.
 - **Simulated:** a simplified model, if one is added, is clearly labelled as such.
 - **Illustrative:** current authored SVG and static diagrams explain the flow; they do not capture a running composition.
-- **Planned:** a cinematic opening, interactive composition explorer, and the FSM_COS-to-FSM_Execution adapter are not yet implemented.
+- **Planned:** the first-person 3D Assembly Hall and interactive composition instrument are not yet implemented; the FSM_COS-to-FSM_Execution adapter is also not implemented.
 
 A successful RuntimeAssembly proves composition convergence under the documented contract. It does not prove artifact-byte verification, arbitrary semantic compatibility, execution, scheduling, presentation, or deployment.
 
@@ -123,9 +123,9 @@ A successful RuntimeAssembly proves composition convergence under the documented
 ## Status and visitor handoff
 
 - **Build status source:** [FSM_COS GitHub Actions](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions).
-- **Test status source:** Exact-head workflow evidence. The latest source checkpoint recorded in this brief is c59072e9997744e324b9fb0aae84fc826631b697; its package, CiAi, Sith, benchmark, and CodeQL runs were queued/pending when this revision was written. See the Actions page for subsequent results.
+- **Test status source:** The trace generator and package-workflow drift check are present by source checkpoint c5f2c0857b1d1789ed2b39bffa441dcb5fe805e5; the corresponding package workflow is queued. Current documentation head is 99e2bc178a75f257b89bc54d9889ff3ca434f9a5; exact-head CiAi, Sith, benchmark, and CodeQL checks are queued/pending. See the Actions page for subsequent results.
 - **Pages artifact / workflow evidence:** [Pages workflow](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/workflows/pages.yml). The workflow verifies the static artifact and stamps the Workshop Jazz Hands signature. Deployment requires an explicit manual dispatch on development with deploy=true; no deployment is authorized or claimed. The 3D experience is tracked in [FSM_COS #61](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/61).
-- **Known limitations:** Current Pages experience is a static composition guide; cinematic and interactive runtime portrayal remain unverified; FSM_Execution does not yet consume RuntimeAssembly; the permanent branch inventory still includes the noncanonical fix/markdown-footer-validation branch.
+- **Known limitations:** Current Pages experience is a static composition guide; the first-person 3D scene and live runtime portrayal remain unimplemented; the candidate trace's CI regeneration check is queued; FSM_Execution does not yet consume RuntimeAssembly; the permanent branch inventory still includes the noncanonical fix/markdown-footer-validation branch.
 - **Next meaningful action for the visitor:** Run the [minimal consumer](../samples/FSM_COS.MinimalConsumer/Program.md), then explore [Architecture](ARCHITECTURE.md), [Theory](THEORY.md), [Runtime Boundary](RUNTIME_BOUNDARY.md), and [Gallery](GALLERY.md).
 - **Related repository handoffs and why they matter:**
   - [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain) defines what a MicroBundle is.
@@ -133,7 +133,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
   - [FSM_API](https://github.com/TrentBest/FSM_API) supplies FSM and state/context primitives.
   - [FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) owns workflow execution/lifecycle for its own contract; the typed RuntimeAssembly bridge is tracked in [issue #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/23).
   - [StoryBuilder](https://github.com/TrentBest/StoryBuilder) coordinates the shared Workshop visitor journey; FSM_COS owns this domain's technical truth and evidence.
-  - [Renderer #29](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29) defines the renderer-neutral observer-to-presentation handoff; [Visualize #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52) tracks the host-controlled observer contract; [Visualize #53](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/53) tracks reusable Renderer-to-Visualize integration. The Assembly Hall is a prospective consumer of these contracts, not an implemented integration.
+  - [Renderer #29](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29) defines the renderer-neutral observer-to-presentation handoff; [Visualize #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52) tracks the host-controlled observer contract; [Visualize #53](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/53) tracks reusable Renderer-to-Visualize integration; [Visualize #2](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/2) is still evaluating the GPU backend strategy. The Assembly Hall is a prospective consumer of these contracts, not an implemented integration.
 
 ## Acceptance record
 
@@ -150,8 +150,8 @@ A successful RuntimeAssembly proves composition convergence under the documented
 
 **Reviewed by repository owner:** Pending  
 **Review date (UTC):** 2026-12-07 draft  
-**Brief revision basis:** `f68c97062249b3a189d2453e00097fb9222dfaf9`; implementation evidence remains pinned per row above.  
-**Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach through existing issues #29, #52, and #53; define the captured .NET composition trace format; exact contract and acceptance tests for FSM_Execution integration.
+**Brief revision basis:** `99e2bc178a75f257b89bc54d9889ff3ca434f9a5`; implementation evidence remains pinned per row above.  
+**Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach through existing issues #2, #29, #52, and #53; validate the captured .NET trace schema against CI output; exact contract and acceptance tests for FSM_Execution integration.
 
 ---
 
