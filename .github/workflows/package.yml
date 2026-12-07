@@ -132,6 +132,11 @@ jobs:
           printf '%s\n' "$output"
           grep -Fq "Assembly order: 2 -> 1" <<< "$output"
 
+      - name: Generate and verify captured Assembly Hall composition trace
+        run: |
+          dotnet run --project samples/FSM_COS.MinimalConsumer/FSM_COS.MinimalConsumer.csproj --configuration Release --no-build -- --write-trace docs/site/data/assembly-trace.json
+          git diff --exit-code -- docs/site/data/assembly-trace.json
+
       - name: Test with coverage
         run: >
           dotnet test tests/FSM_COS.Tests/FSM_COS.Tests.csproj
