@@ -131,6 +131,10 @@ The result surface of the composition pass: runtime identity, loaded bundles, th
 
 The conceptual reason for deriving this order rather than encoding it in the manifest is explained in [FSM_COS Theory — Composition starts with roots, not a giant object graph](THEORY.md#4-composition-starts-with-roots-not-a-giant-object-graph).
 
+### Runtime experience retention and selection
+
+`RuntimeExperienceHost` composes and registers a new `RuntimeAssembly` without activating it. `RuntimeExperienceRegistry` can retain multiple assemblies and track one active `RuntimeId`; failed selection preserves the current selection, and removal only forgets the registry entry. This is host-facing composition coordination, not workflow execution, process switching, UI activation, or bundle disposal. See [Runtime Experiences](RUNTIME_EXPERIENCES.md) and its source-backed tests.
+
 ## 02 — Why are the boundaries separated?
 
 ### Catalog boundary
