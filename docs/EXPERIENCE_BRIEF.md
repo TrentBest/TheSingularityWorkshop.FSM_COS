@@ -2,7 +2,7 @@
 
 # FSM_COS Repository Experience Brief
 
-> **Status: draft for repository-owner review.** This brief records the current truth and a proposed visitor journey. It is not evidence that a cinematic, interactive runtime, or Pages deployment exists.
+> **Status: draft for repository-owner review.** This brief records the current truth and a proposed visitor journey. It is not evidence that the first-person 3D scene, interactive browser runtime, or Pages deployment exists.
 
 ## Identity
 
@@ -24,7 +24,7 @@
 |---|---|---|---|
 | Threshold | A host faces a set of independent capability modules and dependency relationships | Establish the real composition problem | Illustrative / proposed |
 | Reveal | A RuntimeManifest names requested roots and versions; a host-supplied catalog makes the bundles available | Show the actual inputs and ownership boundary | Source-grounded concept |
-| Demonstration | A requested capability expands into its dependency closure; prerequisites load first; bounded arbitration converges | Demonstrate the core value without pretending the diagram is live telemetry | Source-grounded illustration; live execution not yet connected to the cinematic |
+| Demonstration | A requested capability expands into its dependency closure; prerequisites load first; bounded arbitration converges | Demonstrate the core value without pretending the diagram is live telemetry | Source-grounded illustration; live execution is not connected to the planned 3D scene |
 | Identity | “FSM_COS — The Assembly Hall” and its role as the Workshop composition boundary | Name the domain and why it exists | Factual statement |
 | Invitation | Visitor chooses the minimal consumer, technical Gallery, exact contracts, theory path, or neighboring execution owner | Hand control to the visitor and support different learning paths | Existing links; future in-world handoff |
 
@@ -123,7 +123,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
 ## Status and visitor handoff
 
 - **Build status source:** [FSM_COS GitHub Actions](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions).
-- **Test status source:** The trace generator and package-workflow drift check are present by source checkpoint c5f2c0857b1d1789ed2b39bffa441dcb5fe805e5; the corresponding package workflow is queued. Current documentation head is 99e2bc178a75f257b89bc54d9889ff3ca434f9a5; exact-head CiAi, Sith, benchmark, and CodeQL checks are queued/pending. See the Actions page for subsequent results.
+- **Test status source:** The captured-trace generator and drift check are on this development revision. Exact-head package workflow [#47723103925](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47723103925) is queued; CiAi [#47723103846](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47723103846), Sith [#47723103863](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47723103863), benchmark [#47723103808](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47723103808), and CodeQL [#47723103852](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47723103852) are queued/pending. The Pages artifact workflow for the current site files [#47722940108](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47722940108) is queued; no deployment is authorized.
 - **Pages artifact / workflow evidence:** [Pages workflow](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/workflows/pages.yml). The workflow verifies the static artifact and stamps the Workshop Jazz Hands signature. Deployment requires an explicit manual dispatch on development with deploy=true; no deployment is authorized or claimed. The 3D experience is tracked in [FSM_COS #61](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/61).
 - **Known limitations:** Current Pages experience is a static composition guide; the first-person 3D scene and live runtime portrayal remain unimplemented; the candidate trace's CI regeneration check is queued; FSM_Execution does not yet consume RuntimeAssembly; the permanent branch inventory still includes the noncanonical fix/markdown-footer-validation branch.
 - **Next meaningful action for the visitor:** Run the [minimal consumer](../samples/FSM_COS.MinimalConsumer/Program.md), then explore [Architecture](ARCHITECTURE.md), [Theory](THEORY.md), [Runtime Boundary](RUNTIME_BOUNDARY.md), and [Gallery](GALLERY.md).
@@ -150,7 +150,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
 
 **Reviewed by repository owner:** Pending  
 **Review date (UTC):** 2026-12-07 draft  
-**Brief revision basis:** `99e2bc178a75f257b89bc54d9889ff3ca434f9a5`; implementation evidence remains pinned per row above.  
+**Brief revision basis:** `80c2454ae32e9b12478b4ec50e7e6f2c18374e4f`; implementation evidence remains pinned per row above.  
 **Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach through existing issues #2, #29, #52, and #53; validate the captured .NET trace schema against CI output; exact contract and acceptance tests for FSM_Execution integration.
 
 ---
