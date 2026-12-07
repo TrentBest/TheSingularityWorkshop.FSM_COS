@@ -94,6 +94,14 @@ jobs:
           grep -q 'StoryBuilder' docs/site/index.html
           grep -q 'FSM_Execution' docs/site/index.html
 
+      - name: Verify captured Assembly Hall trace instrument
+        run: |
+          node --check docs/site/assembly-trace-view.mjs
+          node --check docs/site/assembly-trace-ui.mjs
+          node --test tests/Pages/assembly-trace-view.test.mjs
+          grep -q 'CAPTURED .NET COMPOSITION' docs/site/index.html
+          grep -q 'assembly-trace-ui.mjs' docs/site/index.html
+
       - name: Stamp Jazz Hands onto every published HTML page
         shell: bash
         run: |
