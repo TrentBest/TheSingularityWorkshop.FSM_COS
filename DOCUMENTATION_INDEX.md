@@ -41,6 +41,7 @@ Choose the task you are trying to complete. These are the practical guides and e
 **Look up a specific contract**
 - [Runtime Manifest](docs/RUNTIME_MANIFEST.md) — request roots, versions, and supported metadata.
 - [RuntimeAssembly](docs/RUNTIME_ASSEMBLY.md) — what a successful composition returns.
+- [Runtime Experiences](docs/RUNTIME_EXPERIENCES.md) — retain multiple composition results and explicitly select a runtime identity without implying execution or disposal.
 - [Arbitration](docs/ARBITRATION.md) — bounded reconciliation, convergence, and failure.
 - [Composition Outcomes and Diagnostics](docs/COMPOSITION_FAILURES.md) — phase and error interpretation.
 - [Staged Manifest Loading](docs/STAGED_MANIFEST_LOADING.md) — staged metadata, validation, state transitions, and explicit non-guarantees.
