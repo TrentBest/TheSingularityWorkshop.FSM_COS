@@ -33,7 +33,7 @@ It does not become the serializer.
 
 It is the system that **assembles the system**.
 
-For the architectural rationale behind this boundary, see this document together with [FSM_COS Architecture](ARCHITECTURE.md), [Runtime Manifest Theory](MANIFEST_THEORY.md), and [Runtime Boundary](RUNTIME_BOUNDARY.md).
+For the architectural rationale behind this boundary, see this document together with [FSM_COS Architecture](ARCHITECTURE.md), [Runtime Manifest Theory](MANIFEST_THEORY.md), and [Runtime Boundary](RUNTIME_BOUNDARY.md). The [Architecture Origins](ARCHITECTURE_ORIGINS.md) document preserves the original FSM_API / FSM_Layer / AnyApp / MyVR vision and traces how its foundational needs gained distinct implementation boundaries.
 
 ---
 
