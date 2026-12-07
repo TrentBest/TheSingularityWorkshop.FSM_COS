@@ -14,6 +14,12 @@
 - **Primary destination / Pages URL:** https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/
 - **Return path to the Workshop:** [StoryBuilder Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) and the local [Workshop Repository Guide](WORKSHOP_REPOSITORIES.md).
 
+## Original architecture intent
+
+The Assembly Hall is one part of a larger system vision, not the whole destination. The original owner-described sketch placed FSM_API at the heart, grouped memory, REST, serialization, and micro packages into FSM_Layer, connected that layer to AnyApp and MyVR, and treated ontology as a cross-cutting foundation for creating corresponding digiverses. The broader vision was named FSM_COS — Finite State Machine Compute Operating System.
+
+The current repository implements the composition-kernel responsibility within that larger vision. It does not claim to implement all memory, REST, serialization, ontology authoring, host, or digiverse behavior itself. The [Architecture Origins](ARCHITECTURE_ORIGINS.md) record preserves the original intent and maps each need to its current responsibility boundary. The original drawing's exact visual layout remains subject to comparison with its photograph.
+
 ## Opening sequence
 
 **Premise:** A host has a computation to assemble, but its capabilities were authored independently. The visitor enters the Assembly Hall to see how a declared request becomes a coherent composition.
@@ -150,7 +156,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
 
 **Reviewed by repository owner:** Pending  
 **Review date (UTC):** 2026-12-07 draft  
-**Brief revision basis:** `3c93fea67928aa1f8dd1112849a1815c9ae3409a` (status evidence includes the earlier exact-head run `352fd70bb24aeb8f78a08c24bddfd95e3c944cd1`); implementation evidence remains pinned per row above.  
+**Brief revision basis:** updated on FSM_COS development to preserve the original architecture intent; implementation evidence remains pinned per row above.  
 **Outstanding decisions:** Owner review of the first-person spatial grammar; confirm Renderer/Visualize scene integration approach through existing issues #2, #29, #52, and #53; continue to preserve the captured .NET trace as a CI-verified artifact while resolving package and branch-policy gates; exact contract and acceptance tests for FSM_Execution integration.
 
 ---
