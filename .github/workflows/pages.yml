@@ -100,10 +100,14 @@ jobs:
           node --check docs/site/assembly-trace-ui.mjs
           node --check docs/site/runtime-registry-model.mjs
           node --check docs/site/runtime-registry-ui.mjs
-          node --test tests/Pages/assembly-trace-view.test.mjs tests/Pages/runtime-registry-model.test.mjs
+          node --check docs/site/composition-scenarios.mjs
+          node --check docs/site/composition-scenarios-ui.mjs
+          node --test tests/Pages/assembly-trace-view.test.mjs tests/Pages/runtime-registry-model.test.mjs tests/Pages/composition-scenarios.test.mjs
           grep -q 'CAPTURED .NET COMPOSITION' docs/site/index.html
           grep -q 'assembly-trace-ui.mjs' docs/site/index.html
-          grep -q 'runtime-registry-ui.mjs' docs/site/index.html\n          grep -q 'composition-scenarios-ui.mjs' docs/site/index.html\n          grep -q 'ILLUSTRATIVE BROWSER SIMULATION' docs/site/index.html
+          grep -q 'runtime-registry-ui.mjs' docs/site/index.html
+          grep -q 'composition-scenarios-ui.mjs' docs/site/index.html
+          grep -q 'ILLUSTRATIVE BROWSER SIMULATION' docs/site/index.html
           grep -q 'Illustrative browser model' docs/site/index.html
           grep -q 'RuntimeExperienceRegistry' docs/site/index.html
 
