@@ -98,9 +98,14 @@ jobs:
         run: |
           node --check docs/site/assembly-trace-view.mjs
           node --check docs/site/assembly-trace-ui.mjs
-          node --test tests/Pages/assembly-trace-view.test.mjs
+          node --check docs/site/runtime-registry-model.mjs
+          node --check docs/site/runtime-registry-ui.mjs
+          node --test tests/Pages/assembly-trace-view.test.mjs tests/Pages/runtime-registry-model.test.mjs
           grep -q 'CAPTURED .NET COMPOSITION' docs/site/index.html
           grep -q 'assembly-trace-ui.mjs' docs/site/index.html
+          grep -q 'runtime-registry-ui.mjs' docs/site/index.html
+          grep -q 'Illustrative browser model' docs/site/index.html
+          grep -q 'RuntimeExperienceRegistry' docs/site/index.html
 
       - name: Stamp Jazz Hands onto every published HTML page
         shell: bash
