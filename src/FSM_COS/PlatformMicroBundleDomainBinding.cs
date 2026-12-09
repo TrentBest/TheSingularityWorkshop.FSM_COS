@@ -217,6 +217,13 @@ public sealed class PlatformMicroBundleDomainBindingSet
         PlatformMicroBundleDomainBinding binding,
         ulong ownerId)
     {
+        if (string.IsNullOrWhiteSpace(binding.VerifiedSha256))
+        {
+            throw new InvalidOperationException(
+                $"Portable MicroBundle reference '{reference.Ontology}' for Domain MicroBundle {ownerId} " +
+                "has no materializer-verified SHA-256; portable composition requires a verified immutable artifact revision.");
+        }
+
         if (reference.Sha256 is not null &&
             !string.Equals(reference.Sha256, binding.VerifiedSha256, StringComparison.Ordinal))
         {
