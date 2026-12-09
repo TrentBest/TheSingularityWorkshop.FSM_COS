@@ -20,7 +20,7 @@ public class RuntimeManifestValidationBenchmarks
     {
         var entries = Enumerable.Range(1, BundleCount)
             .Select(index => new RuntimeManifestEntry(
-                new MicroBundleReference((ulong)index, "1.0.0-benchmark", $"sha256:benchmark-{index}"),
+                new MicroBundleReference((ulong)index, "1.0.0-benchmark", BenchmarkIdentities.ContentHashFor((ulong)index)),
                 index % 3 == 0 ? ManifestLoadStage.Deferred : ManifestLoadStage.Resident))
             .ToArray();
         var dependencies = Enumerable.Range(1, Math.Max(0, BundleCount - 1))
