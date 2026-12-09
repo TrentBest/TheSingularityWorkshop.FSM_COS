@@ -48,6 +48,8 @@ Choose the task you are trying to complete. These are the practical guides and e
 
 **Maintain the implementation**
 - [Architecture](docs/ARCHITECTURE.md) — component boundaries and data flow.
+- [Benchmark Catalog](docs/BENCHMARK_CATALOG.md) — stable workload IDs, measured boundaries, parameter sets, and retained-evidence rules.
+- [Workload Benchmarking](docs/WORKLOAD_BENCHMARKING.md) — how to run and interpret composition, registry, dependency, and allocation measurements without confusing composition cost with host execution.
 - [Documentation standard](DOCUMENTATION_STANDARD.md) — shared Workshop requirements for textbook-style theory chapters, evidence, accuracy, visuals, and type documentation.
 
 ## 04 — See it in a minute
