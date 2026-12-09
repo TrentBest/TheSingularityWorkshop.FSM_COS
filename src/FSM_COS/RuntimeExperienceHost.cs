@@ -22,10 +22,12 @@ public sealed class RuntimeExperienceHost
     public RuntimeExperienceRegistry Registry { get; }
 
     /// <summary>
-    /// Composes and retains a new experience without changing the currently active experience.
+    /// Reserves the requested runtime identity, composes the experience, and retains its assembly
+    /// without changing the currently selected experience.
     /// </summary>
     /// <exception cref="InvalidOperationException">
-    /// Thrown when the composition succeeds but its runtime identity is already registered.
+    /// Thrown when the runtime identity is already registered/reserved or the composer returns
+    /// an assembly with an identity different from the manifest.
     /// </exception>
     public RuntimeAssembly ComposeAndRegister(
         RuntimeManifest manifest,
@@ -33,12 +35,28 @@ public sealed class RuntimeExperienceHost
     {
         ArgumentNullException.ThrowIfNull(manifest);
 
-        var assembly = _composer.Execute(manifest, configurationSource);
-        if (!Registry.TryRegister(assembly))
+        var runtimeId = manifest.RuntimeId;
+        if (!Registry.TryReserve(runtimeId))
             throw new InvalidOperationException(
-                $"Runtime experience {assembly.RuntimeId} is already registered.");
+                $"Runtime experience {runtimeId} is already registered or being composed.");
 
-        return assembly;
+        try
+        {
+            var assembly = _composer.Execute(manifest, configurationSource);
+            if (assembly.RuntimeId != runtimeId)
+                throw new InvalidOperationException(
+                    $"Composer returned runtime identity {assembly.RuntimeId} for manifest identity {runtimeId}.");
+
+            if (!Registry.TryRegisterReserved(assembly))
+                throw new InvalidOperationException(
+                    $"Runtime experience {runtimeId} could not be registered from its reservation.");
+
+            return assembly;
+        }
+        finally
+        {
+            Registry.ReleaseReservation(runtimeId);
+        }
     }
 
     /// <summary>Selects a previously composed experience without discarding other experiences.</summary>
