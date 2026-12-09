@@ -57,8 +57,8 @@ jobs:
         shell: pwsh
         run: |
           $reports = @(Get-ChildItem -Path BenchmarkDotNet.Artifacts/results -Filter '*-report.csv' -File)
-          if ($reports.Count -eq 0) {
-            throw "BenchmarkDotNet produced no CSV result reports."
+          if ($reports.Count -lt 12) {
+            throw "Expected at least 12 benchmark result reports, found $($reports.Count)."
           }
 
           $caseCount = 0
@@ -76,6 +76,10 @@ jobs:
           if ($failures.Count -gt 0) {
             $failures | ForEach-Object { Write-Error $_ }
             throw "$($failures.Count) of $caseCount benchmark cases did not produce measurements."
+          }
+
+          if ($caseCount -lt 121) {
+            throw "Expected at least 121 benchmark cases, found $caseCount."
           }
 
           Write-Host "Validated $caseCount benchmark cases across $($reports.Count) CSV reports."
