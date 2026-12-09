@@ -5,10 +5,30 @@ on:
     branches:
       - development
       - master
+    paths:
+      - 'src/**'
+      - 'benchmarks/**'
+      - 'tests/**'
+      - '*.props'
+      - '*.targets'
+      - '*.slnx'
+      - 'Directory.*'
+      - 'NuGet.config'
+      - '.github/workflows/benchmarks.yml'
   pull_request:
     branches:
       - development
       - master
+    paths:
+      - 'src/**'
+      - 'benchmarks/**'
+      - 'tests/**'
+      - '*.props'
+      - '*.targets'
+      - '*.slnx'
+      - 'Directory.*'
+      - 'NuGet.config'
+      - '.github/workflows/benchmarks.yml'
   workflow_dispatch:
 
 permissions:
