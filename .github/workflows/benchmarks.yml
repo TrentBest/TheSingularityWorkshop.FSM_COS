@@ -53,6 +53,32 @@ jobs:
       - name: Run stable-ID benchmark suite
         run: dotnet run --project benchmarks/FSM_COS.Benchmarks/FSM_COS.Benchmarks.csproj --configuration Release --no-build -- --filter "*COS_*"
 
+      - name: Verify every benchmark case produced a measurement
+        shell: pwsh
+        run: |
+          $reports = @(Get-ChildItem -Path BenchmarkDotNet.Artifacts/results -Filter '*-report.csv' -File)
+          if ($reports.Count -eq 0) {
+            throw "BenchmarkDotNet produced no CSV result reports."
+          }
+
+          $caseCount = 0
+          $failures = @()
+          foreach ($report in $reports) {
+            $rows = @(Import-Csv $report.FullName)
+            foreach ($row in $rows) {
+              $caseCount++
+              if ([string]::IsNullOrWhiteSpace($row.Mean) -or $row.Mean -eq "NA" -or $row.Mean -eq "NaN") {
+                $failures += "$($report.Name): $($row.Method) (Mean=$($row.Mean))"
+              }
+            }
+          }
+
+          if ($failures.Count -gt 0) {
+            $failures | ForEach-Object { Write-Error $_ }
+            throw "$($failures.Count) of $caseCount benchmark cases did not produce measurements."
+          }
+
+          Write-Host "Validated $caseCount benchmark cases across $($reports.Count) CSV reports."
       - name: Preserve raw benchmark evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
