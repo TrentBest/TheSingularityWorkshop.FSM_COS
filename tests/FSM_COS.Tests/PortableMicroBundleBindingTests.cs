@@ -156,6 +156,30 @@ public sealed class PortableMicroBundleBindingTests
     }
 
     [Fact]
+    public void Execute_rejects_portable_bundle_without_materializer_verified_digest_before_loading()
+    {
+        var identity = new PortableMicroBundleReference("workshop:capability/root", "1.0.0");
+        var root = new TestPortableBundle(1, identity);
+        var binding = new PlatformMicroBundleDomainBinding(
+            identity.Ontology,
+            new PlatformMicroBundleSlot(10),
+            root.Id,
+            root,
+            identity.Version);
+        var bindings = new PlatformMicroBundleDomainBindingSet([binding]);
+
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            new FsmCos(new TestCatalog(root)).Execute(
+                new RuntimeManifest(42, [new MicroBundleManifestEntry(1, "1.0.0")]),
+                configurationSource: null,
+                providerResolver: null,
+                domainBindingSet: bindings));
+
+        Assert.Contains("has no materializer-verified SHA-256", exception.Message);
+        Assert.Equal(0, root.LoadCalls);
+    }
+
+    [Fact]
     public void Execute_rejects_portable_digest_that_differs_from_materializer_verified_digest()
     {
         var expectedDigest = new string('a', 64);
@@ -183,7 +207,14 @@ public sealed class PortableMicroBundleBindingTests
     }
 
     private static PlatformMicroBundleDomainBinding Binding(TestPortableBundle bundle, ulong slot) =>
-        new(bundle.PortableIdentity.Ontology, new PlatformMicroBundleSlot(slot), bundle.Id, bundle, bundle.Descriptor.Version);
+        new(
+            bundle.PortableIdentity.Ontology,
+            new PlatformMicroBundleSlot(slot),
+            bundle.Id,
+            bundle,
+            bundle.Descriptor.Version,
+            Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+                System.Text.Encoding.UTF8.GetBytes($"{bundle.PortableIdentity.Ontology}@{bundle.Descriptor.Version}"))));
 
     private sealed class TestPortableBundle : IPortableMicroBundle
     {
