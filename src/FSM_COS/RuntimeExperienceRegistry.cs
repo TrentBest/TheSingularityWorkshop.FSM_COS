@@ -15,6 +15,7 @@ public sealed class RuntimeExperienceRegistry
 {
     private readonly object _gate = new();
     private readonly Dictionary<ulong, RuntimeAssembly> _assemblies = new();
+    private readonly HashSet<ulong> _reservedRuntimeIds = new();
     private ulong? _activeRuntimeId;
 
     /// <summary>The runtime identity currently selected by the host, or null when none is active.</summary>
@@ -35,12 +36,49 @@ public sealed class RuntimeExperienceRegistry
     }
 
     /// <summary>Retains a successfully composed assembly without changing the active experience.</summary>
-    /// <returns>false when that RuntimeId is already registered.</returns>
+    /// <returns>false when that RuntimeId is already registered or reserved by a host composition.</returns>
     public bool TryRegister(RuntimeAssembly assembly)
     {
         ArgumentNullException.ThrowIfNull(assembly);
         lock (_gate)
+        {
+            if (_reservedRuntimeIds.Contains(assembly.RuntimeId))
+                return false;
+
             return _assemblies.TryAdd(assembly.RuntimeId, assembly);
+        }
+    }
+
+    /// <summary>Reserves an identity before composition so duplicate requests fail before loading bundles.</summary>
+    internal bool TryReserve(ulong runtimeId)
+    {
+        lock (_gate)
+        {
+            if (_assemblies.ContainsKey(runtimeId))
+                return false;
+
+            return _reservedRuntimeIds.Add(runtimeId);
+        }
+    }
+
+    /// <summary>Atomically converts a host reservation into a retained assembly.</summary>
+    internal bool TryRegisterReserved(RuntimeAssembly assembly)
+    {
+        ArgumentNullException.ThrowIfNull(assembly);
+        lock (_gate)
+        {
+            if (!_reservedRuntimeIds.Remove(assembly.RuntimeId))
+                return false;
+
+            return _assemblies.TryAdd(assembly.RuntimeId, assembly);
+        }
+    }
+
+    /// <summary>Releases a host reservation after composition fails or returns a mismatched identity.</summary>
+    internal void ReleaseReservation(ulong runtimeId)
+    {
+        lock (_gate)
+            _reservedRuntimeIds.Remove(runtimeId);
     }
 
     /// <summary>Gets a retained assembly by its stable runtime identity.</summary>
