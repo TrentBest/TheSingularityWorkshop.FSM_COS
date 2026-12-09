@@ -31,13 +31,6 @@ public class RuntimeExperienceRegistryBenchmarks
         _registry.TryActivate(_target.RuntimeId);
     }
 
-    [Benchmark(Description = "COS-REG-001 Register one experience in empty registry")]
-    public bool COS_REG_001_RegisterOneExperienceInEmptyRegistry()
-    {
-        var registry = new RuntimeExperienceRegistry();
-        return registry.TryRegister(_target);
-    }
-
     [Benchmark(Description = "COS-REG-002 Lookup existing experience")]
     public bool COS_REG_002_LookupExistingExperience() =>
         _registry.TryGet(_target.RuntimeId, out _);
