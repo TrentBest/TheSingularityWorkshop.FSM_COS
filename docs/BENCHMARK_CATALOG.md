@@ -30,7 +30,7 @@
 | COS-ASM-003 | Typed lookup existing bundle by ID | Typed lookup of an existing bundle in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
 | COS-ASM-004 | Typed lookup missing bundle by ID | Typed lookup of a missing bundle in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
 | COS-ASM-005 | Lookup first bundle by type | Type-based lookup in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
-| COS-REG-001 | Register one experience in empty registry | Register one assembled runtime in a fresh RuntimeExperienceRegistry | 1, 10, 100, 1,000 existing experiences |
+| COS-REG-001 | Register one experience in empty registry | Construct a fresh RuntimeExperienceRegistry and register one precomposed RuntimeAssembly; registry construction is included | One case; no parameter |
 | COS-REG-002 | Lookup existing experience | Lookup an existing runtime identity in a prepared registry | 1, 10, 100, 1,000 experiences |
 | COS-REG-003 | Activate existing experience | Change selected runtime identity in a prepared registry | 1, 10, 100, 1,000 experiences |
 | COS-REG-004 | Snapshot registered experiences | Create the immutable membership snapshot from a prepared registry | 1, 10, 100, 1,000 experiences |
@@ -73,7 +73,7 @@ Add each item as a separately named definition only after its workload contract 
 
 The first captured full-suite run, [workflow #48233851065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/48233851065) at commit `4568223abc0574a2883b2aeb467a9785dc377209`, enumerated 121 parameterized cases. Inspection of its retained raw BenchmarkDotNet logs found that 56 cases across COS-LOAD, COS-SCH, and COS-VAL failed during global setup: their fixture content hashes used a prefixed/non-hex string rather than the 64-hex form required by `MicroBundleReference`. BenchmarkDotNet emitted `NA` rows while the workflow still reported success. Those 56 measurements are invalid and the run is not a complete suite baseline.
 
-The fixture now derives deterministic 64-hex SHA-256 values through `BenchmarkIdentities.ContentHashFor`. The benchmark workflow now fails if fewer than 12 result reports or 121 cases are produced, or if any CSV case has a missing/NA/NaN mean. Exact-head validation of this correction is pending; do not cite the earlier run as complete benchmark coverage.
+The fixture now derives deterministic 64-hex SHA-256 values through `BenchmarkIdentities.ContentHashFor`. The benchmark workflow now fails if fewer than 13 result reports or 118 cases are produced, or if any CSV case has a missing/NA/NaN mean. COS-REG-001 was also separated from the parameterized registry benchmark class so the same empty-registry operation is measured once rather than repeated under irrelevant ExperienceCount parameters. Exact-head validation of these corrections is pending; do not cite the earlier run as complete benchmark coverage.
 
 ## Evidence and comparison rules
 
