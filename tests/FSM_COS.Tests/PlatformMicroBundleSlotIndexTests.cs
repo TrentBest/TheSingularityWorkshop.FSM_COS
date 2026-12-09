@@ -221,6 +221,36 @@ public sealed class PlatformMicroBundleSlotIndexTests
     }
 
     [Fact]
+    public void File_system_store_times_out_when_another_writer_holds_the_lock()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "fsm-cos-slot-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            var lockPath = Path.Combine(root, "platform-microbundle-slots.lock");
+            using var heldLock = new FileStream(
+                lockPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            var store = new FileSystemPlatformMicroBundleSlotStore(root, TimeSpan.FromMilliseconds(100));
+            var replacement = new PlatformMicroBundleSlotSnapshot(
+                1,
+                new Dictionary<string, PlatformMicroBundleSlot>(StringComparer.Ordinal)
+                {
+                    ["workshop:capability/render"] = new(1)
+                });
+
+            var exception = Assert.Throws<IOException>(() =>
+                store.TryWrite(0, replacement, out _));
+
+            Assert.Contains("Timed out acquiring the platform MicroBundle slot-store write lock", exception.Message);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
     public void File_system_store_fails_closed_on_corrupt_snapshot()
     {
         var root = Path.Combine(Path.GetTempPath(), "fsm-cos-slot-tests", Guid.NewGuid().ToString("N"));
