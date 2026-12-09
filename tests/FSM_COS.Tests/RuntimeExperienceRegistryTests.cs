@@ -24,6 +24,46 @@ public sealed class RuntimeExperienceRegistryTests
         }
     }
 
+
+    private sealed class CountingBundle : IMicroBundle
+    {
+        public CountingBundle(ulong id)
+        {
+            Id = id;
+            Descriptor = new MicroBundleDescriptor(id, "0.1.0-test");
+        }
+
+        public ulong Id { get; }
+        public MicroBundleDescriptor Descriptor { get; }
+        public IReadOnlyList<MicroBundleDependencyRequest> Dependencies =>
+            Array.Empty<MicroBundleDependencyRequest>();
+        public int LoadCalls { get; private set; }
+
+        public void Load(IMicroBundleLoadContext context) => LoadCalls++;
+        public bool Arbitrate(IMicroBundleArbitrationContext context, int roundIndex) => false;
+    }
+
+    private sealed class CountingCatalog : IMicroBundleCatalog
+    {
+        private readonly IMicroBundle _bundle;
+
+        public CountingCatalog(IMicroBundle bundle) => _bundle = bundle;
+
+        public bool TryResolve(ulong bundleId, out IMicroBundle? bundle)
+        {
+            bundle = bundleId == _bundle.Id ? _bundle : null;
+            return bundle is not null;
+        }
+
+        public bool TryResolve(ulong bundleId, string version, out IMicroBundle? bundle)
+        {
+            var matches = bundleId == _bundle.Id &&
+                string.Equals(version, _bundle.Descriptor.Version, StringComparison.Ordinal);
+            bundle = matches ? _bundle : null;
+            return matches;
+        }
+    }
+
     [Fact]
     public void Registry_retains_multiple_experiences_and_switches_without_removing_either()
     {
@@ -108,6 +148,37 @@ public sealed class RuntimeExperienceRegistryTests
         Assert.True(host.TryActivate(202));
         Assert.Equal((ulong)202, host.Registry.ActiveRuntimeId);
         Assert.Equal(2, host.Registry.Assemblies.Count);
+    }
+
+
+    [Fact]
+    public void Host_rejects_duplicate_runtime_identity_before_composing_or_loading_again()
+    {
+        var bundle = new CountingBundle(1);
+        var host = new RuntimeExperienceHost(new FsmCos(new CountingCatalog(bundle)));
+        var manifest = new RuntimeManifest(101, new[] { new MicroBundleManifestEntry(1, "0.1.0-test") });
+
+        host.ComposeAndRegister(manifest);
+        Assert.Equal(1, bundle.LoadCalls);
+
+        Assert.Throws<InvalidOperationException>(() => host.ComposeAndRegister(manifest));
+
+        Assert.Equal(1, bundle.LoadCalls);
+        Assert.Single(host.Registry.Assemblies);
+    }
+
+    [Fact]
+    public void Host_releases_runtime_identity_reservation_after_composition_failure()
+    {
+        var host = new RuntimeExperienceHost(new FsmCos(new EmptyCatalog()));
+        var failingManifest = new RuntimeManifest(303, new[] { new MicroBundleManifestEntry(404, "1.0.0") });
+
+        Assert.Throws<InvalidOperationException>(() => host.ComposeAndRegister(failingManifest));
+
+        var retry = host.ComposeAndRegister(RuntimeManifest.Empty(303));
+
+        Assert.Equal((ulong)303, retry.RuntimeId);
+        Assert.Single(host.Registry.Assemblies);
     }
 
     [Fact]
