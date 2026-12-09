@@ -58,11 +58,11 @@ Add each item as a separately named definition only after its workload contract 
 
 | Family | Planned coverage |
 |---|---|
-| COS-MAN | Staged-plan validation at empty/small/large sizes; immutable snapshot and validation overhead |
+| COS-MAN | Empty-manifest and bounded-input boundary cases; snapshot and immutable-input cost beyond the current root-construction benchmarks |
 | COS-CAT | Catalog lookup success/miss, version match/mismatch, dictionary scale and lookup counts |
 | COS-DEP | Wide dependency fan-out, multiple roots, deep chains, shared dependency closure, duplicate roots, duplicate/conflicting versions |
-| COS-LOAD | Load callback cost, configuration retrieval/copy, configuration size, load-order bookkeeping |
-| COS-ARB | Stable first-round arbitration, multi-round convergence, near-limit convergence and non-convergence/failure reporting |
+| COS-LOAD | Real host-reported localization/load transitions, load callback cost, configuration retrieval/copy and payload size; current COS-LOAD definitions measure plan-state bookkeeping only |
+| COS-ARB | Multi-round convergence, near-limit convergence and non-convergence/failure reporting; current COS-ARB-001 covers one changing round |
 | COS-ERR | Request validation, dependency missing, invalid graph/cycle, load failure and rollback/compensation paths |
 | COS-RES | Resource bounds, configuration byte bounds, large manifest/dependency inputs |
 | COS-E2E | Direct workload versus equivalent MicroBundle composition; startup/composition separated from steady-state execution and teardown |
