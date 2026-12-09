@@ -69,6 +69,12 @@ Add each item as a separately named definition only after its workload contract 
 | COS-CON | Concurrency only where a real concurrent host workload exists; FSM_COS composition itself is not assumed thread-safe |
 | COS-MEM | Allocation and GC pressure across repeated independent composition runs |
 
+## Benchmark integrity checkpoint
+
+The first captured full-suite run, [workflow #48233851065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/48233851065) at commit `4568223abc0574a2883b2aeb467a9785dc377209`, enumerated 121 parameterized cases. Inspection of its retained raw BenchmarkDotNet logs found that 56 cases across COS-LOAD, COS-SCH, and COS-VAL failed during global setup: their fixture content hashes used a prefixed/non-hex string rather than the 64-hex form required by `MicroBundleReference`. BenchmarkDotNet emitted `NA` rows while the workflow still reported success. Those 56 measurements are invalid and the run is not a complete suite baseline.
+
+The fixture now derives deterministic 64-hex SHA-256 values through `BenchmarkIdentities.ContentHashFor`. The benchmark workflow now fails if fewer than 12 result reports or 121 cases are produced, or if any CSV case has a missing/NA/NaN mean. Exact-head validation of this correction is pending; do not cite the earlier run as complete benchmark coverage.
+
 ## Evidence and comparison rules
 
 1. Do not compare unlike workloads or call composition cost per-tick overhead. FSM_COS composes a runtime; the host owns the steady-state update loop.
