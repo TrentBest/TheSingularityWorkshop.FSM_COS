@@ -21,7 +21,7 @@ public class RuntimeManifestScheduleBenchmarks
     {
         _entries = Enumerable.Range(1, BundleCount)
             .Select(index => new RuntimeManifestEntry(
-                new MicroBundleReference((ulong)index, "1.0.0-benchmark", $"sha256:benchmark-{index}")))
+                new MicroBundleReference((ulong)index, "1.0.0-benchmark", BenchmarkIdentities.ContentHashFor((ulong)index))))
             .ToArray();
         _dependencies = Enumerable.Range(1, Math.Max(0, BundleCount - 1))
             .Select(index => new RuntimeManifestDependency((ulong)index, (ulong)(index + 1)))
