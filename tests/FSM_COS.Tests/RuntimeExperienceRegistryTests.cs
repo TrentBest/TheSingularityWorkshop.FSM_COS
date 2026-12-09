@@ -243,4 +243,65 @@ public sealed class RuntimeExperienceRegistryTests
         Assert.Empty(host.Registry.Assemblies);
     }
 
+
+    private sealed class BlockingBundle : IMicroBundle
+    {
+        private readonly ManualResetEventSlim _loadEntered = new();
+        private readonly ManualResetEventSlim _allowLoadToFinish = new();
+        private int _loadCalls;
+
+        public BlockingBundle(ulong id)
+        {
+            Id = id;
+            Descriptor = new MicroBundleDescriptor(id, "0.1.0-test");
+        }
+
+        public ulong Id { get; }
+        public MicroBundleDescriptor Descriptor { get; }
+        public IReadOnlyList<MicroBundleDependencyRequest> Dependencies =>
+            Array.Empty<MicroBundleDependencyRequest>();
+        public int LoadCalls => Volatile.Read(ref _loadCalls);
+
+        public bool WaitUntilLoadEntered(TimeSpan timeout) => _loadEntered.Wait(timeout);
+        public void ContinueLoading() => _allowLoadToFinish.Set();
+
+        public void Load(IMicroBundleLoadContext context)
+        {
+            Interlocked.Increment(ref _loadCalls);
+            _loadEntered.Set();
+            if (!_allowLoadToFinish.Wait(TimeSpan.FromSeconds(10)))
+                throw new TimeoutException("The test did not release the blocked MicroBundle load.");
+        }
+
+        public bool Arbitrate(IMicroBundleArbitrationContext context, int roundIndex) => false;
+    }
+
+    [Fact]
+    public async Task Host_rejects_concurrent_duplicate_runtime_identity_while_first_composition_is_reserved()
+    {
+        var bundle = new BlockingBundle(1);
+        var host = new RuntimeExperienceHost(new FsmCos(new CountingCatalog(bundle)));
+        var manifest = new RuntimeManifest(505, new[] { new MicroBundleManifestEntry(1, "0.1.0-test") });
+
+        var firstComposition = Task.Run(() => host.ComposeAndRegister(manifest));
+
+        try
+        {
+            Assert.True(bundle.WaitUntilLoadEntered(TimeSpan.FromSeconds(5)));
+            Assert.Throws<InvalidOperationException>(() => host.ComposeAndRegister(manifest));
+            Assert.Equal(1, bundle.LoadCalls);
+        }
+        finally
+        {
+            bundle.ContinueLoading();
+        }
+
+        var assembly = await firstComposition.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.Equal((ulong)505, assembly.RuntimeId);
+        Assert.Single(host.Registry.Assemblies);
+        Assert.Same(assembly, host.Registry.Assemblies[505]);
+        Assert.Equal(1, bundle.LoadCalls);
+    }
+
 }
