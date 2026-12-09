@@ -18,10 +18,21 @@ public sealed class FileSystemPlatformMicroBundleSlotStore : IPlatformMicroBundl
 
     private readonly string _snapshotPath;
     private readonly string _lockPath;
+    private readonly TimeSpan _writeLockTimeout;
 
+    /// <summary>Creates a filesystem slot store with a ten-second cross-process writer-lock timeout.</summary>
     public FileSystemPlatformMicroBundleSlotStore(string root)
+        : this(root, TimeSpan.FromSeconds(10))
+    {
+    }
+
+    /// <summary>Creates a filesystem slot store with an explicit cross-process writer-lock timeout.</summary>
+    public FileSystemPlatformMicroBundleSlotStore(string root, TimeSpan writeLockTimeout)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(root);
+        if (writeLockTimeout <= TimeSpan.Zero)
+            throw new ArgumentOutOfRangeException(nameof(writeLockTimeout), "The writer-lock timeout must be positive.");
+        _writeLockTimeout = writeLockTimeout;
         var fullRoot = Path.GetFullPath(root);
         Directory.CreateDirectory(fullRoot);
         _snapshotPath = Path.Combine(fullRoot, SnapshotFileName);
@@ -36,7 +47,7 @@ public sealed class FileSystemPlatformMicroBundleSlotStore : IPlatformMicroBundl
         try
         {
             using var stream = new FileStream(
-                _snapshotPath, FileMode.Open, FileAccess.Read, FileShare.Read,
+                _snapshotPath, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete,
                 bufferSize: 4096, options: FileOptions.SequentialScan);
             using var document = JsonDocument.Parse(stream);
             var root = document.RootElement;
@@ -128,6 +139,7 @@ public sealed class FileSystemPlatformMicroBundleSlotStore : IPlatformMicroBundl
 
     private FileStream AcquireWriteLock()
     {
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
         while (true)
         {
             try
@@ -136,8 +148,15 @@ public sealed class FileSystemPlatformMicroBundleSlotStore : IPlatformMicroBundl
                     _lockPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None,
                     bufferSize: 1, options: FileOptions.WriteThrough);
             }
-            catch (IOException)
+            catch (IOException exception)
             {
+                if (stopwatch.Elapsed >= _writeLockTimeout)
+                {
+                    throw new IOException(
+                        $"Timed out acquiring the platform MicroBundle slot-store write lock after {_writeLockTimeout}.",
+                        exception);
+                }
+
                 Thread.Sleep(25);
             }
         }
