@@ -14,18 +14,44 @@
 
 ## Implemented benchmark definitions
 
-| Stable ID | Benchmark method | Measurement boundary | Workload parameters |
+| Stable ID | Benchmark operation | Measurement boundary | Workload parameters |
 |---|---|---|---|
-| COS-MAN-001 | ManifestBenchmarks.COS_MAN_001_BuildRootsAndConstructRuntimeManifest | Allocate the root-entry array and construct a RuntimeManifest in the timed method | 1, 10, 100, 1,000 roots |
-| COS-MAN-002 | ManifestBenchmarks.COS_MAN_002_ConstructRuntimeManifestFromPreparedRoots | Construct a RuntimeManifest from root entries prepared in global setup; isolates the constructor cost | 1, 10, 100, 1,000 roots |
-| COS-CMP-001 | CompositionBenchmarks.COS_CMP_001_ExecuteEmptyManifest | Execute an empty manifest against an empty in-memory catalog; includes the returned RuntimeAssembly | Empty |
-| COS-CMP-002 | CompositionBenchmarks.COS_CMP_002_ComposeIndependentRoots | Execute a manifest with independent root bundles; catalog, bundle instances and manifest are prepared in global setup | 1, 10, 100, 1,000 roots |
-| COS-CMP-003 | DependencyChainBenchmarks.COS_CMP_003_ComposeDependencyChain | Resolve and compose a linear dependency chain from one requested root; setup excluded | 1, 10, 100 bundles |
-| COS-CMP-004 | SharedDependencyBenchmarks.COS_CMP_004_ComposeSharedDependency | Compose multiple requested roots that all depend on one shared bundle; setup excluded | 1, 10, 100, 1,000 roots plus one shared dependency |
-| COS-ERR-001 | FailureBenchmarks.COS_ERR_001_TryExecuteUnresolvedRoot | Run the non-throwing composition API for a missing requested root; expected failure result is returned | One missing root |
+| COS-ARB-001 | Compose bundles with one changing arbitration round | Full FsmCos.Execute with one arbitration round that changes bundle state before convergence | 1, 10, 100, 1,000 bundles |
+| COS-CMP-001 | Execute empty manifest | Full empty-manifest composition and returned RuntimeAssembly | Empty |
+| COS-CMP-002 | Compose independent roots | Full composition of independent root bundles; catalog, bundles, and manifest are prepared in global setup | 1, 10, 100, 1,000 roots |
+| COS-CMP-003 | Compose dependency chain | Full composition of one requested root with a linear dependency chain | 1, 10, 100 bundles |
+| COS-CMP-004 | Compose roots with shared dependency | Full composition of multiple requested roots that share one dependency | 1, 10, 100, 1,000 roots |
+| COS-CFG-001 | Compose roots with external configuration | Full composition with configuration bytes supplied by the configured source | 1, 10, 100, 1,000 roots |
+| COS-ERR-001 | TryExecute unresolved root | Non-throwing composition API for a missing requested root; expected failure result is returned | One missing root |
+| COS-MAN-001 | Build roots and construct runtime manifest | Allocate root entries and construct a RuntimeManifest inside the timed method | 1, 10, 100, 1,000 roots |
+| COS-MAN-002 | Construct runtime manifest from prepared roots | Construct a RuntimeManifest from root entries prepared in global setup; isolates constructor cost | 1, 10, 100, 1,000 roots |
+| COS-ASM-001 | Lookup existing bundle by ID | Lookup an existing bundle in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
+| COS-ASM-002 | Lookup missing bundle by ID | Lookup a missing bundle in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
+| COS-ASM-003 | Typed lookup existing bundle by ID | Typed lookup of an existing bundle in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
+| COS-ASM-004 | Typed lookup missing bundle by ID | Typed lookup of a missing bundle in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
+| COS-ASM-005 | Lookup first bundle by type | Type-based lookup in a prepared RuntimeAssembly | 1, 10, 100, 1,000 bundles |
+| COS-REG-001 | Register one experience in empty registry | Register one assembled runtime in a fresh RuntimeExperienceRegistry | 1, 10, 100, 1,000 existing experiences |
+| COS-REG-002 | Lookup existing experience | Lookup an existing runtime identity in a prepared registry | 1, 10, 100, 1,000 experiences |
+| COS-REG-003 | Activate existing experience | Change selected runtime identity in a prepared registry | 1, 10, 100, 1,000 experiences |
+| COS-REG-004 | Snapshot registered experiences | Create the immutable membership snapshot from a prepared registry | 1, 10, 100, 1,000 experiences |
+| COS-LOAD-001 | Construct runtime load plan | Construct the Published-state tracker from valid pinned entries and a prepared schedule | 1, 10, 100, 1,000 entries |
+| COS-LOAD-002 | Lookup published bundle state | Read one entry's Published state from a prepared plan | 1, 10, 100, 1,000 entries |
+| COS-LOAD-003 | Re-mark localized bundle (idempotent) | Reapply the Localized transition to a prepared plan | 1, 10, 100, 1,000 entries |
+| COS-LOAD-004 | Lookup loaded bundle state | Read one entry's Loaded state from a prepared plan | 1, 10, 100, 1,000 entries |
+| COS-LOAD-005 | Evaluate eligible promotions | Evaluate localized entries against a prepared dependency schedule and deterministic evaluator | 1, 10, 100, 1,000 entries |
+| COS-LOAD-006 | Construct plan and mark bundle loaded | Construct a fresh plan, localize the terminal independent entry, then mark it loaded | 1, 10, 100, 1,000 entries |
+| COS-SCH-001 | Construct dependency schedule | Construct the validated dependency graph from prepared entries and edges | 1, 10, 100, 1,000 entries |
+| COS-SCH-002 | Query dependencies of middle entry | Read the prerequisite list for the middle entry in a prepared chain | 1, 10, 100, 1,000 entries |
+| COS-SCH-003 | Check dependency readiness | Check readiness of the first chain entry using a deterministic loaded-state predicate | 1, 10, 100, 1,000 entries |
+| COS-SCH-004 | Enumerate independent entries | Read the independent-entry projection from a prepared chain | 1, 10, 100, 1,000 entries |
+| COS-SCH-005 | Query dependencies for missing bundle | Query a bundle ID absent from the prepared schedule | 1, 10, 100, 1,000 entries |
+| COS-SCH-006 | Check readiness of independent bundle | Check readiness of the terminal independent entry | 1, 10, 100, 1,000 entries |
+| COS-VAL-001 | Validate staged manifest and schedule | Validate pinned staged entries, dependency schedule, and root parity | 1, 10, 100, 1,000 entries |
+| COS-VAL-002 | Validate manifest without staged metadata | Exercise the no-staged-metadata validation path | 1, 10, 100, 1,000 roots |
+
+The implemented catalog currently contains 32 stable definitions across composition, arbitration, configuration, failure, manifest construction, assembly lookup, registry operations, load-plan state, dependency scheduling, and staged-manifest validation. Parameterized invocations are distinct measurements but do not receive new definition IDs.
 
 All timed methods return their result to BenchmarkDotNet to prevent dead-code elimination. MemoryDiagnoser records managed allocation and GC data. ShortRunJob is the initial CI-friendly sampling profile, not a final publication-quality protocol. Re-run any apparent regression with a longer, controlled job before making a performance claim.
-
 ## Planned coverage queue
 
 Add each item as a separately named definition only after its workload contract and equivalence checks are explicit.
