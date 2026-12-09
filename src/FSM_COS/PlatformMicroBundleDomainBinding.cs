@@ -54,7 +54,7 @@ public sealed class PlatformMicroBundleDomainBinding
     public PlatformMicroBundleSlot PlatformSlot { get; }
     public ulong DomainBundleId { get; }
     public string Version { get; }
-    /// <summary>Gets the artifact digest verified by the platform materializer, when available.</summary>
+    /// <summary>Gets the artifact digest verified by the platform materializer. Portable composition rejects a missing digest.</summary>
     public string? VerifiedSha256 { get; }
     public IMicroBundle Bundle { get; }
 }
