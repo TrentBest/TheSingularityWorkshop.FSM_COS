@@ -25,10 +25,10 @@ RuntimeManifest
     -> bounded arbitration / convergence
     -> RuntimeAssembly
     -> optional RuntimeExperienceHost / Registry retains assemblies and tracks selected runtime identity
-    -> host / FSM_Execution own execution, presentation, and application lifecycle
+    -> FSM_Execution owns workflow execution/lifecycle; host owns application integration and presentation
 ```
 
-A failure in the composition path must not be described as a successful assembly. The the host owns artifact acquisition and delivery, execution scheduling, UI/rendering, and application lifecycle; FSM_COS optionally retains composition results and tracks active runtime identity metadata.
+A failure in the composition path must not be described as a successful assembly. The host owns artifact acquisition/delivery and application integration; FSM_Execution owns workflow execution and lifecycle for its contract, but the RuntimeAssembly adapter is not implemented. The host owns UI/rendering and presentation. FSM_COS optionally retains composition results and tracks selected runtime identity metadata.
 
 ## Source, documentation, and tests
 
