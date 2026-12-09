@@ -153,7 +153,7 @@ A successful RuntimeAssembly proves composition convergence under the documented
 - [x] Live, illustrative, and planned claims are distinguished.
 - [ ] Return-to-Workshop path has been owner-reviewed and browser-verified.
 - [x] Latest exact-head package/build/source-integration checks passed on code revision `7134e09a7db256871f8fd41d3e762ac3faeca841` (181 tests); Pages artifact validation passed at the unchanged site-source checkpoint `a9715ab404c42973fc5518e32bcf4c3066f3d809` and uploaded an artifact, while deployment and live-route observation remain separate outstanding gates.
-- [ ] Corrected full benchmark suite must pass the no-NA / 13-report / minimum-118-case integrity gate before benchmark coverage is considered complete.
+- [ ] Corrected full benchmark suite must pass the no-NA / 14-report / minimum-118-case integrity gate before benchmark coverage is considered complete.
 - [ ] First-person 3D scene, interactions, and browser acceptance tests have been implemented.
 
 **Reviewed by repository owner:** Pending  
