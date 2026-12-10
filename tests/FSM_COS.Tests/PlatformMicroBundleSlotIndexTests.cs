@@ -34,6 +34,64 @@ public sealed class PlatformMicroBundleSlotIndexTests
     }
 
     [Fact]
+    public void Batch_resolution_persists_all_new_slots_in_one_revision()
+    {
+        var store = new InMemoryCompareAndSwapSlotStore();
+        var index = new PlatformMicroBundleSlotIndex(store);
+
+        var assigned = index.ResolveOrAssignMany(
+        [
+            "workshop:capability/render",
+            "workshop:capability/physics",
+            "workshop:capability/input"
+        ]);
+
+        Assert.Equal(1, store.Read().Revision);
+        Assert.Equal(3, store.Read().Assignments.Count);
+        Assert.Equal(new PlatformMicroBundleSlot(1), assigned["workshop:capability/input"]);
+        Assert.Equal(new PlatformMicroBundleSlot(2), assigned["workshop:capability/physics"]);
+        Assert.Equal(new PlatformMicroBundleSlot(3), assigned["workshop:capability/render"]);
+
+        var repeated = index.ResolveOrAssignMany(
+        [
+            "workshop:capability/render",
+            "workshop:capability/physics",
+            "workshop:capability/input"
+        ]);
+
+        Assert.Equal(1, store.Read().Revision);
+        Assert.Equal(assigned, repeated);
+    }
+
+    [Fact]
+    public void Batch_resolution_rejects_duplicate_ontology_before_writing()
+    {
+        var store = new InMemoryCompareAndSwapSlotStore();
+        var index = new PlatformMicroBundleSlotIndex(store);
+
+        Assert.Throws<ArgumentException>(() => index.ResolveOrAssignMany(
+        [
+            "workshop:capability/render",
+            "workshop:capability/render"
+        ]));
+
+        Assert.Equal(0, store.Read().Revision);
+        Assert.Empty(store.Read().Assignments);
+    }
+
+    [Fact]
+    public void Empty_batch_does_not_advance_the_slot_snapshot()
+    {
+        var store = new InMemoryCompareAndSwapSlotStore();
+        var index = new PlatformMicroBundleSlotIndex(store);
+
+        var result = index.ResolveOrAssignMany(Array.Empty<string>());
+
+        Assert.Empty(result);
+        Assert.Equal(0, store.Read().Revision);
+    }
+
+    [Fact]
     public void A_new_index_instance_recovers_assignments_from_the_same_store()
     {
         var store = new InMemoryCompareAndSwapSlotStore();
