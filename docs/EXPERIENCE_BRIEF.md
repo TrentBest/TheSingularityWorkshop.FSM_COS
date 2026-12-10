@@ -155,7 +155,6 @@ A successful RuntimeAssembly proves composition convergence under the documented
 - [x] Latest exact-head package/build/source-integration checks passed at development HEAD `8c922c84a393888c56fa4ae589ab2dbdac2d8b88`, including public-package compatibility; CodeQL passed at the same HEAD. NuGet publication was skipped.
 - [x] Corrected benchmark suite passed the stable-ID and complete-measurement integrity gate at code checkpoint `a329d56beecccd83df7fb3c19f0f2e338696a7f5`; this is coverage evidence, not a performance baseline.
 - [ ] First-person 3D scene, interactions, and browser acceptance tests have been implemented.
-- [ ] First-person 3D scene, interactions, and browser acceptance tests have been implemented.
 
 **Reviewed by repository owner:** Pending  
 **Review date (UTC):** 2026-12-10 working draft  
