@@ -13,7 +13,7 @@ flowchart TB
     Snapshot["PlatformMicroBundleSlotSnapshot"]
     Slot["PlatformMicroBundleSlot"]
     Fs["FileSystemPlatformMicroBundleSlotStore"]
-    Host -->|"ResolveOrAssign / TryResolve"| Index
+    Host -->|"ResolveOrAssignMany / ResolveOrAssign / TryResolve"| Index
     Index -->|"Read / TryWrite CAS"| Store
     Store -->|"snapshot"| Snapshot
     Snapshot -->|"maps ontology to"| Slot
@@ -27,22 +27,24 @@ sequenceDiagram
     participant Caller
     participant Index as PlatformMicroBundleSlotIndex
     participant Store as IPlatformMicroBundleSlotStore
-    Caller->>Index: ResolveOrAssign(ontology)
-    Index->>Index: validate canonical ontology
-    loop bounded CAS attempts (max 64)
-        Index->>Store: Read()
-        alt assignment exists
-            Store-->>Index: snapshot with slot
-            Index-->>Caller: existing slot
-        else assignment absent
-            Index->>Index: allocate max(slot)+1; revision+1
+    Caller->>Index: ResolveOrAssignMany(ontologies)
+    Index->>Index: validate complete set; reject duplicates
+    Index->>Store: Read()
+    Store-->>Index: current snapshot
+    Index->>Index: preserve existing; sort missing identities ordinally
+    alt no missing identities or empty set
+        Index-->>Caller: requested projection (no write)
+    else missing identities exist
+        loop bounded CAS attempts (max 64)
+            Index->>Index: allocate all missing slots; revision+1
             Index->>Store: TryWrite(expectedRevision, replacement)
             alt write wins
                 Store-->>Index: persisted snapshot
-                Index-->>Caller: assigned slot
+                Index->>Index: verify complete acknowledged snapshot
+                Index-->>Caller: requested projection
             else conflict
                 Store-->>Index: latest snapshot
-                Index->>Index: retry / reuse winner
+                Index->>Index: retry; reuse concurrent winner
             end
         end
     end
