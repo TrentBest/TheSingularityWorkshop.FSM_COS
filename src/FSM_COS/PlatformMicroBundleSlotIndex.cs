@@ -86,9 +86,35 @@ public sealed class PlatformMicroBundleSlotIndex
     public PlatformMicroBundleSlotIndex(IPlatformMicroBundleSlotStore store) =>
         _store = store ?? throw new ArgumentNullException(nameof(store));
 
-    public PlatformMicroBundleSlot ResolveOrAssign(string canonicalOntology)
+    public PlatformMicroBundleSlot ResolveOrAssign(string canonicalOntology) =>
+        ResolveOrAssignMany([canonicalOntology])[canonicalOntology];
+
+    /// <summary>
+    /// Resolves or atomically reserves a set of ontology identities in one durable snapshot write.
+    /// Existing assignments are preserved; new slots are allocated in ordinal ontology order.
+    /// </summary>
+    /// <remarks>
+    /// This prevents a failed multi-bundle staging attempt from persisting only a prefix of its
+    /// newly requested slot assignments. It does not activate a catalog generation or runtime.
+    /// </remarks>
+    public IReadOnlyDictionary<string, PlatformMicroBundleSlot> ResolveOrAssignMany(
+        IEnumerable<string> canonicalOntologies)
     {
-        ValidateCanonicalOntology(canonicalOntology);
+        ArgumentNullException.ThrowIfNull(canonicalOntologies);
+
+        var requested = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var ontology in canonicalOntologies)
+        {
+            ValidateCanonicalOntology(ontology);
+            if (!requested.Add(ontology))
+                throw new ArgumentException(
+                    $"The requested ontology set contains duplicate identity '{ontology}'.",
+                    nameof(canonicalOntologies));
+        }
+
+        if (requested.Count == 0)
+            return new ReadOnlyDictionary<string, PlatformMicroBundleSlot>(
+                new Dictionary<string, PlatformMicroBundleSlot>(StringComparer.Ordinal));
 
         for (var attempt = 0; attempt < MaximumWriteAttempts; attempt++)
         {
@@ -96,18 +122,27 @@ public sealed class PlatformMicroBundleSlotIndex
                 ?? throw new InvalidOperationException("The platform slot store returned no snapshot.");
             ValidateSnapshot(current);
 
-            if (current.Assignments.TryGetValue(canonicalOntology, out var existing))
-                return existing;
+            var missing = requested
+                .Where(ontology => !current.Assignments.ContainsKey(ontology))
+                .OrderBy(ontology => ontology, StringComparer.Ordinal)
+                .ToArray();
 
-            var nextValue = current.Assignments.Count == 0
-                ? 1UL
-                : checked(current.Assignments.Values.Max(slot => slot.Value) + 1UL);
+            if (missing.Length == 0)
+                return CreateRequestedSnapshot(requested, current.Assignments);
+
             var assignments = new Dictionary<string, PlatformMicroBundleSlot>(
                 current.Assignments,
-                StringComparer.Ordinal)
+                StringComparer.Ordinal);
+            var nextValue = current.Assignments.Count == 0
+                ? 0UL
+                : current.Assignments.Values.Max(slot => slot.Value);
+
+            foreach (var ontology in missing)
             {
-                [canonicalOntology] = new PlatformMicroBundleSlot(nextValue)
-            };
+                nextValue = checked(nextValue + 1UL);
+                assignments.Add(ontology, new PlatformMicroBundleSlot(nextValue));
+            }
+
             var replacement = new PlatformMicroBundleSlotSnapshot(
                 checked(current.Revision + 1),
                 assignments);
@@ -116,23 +151,36 @@ public sealed class PlatformMicroBundleSlotIndex
             {
                 ValidateSnapshot(persisted);
                 if (persisted.Revision != replacement.Revision ||
-                    !persisted.Assignments.TryGetValue(canonicalOntology, out var assigned) ||
-                    assigned != replacement.Assignments[canonicalOntology])
+                    persisted.Assignments.Count != replacement.Assignments.Count ||
+                    replacement.Assignments.Any(pair =>
+                        !persisted.Assignments.TryGetValue(pair.Key, out var actual) ||
+                        actual != pair.Value))
                 {
                     throw new InvalidOperationException(
-                        "The platform slot store acknowledged a write without persisting the requested assignment.");
+                        "The platform slot store acknowledged a batch write without persisting the complete requested snapshot.");
                 }
 
-                return assigned;
+                return CreateRequestedSnapshot(requested, persisted.Assignments);
             }
 
             ValidateSnapshot(persisted);
-            if (persisted.Assignments.TryGetValue(canonicalOntology, out existing))
-                return existing;
         }
 
         throw new InvalidOperationException(
-            $"Could not assign a platform-local slot for '{canonicalOntology}' after {MaximumWriteAttempts} compare-and-swap conflicts.");
+            $"Could not reserve {requested.Count} platform-local ontology slots after {MaximumWriteAttempts} compare-and-swap conflicts.");
+    }
+
+    private static IReadOnlyDictionary<string, PlatformMicroBundleSlot> CreateRequestedSnapshot(
+        IEnumerable<string> requested,
+        IReadOnlyDictionary<string, PlatformMicroBundleSlot> assignments)
+    {
+        var result = requested
+            .OrderBy(ontology => ontology, StringComparer.Ordinal)
+            .ToDictionary(
+                ontology => ontology,
+                ontology => assignments[ontology],
+                StringComparer.Ordinal);
+        return new ReadOnlyDictionary<string, PlatformMicroBundleSlot>(result);
     }
 
     public bool TryResolve(string canonicalOntology, out PlatformMicroBundleSlot slot)
