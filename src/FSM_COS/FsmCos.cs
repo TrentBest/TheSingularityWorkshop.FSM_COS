@@ -282,6 +282,7 @@ public sealed class FsmCos : IFsmCos
         }
     }
 #endif
+#endif
 
     private RuntimeAssembly ExecuteCore(
         RuntimeManifest manifest,
