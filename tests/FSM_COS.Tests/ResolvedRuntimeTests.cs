@@ -34,6 +34,33 @@ public sealed class ResolvedRuntimeTests
     }
 
     [Fact]
+    public void Resolved_configuration_export_is_snapshotted_before_the_bundle_can_mutate_it()
+    {
+        var bundle = new ResolvedBundle(1);
+        var entry = new RuntimeManifestEntry(
+            new MicroBundleReference(1, "1.0.0", new string('1', 64)));
+        var schedule = new RuntimeManifestSchedule(
+            new[] { entry },
+            Array.Empty<RuntimeManifestDependency>());
+        var manifest = new RuntimeManifest(
+            42,
+            new[] { new MicroBundleManifestEntry(1, "1.0.0", new string('1', 64)) },
+            LoadPlan: new[] { entry },
+            Schedule: schedule,
+            ArbitrationResolved: true,
+            PublishedArbitrationRounds: 0);
+
+        var assembly = new FsmCos(new ResolvedCatalog(bundle)).Execute(
+            manifest,
+            new ByteResolvedConfigurationSource([10, 20]));
+
+        bundle.MutateExportedConfiguration(0, 99);
+
+        Assert.True(assembly.TryGetResolvedConfiguration(1, out var captured));
+        Assert.Equal(new byte[] { 10, 20 }, captured.ToArray());
+    }
+
+    [Fact]
     public void Pre_resolved_manifest_keeps_dependencies_out_of_roots_but_loads_the_full_closure()
     {
         var dependency = new ClosureBundle(2, []);
@@ -146,6 +173,19 @@ public sealed class ResolvedRuntimeTests
         public ReadOnlyMemory<byte> ExportResolvedConfiguration() => ReadOnlyMemory<byte>.Empty;
     }
 
+    private sealed class ByteResolvedConfigurationSource(byte[] bytes) : IMicroBundleConfigurationSource
+    {
+        public bool TryGetConfiguration(
+            ulong runtimeId,
+            ulong bundleId,
+            string version,
+            out ReadOnlyMemory<byte> configuration)
+        {
+            configuration = bytes;
+            return runtimeId == 42 && bundleId == 1 && version == "1.0.0";
+        }
+    }
+
     private sealed class EmptyResolvedConfigurationSource : IMicroBundleConfigurationSource
     {
         public bool TryGetConfiguration(
@@ -194,7 +234,9 @@ public sealed class ResolvedRuntimeTests
             return false;
         }
 
-        public ReadOnlyMemory<byte> ExportResolvedConfiguration() => _configuration.ToArray();
+        public void MutateExportedConfiguration(int index, byte value) => _configuration.Span[index] = value;
+
+        public ReadOnlyMemory<byte> ExportResolvedConfiguration() => _configuration;
     }
 
     private sealed class PlainBundle(ulong id) : IMicroBundle
