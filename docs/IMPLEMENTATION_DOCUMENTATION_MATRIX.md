@@ -5,6 +5,24 @@
 
 **Status: initial source/test mapping; not yet a completed release audit.** This file is the working bridge between the public explanation and the implementation. Its purpose is to make undocumented behavior, unsupported claims, and untested contracts visible. A row marked as mapped means a likely source/test location has been identified; it does not mean every edge case has been audited.
 
+## Live audit checkpoint — 2026-12-14 01:24 UTC
+
+This checkpoint supersedes the 01:03 UTC status for the exact development revision below. It records CI evidence, not completion of the full API audit.
+
+- Current development HEAD: `8b89c42575be29053c44a5359c2089a24372ab11`.
+- [Pack and publish](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49189513464): **success** on this exact HEAD. `build-and-test`, `source-integration`, and `public-package-compatibility` all passed; `publish_nuget` was **skipped**.
+- [CodeQL](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49189513480): **success** on this exact HEAD.
+- [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49189513552): **failure** because the repository still has three branches (`development`, `master`, and `fix/markdown-footer-validation`) rather than the required two. PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open/draft. No branch was deleted and no PR was closed.
+- The Markdown branding/footer validation failure on the preceding documentation commit was corrected by moving the canonical footer to the end of `docs/EXPERIENCE_BRIEF.md`; the full package workflow, including build/test, subsequently passed at this exact HEAD.
+- Benchmark and CiAi observer workflows did not run for these documentation-only commits. Their previous successful evidence remains attached to `f6909b7c02d3b7a76e8a2acae71257805c926e85`, not represented as measurements of this HEAD.
+- Pages remains artifact-build/verification only until an explicitly approved manual deployment. No deployment is claimed.
+
+### Source-to-contract spot-check at this revision
+
+The first source pass reconfirmed that `FsmCos.Execute` owns bounded request validation, catalog resolution, dependency-closure validation, prerequisite-first loading, optional configuration delivery, bounded arbitration, and successful `RuntimeAssembly` creation. `RuntimeExperienceHost` reserves identity before composition and registers the result without activating it; selection remains explicit registry metadata. `RuntimeManifestSchedule` validates published dependency metadata, while `RuntimeManifestLoadPlan` tracks host-reported localization/loading state; neither is an artifact downloader or deferred execution engine. The corresponding domain, architecture, manifest, staged-loading, and runtime-experience pages currently state these boundaries.
+
+This is a spot-check, not API-audit closure. The remaining audit must enumerate both conditional build surfaces and verify every public member against tests, including failure compensation, snapshot ownership, concurrency limits, and the package-consumer surface.
+
 ## Live audit checkpoint — 2026-12-14 01:03 UTC
 
 This is the latest exact-head check. The earlier checkpoint below is retained as historical evidence for its own revision.
