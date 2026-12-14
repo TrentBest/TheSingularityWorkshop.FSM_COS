@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 # Portable Runtime Manifest
 
 **Status:** additive, repository-source integration contract. The default published NuGet consumer still uses the numeric `RuntimeManifest` API.
@@ -92,3 +95,6 @@ These types are compiled only when `WorkshopUseRepositorySources=true`. The rele
 - Repository materialization: [`RestPortableMicroBundleCatalog.cs`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/src/FSM_COS/TheSingularityWorkshop.MicroBundleRepository.FSM_COS/RestPortableMicroBundleCatalog.cs).
 
 The focused test verifies portable roots are accepted without caller-authored numeric IDs, the root mapping is exact, and a transitive dependency is composed before its dependent. It also verifies digestless roots, version mismatch, and conflicting revisions fail before bundle loading.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
