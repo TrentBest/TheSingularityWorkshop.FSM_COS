@@ -51,6 +51,10 @@ public sealed class RuntimeAssembly
     /// </summary>
     public IReadOnlyDictionary<ulong, ReadOnlyMemory<byte>> ResolvedConfigurations { get; }
 
+    /// <summary>Attempts to retrieve the captured effective configuration exported by a loaded MicroBundle.</summary>
+    /// <param name="bundleId">The identity of the loaded MicroBundle.</param>
+    /// <param name="configuration">Receives the captured configuration bytes when found; otherwise receives the default value.</param>
+    /// <returns><see langword="true"/> when the assembly contains an exported configuration for the requested bundle.</returns>
     public bool TryGetResolvedConfiguration(ulong bundleId, out ReadOnlyMemory<byte> configuration) =>
         ResolvedConfigurations.TryGetValue(bundleId, out configuration);
 
