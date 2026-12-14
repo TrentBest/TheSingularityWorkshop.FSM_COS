@@ -5,26 +5,38 @@ import { buildShipyardSequence } from "../../docs/site/shipyard-crane.mjs";
 test("successful fixture reaches the host handoff boundary without executing it", () => {
   const sequence = buildShipyardSequence("success");
   assert.equal(sequence.outcome, "succeeded");
-  assert.equal(sequence.stages[4].state, "complete");
-  assert.equal(sequence.stages[6].state, "complete");
-  assert.equal(sequence.stages[7].state, "boundary");
+  assert.equal(sequence.stages.length, 9);
+  assert.equal(sequence.stages[4].state, "not-exercised");
+  assert.match(sequence.stages[4].evidence, /consumer-scoped resolver/);
+  assert.equal(sequence.stages[5].state, "complete");
+  assert.equal(sequence.stages[7].state, "complete");
+  assert.equal(sequence.stages[8].state, "boundary");
   assert.equal(sequence.executionPerformed, false);
   assert.equal(sequence.runtimeAssemblyCreated, false);
-  assert.match(sequence.stages[4].evidence, /Data source.*Report/);
+  assert.match(sequence.stages[5].evidence, /Data source.*Report/);
+});
+
+test("provider preparation is disclosed but never simulated by the browser fixtures", () => {
+  for (const scenarioId of ["success", "missing", "cycle", "exhaustion"]) {
+    const sequence = buildShipyardSequence(scenarioId);
+    assert.equal(sequence.stages[4].id, "provider-preparation");
+    assert.equal(sequence.stages[4].state, "not-exercised");
+    assert.match(sequence.stages[4].evidence, /does not invoke provider preparation/);
+  }
 });
 
 test("missing dependencies block inspection and do not invent a crane sequence", () => {
   const sequence = buildShipyardSequence("missing");
   assert.equal(sequence.stages[2].state, "blocked");
-  assert.equal(sequence.stages[4].state, "blocked");
-  assert.equal(sequence.stages[6].state, "blocked");
-  assert.equal(sequence.stages[7].state, "not-reached");
+  assert.equal(sequence.stages[5].state, "blocked");
+  assert.equal(sequence.stages[7].state, "blocked");
+  assert.equal(sequence.stages[8].state, "not-reached");
 });
 
 test("arbitration exhaustion preserves the resolved load plan but blocks commissioning", () => {
   const sequence = buildShipyardSequence("exhaustion");
-  assert.equal(sequence.stages[4].state, "complete");
-  assert.equal(sequence.stages[5].state, "blocked");
+  assert.equal(sequence.stages[5].state, "complete");
   assert.equal(sequence.stages[6].state, "blocked");
+  assert.equal(sequence.stages[7].state, "blocked");
   assert.equal(sequence.runtimeAssemblyCreated, false);
 });
