@@ -11,7 +11,7 @@
 
 | Test | Contract verified |
 |---|---|
-| `Preparation_context_binds_each_request_to_its_actual_consumer_and_host_grants_are_independent` | Each preparable receives a distinct context; requester identity is derived from its materialized bundle ID/version; the resolver can grant one consumer and deny another for the same provider; a contract-version mismatch is rejected before resolver invocation; preparation order remains deterministic and all preparation precedes loading. |
+| `Preparation_context_binds_each_request_to_its_actual_consumer_and_host_grants_are_independent` | Each preparable receives a distinct context while sharing one immutable closure-wide provider snapshot; requester identity is derived from its materialized descriptor and is getter-only; the resolver can grant one consumer and deny another for the same provider; missing provider, owner-version mismatch, and contract-version mismatch are rejected before resolver invocation; preparation order remains deterministic and all preparation precedes loading. |
 | `Consumer_scoped_entry_point_rejects_a_missing_host_resolver` | Consumer-scoped composition requires a non-null host resolver and fails closed when it is absent. |
 
 ## Evidence limits
