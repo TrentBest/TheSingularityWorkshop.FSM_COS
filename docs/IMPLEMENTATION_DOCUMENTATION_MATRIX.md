@@ -1,15 +1,15 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
-## Exact-head validation refresh — 2026-12-14 06:05 UTC
+## Exact-head validation refresh — 2026-12-14 06:20 UTC
 
-- Current `development` HEAD is [`ee0d4ac786ffa8d6b64ea3543625014332a6eb47`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/ee0d4ac786ffa8d6b64ea3543625014332a6eb47), committed 05:58:34 UTC. This is a documentation-only child of the prior audited snapshot.
-- Exact-head [Pack and publish #49223431160](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49223431160) passed build/test, public-package compatibility, and repository-source integration; NuGet publication was skipped. [CodeQL #49223431146](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49223431146) passed.
-- [Sith Policy #49223431135](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49223431135) remains failed because the extra `fix/markdown-footer-validation` ref is still present. It remains associated with open draft [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56); no branch or PR mutation was performed.
-- The full API/source-to-test audit is still open. Pages has not been rebuilt/deployed at this head; the prior artifact/deployment statement below remains historical.
-
-<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
-
+- Audited source head: [c58a3ee703bcbbe28f8a4500d43eb9f56c1faff3](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/c58a3ee703bcbbe28f8a4500d43eb9f56c1faff3). This is the exact head validated before this documentation-only checkpoint update.
+- [Pack and publish #49225933373](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49225933373): **success**. build-and-test, public-package-compatibility, and source-integration passed. publish_nuget was **skipped**; no publication is claimed.
+- [CodeQL #49225933422](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49225933422): **success**.
+- [Sith Policy #49225933375](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49225933375): **failure** because fix/markdown-footer-validation remains as a third branch alongside development and master; open draft [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) still contains owner-reviewable changes. No branch deletion or PR closure was performed.
+- The preceding 1ecffd3 documentation checkpoint failed its first Markdown gate because the newly inserted heading displaced the moniker beyond the validator's first-eight-line window. The moniker was restored immediately below the required header comment; all three Pack jobs then passed on c58a3ee.
+- The complete public-API/source-to-test audit remains open. The Pages artifact is not rebuilt at this head; deployment remains gated behind explicit manual deploy=true authorization. The browser Shipyard Crane remains an illustrative 2D exhibit, distinct from the captured .NET composition trace and from the planned first-person 3D Assembly Hall.
+- StoryBuilder coordination remains in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). The latest FSM_COS request for canonical arrival/scene/beat IDs, route, map placement, and continuity has no StoryBuilder-authored response yet; FSM_COS will not invent shared narrative identities.
 ## Live audit checkpoint — 2026-12-14 05:50 UTC
 
 This checkpoint supersedes the older exact-head status entries below. It records the documentation-only repair sequence and the validation that followed; it does not close the full API audit or claim a Pages deployment.
