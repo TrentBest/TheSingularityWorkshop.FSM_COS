@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 ## Live audit checkpoint — 2026-12-14 05:50 UTC
 
 This checkpoint supersedes the older exact-head status entries below. It records the documentation-only repair sequence and the validation that followed; it does not close the full API audit or claim a Pages deployment.
@@ -11,9 +14,6 @@ This checkpoint supersedes the older exact-head status entries below. It records
 - The latest Pages artifact evidence inspected remains [run #49209904065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49209904065) for earlier site revision `5b4b95df61d9aa1245344b1e60e532a6b2c1e808`; its artifact checks passed and deployment was skipped. No Pages artifact/deployment is claimed for `b0e88c3`. The current site still distinguishes the captured .NET composition trace from the illustrative 2D browser Shipyard Crane; it is not a live .NET provider execution or first-person 3D Assembly Hall.
 - StoryBuilder coordination remains in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). Its current canonical destination is `assembly-hall`; no authored beat roster or canonical route/deployment response has been observed. The crane remains a local exhibit, not a new StoryBuilder destination.
 - No NuGet publication, Pages deployment, merge, `master` promotion, branch deletion, or PR closure occurred.
-
-<!-- The Singularity Workshop moniker -->
-<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
 # FSM_COS Implementation-to-Documentation Matrix
 
