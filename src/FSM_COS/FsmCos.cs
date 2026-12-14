@@ -3,7 +3,7 @@ using TheSingularityWorkshop.MicroBundleDomain;
 namespace TheSingularityWorkshop.FSM_COS;
 
 /// <summary>Composition engine that assembles domain-owned MicroBundles into a runtime.</summary>
-public sealed class FsmCos : IFsmCos
+public sealed partial class FsmCos : IFsmCos
 {
     public const int DefaultMaximumArbitrationRounds = 10;
     public const int DefaultMaximumBundleCount = 10_000;
