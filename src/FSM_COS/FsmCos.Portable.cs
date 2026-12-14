@@ -4,7 +4,7 @@ using TheSingularityWorkshop.MicroBundleDomain;
 namespace TheSingularityWorkshop.FSM_COS;
 
 /// <summary>Additive portable-root entry points for the repository-source integration build.</summary>
-public sealed partial class FsmCos
+public sealed partial class FsmCos : IPortableFsmCos
 {
     /// <summary>
     /// Composes a portable runtime after the host has preloaded its immutable artifact closure
