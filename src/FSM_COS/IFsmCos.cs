@@ -63,7 +63,7 @@ public interface IFsmCos
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
         TheSingularityWorkshop.MicroBundleDomain.IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
-        PlatformMicroBundleDomainBindingSet domainBindingSet);
+        PlatformMicroBundleDomainBindingSet? domainBindingSet);
 #endif
 
 #if WORKSHOP_USE_REPOSITORY_SOURCES
@@ -72,7 +72,7 @@ public interface IFsmCos
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
         TheSingularityWorkshop.MicroBundleDomain.IMicroBundleProviderResolver? providerResolver,
-        PlatformMicroBundleDomainBindingSet domainBindingSet);
+        PlatformMicroBundleDomainBindingSet? domainBindingSet);
 #endif
 #endif
 }
