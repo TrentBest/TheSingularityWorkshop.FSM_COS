@@ -14,6 +14,21 @@ public interface IFsmCos
         IMicroBundleConfigurationSource? configurationSource,
         TheSingularityWorkshop.MicroBundleDomain.IMicroBundleProviderResolver? providerResolver);
 
+    /// <summary>Composes using a host resolver that applies grants to the actual requesting MicroBundle.</summary>
+    RuntimeAssembly ExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        TheSingularityWorkshop.MicroBundleDomain.IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver);
+
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+    /// <summary>Composes portable MicroBundles with consumer-scoped provider grants and explicit Domain bindings.</summary>
+    RuntimeAssembly ExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        TheSingularityWorkshop.MicroBundleDomain.IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
+        PlatformMicroBundleDomainBindingSet domainBindingSet);
+#endif
+
 #if WORKSHOP_USE_REPOSITORY_SOURCES
     /// <summary>Composes portable MicroBundles only after validating their platform-to-Domain dependency projection.</summary>
     RuntimeAssembly Execute(
@@ -35,6 +50,21 @@ public interface IFsmCos
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
         TheSingularityWorkshop.MicroBundleDomain.IMicroBundleProviderResolver? providerResolver);
+
+    /// <summary>Attempts composition using host-enforced consumer-scoped provider grants.</summary>
+    RuntimeCompositionResult TryExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        TheSingularityWorkshop.MicroBundleDomain.IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver);
+
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+    /// <summary>Attempts portable composition with consumer-scoped provider grants and explicit Domain bindings.</summary>
+    RuntimeCompositionResult TryExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        TheSingularityWorkshop.MicroBundleDomain.IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
+        PlatformMicroBundleDomainBindingSet domainBindingSet);
+#endif
 
 #if WORKSHOP_USE_REPOSITORY_SOURCES
     /// <summary>Attempts portable composition with an explicit platform-to-Domain binding set.</summary>
