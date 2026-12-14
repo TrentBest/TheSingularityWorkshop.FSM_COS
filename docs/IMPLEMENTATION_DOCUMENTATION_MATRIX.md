@@ -5,6 +5,25 @@
 
 **Status: initial source/test mapping; not yet a completed release audit.** This file is the working bridge between the public explanation and the implementation. Its purpose is to make undocumented behavior, unsupported claims, and untested contracts visible. A row marked as mapped means a likely source/test location has been identified; it does not mean every edge case has been audited.
 
+## Live audit checkpoint — 2026-12-14 02:47 UTC
+
+This checkpoint records the exact development HEAD observed during the 02:47 UTC continuation. It does not claim that the complete public-API audit or Pages experience is finished.
+
+- Development HEAD: `b0cc8b8ce4eefa8a4591c69eb37e20a17925ddc3`.
+- The latest Pack and publish run `49191684532` succeeded on this exact HEAD: build-and-test, source-integration, and public-package-compatibility passed; `publish_nuget` was skipped.
+- CodeQL run `49191684459` succeeded on this exact HEAD.
+- Sith Policy run `49191684425` failed because three branches remain (`development`, `master`, and `fix/markdown-footer-validation`). Draft PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open. No branch or PR was changed.
+- The API audit confirmed three contract surfaces, documented below: default NuGet consumer, typed-provider preparation opt-in, and repository-source integration. `ProviderPreparationTests.cs` is conditionally compiled under either provider-preparation or repository-source mode. The default package workflow intentionally validates the package surface without those opt-in symbols.
+- The Pages site currently contains a static Assembly Hall, captured .NET composition trace, illustrative browser scenario model, and registry interaction model. The scenario model explicitly marks itself `illustrative-browser-simulation` and `executionPerformed: false`. The shipyard crane remains a design brief, not a playable deployed scene.
+- StoryBuilder #21 has the FSM_COS shipyard/crane coordination request, but no StoryBuilder response to that request was found in the comments inspected. Narrative canon remains StoryBuilder-owned.
+- No NuGet publication or Pages deployment was triggered. Pages deployment remains gated by an explicit manual `workflow_dispatch` input.
+
+### Conditional API spot-check
+
+`IFsmCos` and `FsmCos` align on the conditional overload families: the default two-argument composition methods; provider-resolver overloads under either opt-in symbol; and the additional platform-to-Domain binding-set overload under repository-source mode. The implementation accepts a nullable binding-set parameter so `TryExecute` can report a missing binding set as a phase-aware composition failure, while the interface advertises the non-null required contract for that portable path.
+
+The consumer guide's provider example is an opt-in build capability, not part of the default NuGet API. It now states that limitation explicitly. This remains a focused surface check; failure compensation, snapshot ownership, concurrency behavior, and all public members still require exhaustive test-to-doc mapping.
+
 ## Live audit checkpoint — 2026-12-14 01:24 UTC
 
 This checkpoint supersedes the 01:03 UTC status for the exact development revision below. It records CI evidence, not completion of the full API audit.
@@ -52,11 +71,19 @@ This checkpoint records the current evidence boundary; it does not mark the full
 - `WorkshopUseRepositorySources=true` is a distinct source-integration mode that conditionally exposes pre-resolved manifest/configuration and portable dependency-projection behavior. These source-only capabilities must not be described as part of the ordinary NuGet consumer surface unless the published package build and API verification explicitly prove that.
 - The Pages workflow validates the .NET build/test and static exhibit assets, then uploads an artifact. Its manual deployment gate is a deliberate publication boundary, not an automatic push deployment.
 
-## Build-mode parity is part of the contract audit
+## Build-mode and public-API parity is part of the contract audit
 
-The project has two dependency modes. A normal package build references published FSM_API, FSM_UserIO, and MicroBundleDomain packages; a repository-source build is enabled with `WorkshopUseRepositorySources=true` and defines `WORKSHOP_USE_REPOSITORY_SOURCES`, which conditionally changes parts of the public model (including pre-resolved arbitration/configuration members). These modes must not be treated as identical merely because the same source files compile.
+The project has a baseline package surface and two opt-in compilation features. They are build switches, not three interchangeable package dependencies:
 
-The release audit must compare both modes explicitly: public API shape, dependency versions, package contents, behavior, and consumer examples. Repository-source integration tests alone are insufficient evidence for the public package contract.
+| Surface | Build configuration | Public API consequence | Evidence boundary |
+|---|---|---|---|
+| Default package consumer | Neither opt-in property is set | Baseline `IFsmCos` / `FsmCos` overloads: `Execute(manifest, configurationSource)` and `TryExecute(manifest, configurationSource)`. Typed provider resolver and portable Domain-binding overloads are absent. | This is the distributable NuGet compatibility surface. The pack workflow rebuilds this surface without either opt-in symbol and tests an isolated package consumer. |
+| Typed-provider preparation opt-in | `WorkshopEnableTypedProviderPreparation=true` | Adds the overloads accepting `IMicroBundleProviderResolver`; enables the `ProviderPreparation` phase and `IMicroBundlePreparable` path. | Integration-only until the additive MicroBundleDomain contract is deliberately included in a published dependency and package surface. ProviderPreparationTests compile under this symbol. |
+| Repository-source integration | `WorkshopUseRepositorySources=true` | Replaces package references with sibling project references, defines `WORKSHOP_USE_REPOSITORY_SOURCES`, exposes source-only manifest/configuration members, typed provider preparation, and the explicit `PlatformMicroBundleDomainBindingSet` overload. | Development integration surface, not the ordinary NuGet consumer API. The project file requires the sibling repositories. |
+
+The two opt-in properties are independently declared. Repository-source mode already enables the provider-resolver overloads through its compile symbol; enabling both properties does not create a fourth contract family. Do not infer that a method visible in source-mode or typed-provider integration tests is available to a consumer of the default package.
+
+The release audit must compare all three surfaces explicitly: public API shape, dependency versions, package contents, behavior, and consumer examples. Repository-source integration tests alone are insufficient evidence for the public package contract; the default package build and isolated consumer remain mandatory.
 
 ## The product contract
 
