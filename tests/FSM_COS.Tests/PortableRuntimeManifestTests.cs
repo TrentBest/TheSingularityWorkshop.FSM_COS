@@ -37,7 +37,8 @@ public sealed class PortableRuntimeManifestTests
             Binding(root, 10, rootReference.Sha256!)
         ]);
 
-        var assembly = new FsmCos(catalog).ExecutePortable(
+        IPortableFsmCos cos = new FsmCos(catalog);
+        var assembly = cos.ExecutePortable(
             new PortableRuntimeManifest(42, [rootReference]),
             bindings);
 
