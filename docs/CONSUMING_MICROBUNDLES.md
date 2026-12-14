@@ -173,6 +173,18 @@ RuntimeAssembly assembly = cos.ExecuteWithConsumerScopedProviderResolver(
     consumerScopedProviderResolver);
 ```
 
+For portable roots in repository-source mode, use the matching portable entry point and the binding set returned by the Repository catalog's completed preload:
+
+```csharp
+RuntimeAssembly assembly = cos.ExecutePortableWithConsumerScopedProviderResolver(
+    portableManifest,
+    bindings,
+    consumerScopedProviderResolver,
+    configurationSource);
+```
+
+The portable overload maps ontology roots internally; callers do not translate them into numeric `MicroBundleManifestEntry` values. See [Portable Runtime Manifest](PORTABLE_RUNTIME_MANIFEST.md).
+
 The `IConsumerScopedMicroBundleProviderResolver` receives both the exact provider reference and a `MicroBundleRequesterReference`. FSM_COS derives that requester from the materialized bundle whose `Prepare` callback it is currently invoking; bundle code cannot supply or substitute the requester identity. The `IConsumerScopedMicroBundlePreparationContext` exposes the same host-derived identity to the preparable bundle. The `Providers` property remains a deterministic, closure-wide discovery snapshot, but each lookup is checked against the exact owner bundle/version/provider contract and then passed to the consumer-aware host resolver. A denied grant returns `false`; an owner/version/contract mismatch is rejected before the host resolver is called. Consumer-scoped mode never falls back to the unscoped resolver. Provider-handle acquisition is not perpetual invocation authorization; hosts/providers retain responsibility for invocation-time revocation, expiry, quotas, and operation policy.
 
 This contract is enabled for integration tests with `WorkshopEnableTypedProviderPreparation=true` against the matching MicroBundleDomain development contract; sibling-source builds use `WorkshopUseRepositorySources=true`. The public-package compatibility build deliberately leaves the feature disabled and continues to target the currently published MicroBundleDomain 1.0.1 surface until the additive domain contract is released and the package dependency is intentionally advanced. No package is published by this work.
