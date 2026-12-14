@@ -5,6 +5,24 @@
 
 **Status: initial source/test mapping; not yet a completed release audit.** This file is the working bridge between the public explanation and the implementation. Its purpose is to make undocumented behavior, unsupported claims, and untested contracts visible. A row marked as mapped means a likely source/test location has been identified; it does not mean every edge case has been audited.
 
+## Live audit checkpoint — 2026-12-14 UTC
+
+This checkpoint records the current evidence boundary; it does not mark the full public-API audit complete.
+
+- Audited development HEAD: `91f573c46d4399aa5195f6248f49862ce056e9b8`.
+- [Pack and publish](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49183790870): **success** on that exact HEAD. The development-source integration, complete build/test, and public-package compatibility jobs all passed. The candidate package was built and verified, but `publish_nuget` was **skipped**; no publication is claimed.
+- [CodeQL](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49183790784): **success** on that exact HEAD.
+- [Benchmark evidence](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49183785575) and [CiAi exact-commit evidence](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49183785660): both **success** on `f6909b7c02d3b7a76e8a2acae71257805c926e85`. This validates the corrected matching trigger path; these runs are not represented as measurements of the later documentation-only HEAD.
+- [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49183790891): **failure** because the repository still has three refs (`development`, `master`, and `fix/markdown-footer-validation`) rather than the required two. PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open/draft. This is a governance blocker, not a source build/test failure. No ref was deleted and no PR was closed.
+- Pages verification builds and uploads a `github-pages` artifact, but publication is separately gated behind a manual `workflow_dispatch` input `deploy=true` on `development`. No Pages deployment is claimed or triggered by this audit.
+- The direct `RuntimeAssembly` → `FSM_Execution` adapter remains unimplemented; the typed contract is tracked in [FSM_Execution #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/23). FSM_COS must not grow a competing execution lifecycle.
+
+### Current package/build contract observations
+
+- `WorkshopEnableTypedProviderPreparation=true` is used for the development integration test path. The package workflow deliberately rebuilds the distributable FSM_COS surface without that opt-in symbol before packing, then separately proves compatibility against published dependencies and an isolated package consumer.
+- `WorkshopUseRepositorySources=true` is a distinct source-integration mode that conditionally exposes pre-resolved manifest/configuration and portable dependency-projection behavior. These source-only capabilities must not be described as part of the ordinary NuGet consumer surface unless the published package build and API verification explicitly prove that.
+- The Pages workflow validates the .NET build/test and static exhibit assets, then uploads an artifact. Its manual deployment gate is a deliberate publication boundary, not an automatic push deployment.
+
 ## Build-mode parity is part of the contract audit
 
 The project has two dependency modes. A normal package build references published FSM_API, FSM_UserIO, and MicroBundleDomain packages; a repository-source build is enabled with `WorkshopUseRepositorySources=true` and defines `WORKSHOP_USE_REPOSITORY_SOURCES`, which conditionally changes parts of the public model (including pre-resolved arbitration/configuration members). These modes must not be treated as identical merely because the same source files compile.
