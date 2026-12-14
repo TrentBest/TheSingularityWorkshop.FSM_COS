@@ -5,6 +5,31 @@
 
 **Maintainer-only release record.** This ledger documents branch policy and the current observed state; it is not consumer documentation.
 
+## Live Sith activity audit — 2026-12-13 UTC
+
+This is the refreshed live inventory from GitHub refs and exact-head workflow evidence. Older dated inventories below are historical snapshots.
+
+### Branch activity — newest first
+
+| UTC committer time | Branch | Author / committer | Latest subject | Head SHA |
+|---|---|---|---|---|
+| 2026-12-13 19:02:20 | [master](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/master) | github-actions[bot] / github-actions[bot] | chore: refresh Sith policy evidence | [c5fd5a6844643f8a57391ffa8f4e6b4e3b534d4d](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/c5fd5a6844643f8a57391ffa8f4e6b4e3b534d4d) |
+| 2026-12-13 05:57:59 | [development](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development) | The Singularity Workshop / The Singularity Workshop | docs(fsm-cos): reconcile portable validation status | [c99e730fa4980da89a523967dcc91c29c22b8d15](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/c99e730fa4980da89a523967dcc91c29c22b8d15) |
+| 2026-11-16 05:49:11 | [fix/markdown-footer-validation](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/fix/markdown-footer-validation) | The Singularity Workshop / The Singularity Workshop | fix: safely quote CiAi evidence summary fields | [1e1b139f13d049835ed02e84f75831d9c88580f5](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/1e1b139f13d049835ed02e84f75831d9c88580f5) |
+
+### Reconciliation and exact-head evidence
+
+- Complete live branch inventory: **three refs** — canonical `development` and `master`, plus `fix/markdown-footer-validation`. The branch search was paginated to completion. Sith Policy remains **NON-COMPLIANT** until the owner resolves the extra ref.
+- `development` is **478 commits ahead** of `master`; `master` is **48 commits ahead** of `development`; merge base is [56ad34dbe4722ba1edf9a4da6a00812eeaa29101](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/56ad34dbe4722ba1edf9a4da6a00812eeaa29101). The master-only history includes source, tests, workflows, benchmarks, and documentation. Preserve it; do not merge, reset, replace, or infer release alignment from branch names. The exact published-package-to-master-SHA association remains unverified.
+- Exact `development` HEAD: [c99e730fa4980da89a523967dcc91c29c22b8d15](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/c99e730fa4980da89a523967dcc91c29c22b8d15).
+  - [Pack and publish run 49074225437](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49074225437): **success**. `build-and-test`, `source-integration`, and `public-package-compatibility` all passed on this exact SHA. `publish_nuget` was **skipped**; no publication is claimed.
+  - [CodeQL run 49074225451](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49074225451): **success** on this exact SHA.
+  - [Sith Policy run 49074225439](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49074225439): **failure**, correctly enforcing the two-branch rule against the three live refs.
+  - [CiAi Commit Evidence run 49074225493](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49074225493): **failure** because the exact-head package run was found and passed, but no matching benchmark run was found (`BENCHMARK_ID` empty; benchmark state `missing`). The observer's fail-closed behavior is working; this is an evidence-production/trigger gap, not a package build failure.
+  - The commit-status endpoint returned no status records (`pending`); the individual check-run conclusions above are the available exact-head evidence.
+- `fix/markdown-footer-validation`: **5 commits ahead / 291 behind development**, merge base [fcf2471e8aec868f43f467769c27c40cd1974d26](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/fcf2471e8aec868f43f467769c27c40cd1974d26). Its five changed paths are `.github/workflows/observe-commit.yml`, `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, and `GUILLM.md`. PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains **open/draft**. The 2026-12-07 reconciliation comment records that the useful `printf` correction and canonical footer placement are already represented on development, while this branch's document snapshots are stale. **Do not merge.** It remains a manual branch-deletion candidate only after the owner closes/reconciles PR #56 and performs a final ref check. No branch was deleted or PR closed in this audit.
+- No merge, master rewrite, branch deletion, NuGet publication, or Pages deployment was performed in this audit. Current-head Pages deployment evidence was not established by the checks inspected here.
+
 ## Live Sith activity audit — 2026-12-03 UTC
 
 This is the refreshed live inventory after the FSM_COS Pages implementation commits. Older dated inventories below are historical snapshots.
