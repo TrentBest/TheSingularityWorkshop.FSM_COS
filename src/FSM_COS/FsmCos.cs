@@ -76,7 +76,7 @@ public sealed class FsmCos : IFsmCos
         IMicroBundleConfigurationSource? configurationSource,
         IMicroBundleProviderResolver? providerResolver) =>
 #if WORKSHOP_USE_REPOSITORY_SOURCES
-        ExecuteCore(manifest, configurationSource, providerResolver, domainBindingSet: null, onStageChanged: null);
+        ExecuteCore(manifest, configurationSource, providerResolver, consumerScopedProviderResolver: null, domainBindingSet: null, onStageChanged: null);
 
     /// <summary>
     /// Composes a runtime after validating the complete portable dependency projection
@@ -91,10 +91,11 @@ public sealed class FsmCos : IFsmCos
             manifest,
             configurationSource,
             providerResolver,
-            domainBindingSet ?? throw new ArgumentNullException(nameof(domainBindingSet)),
+            consumerScopedProviderResolver: null,
+            domainBindingSet: domainBindingSet ?? throw new ArgumentNullException(nameof(domainBindingSet)),
             onStageChanged: null);
 #else
-        ExecuteCore(manifest, configurationSource, providerResolver, onStageChanged: null);
+        ExecuteCore(manifest, configurationSource, providerResolver, consumerScopedProviderResolver: null, onStageChanged: null);
 #endif
 #else
         => ExecuteCore(manifest, configurationSource, onStageChanged: null);
@@ -197,9 +198,9 @@ public sealed class FsmCos : IFsmCos
         try
         {
 #if WORKSHOP_USE_REPOSITORY_SOURCES
-            var assembly = ExecuteCore(manifest, configurationSource, providerResolver, domainBindingSet, next => phase = next);
+            var assembly = ExecuteCore(manifest, configurationSource, providerResolver, consumerScopedProviderResolver: null, domainBindingSet: domainBindingSet, onStageChanged: next => phase = next);
 #elif WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
-            var assembly = ExecuteCore(manifest, configurationSource, providerResolver, next => phase = next);
+            var assembly = ExecuteCore(manifest, configurationSource, providerResolver, consumerScopedProviderResolver: null, onStageChanged: next => phase = next);
 #else
             var assembly = ExecuteCore(manifest, configurationSource, next => phase = next);
 #endif
@@ -234,29 +235,6 @@ public sealed class FsmCos : IFsmCos
         IMicroBundleConfigurationSource? configurationSource,
         IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
         PlatformMicroBundleDomainBindingSet? domainBindingSet)
-#else
-    {
-        ArgumentNullException.ThrowIfNull(consumerScopedProviderResolver);
-        var phase = RuntimeCompositionPhase.RequestValidation;
-        try
-        {
-            var assembly = ExecuteCore(
-                manifest,
-                configurationSource,
-                providerResolver: null,
-                consumerScopedProviderResolver: consumerScopedProviderResolver,
-                onStageChanged: next => phase = next);
-            return RuntimeCompositionResult.Success(assembly);
-        }
-#pragma warning disable CA1031
-        catch (Exception exception)
-#pragma warning restore CA1031
-        {
-            return RuntimeCompositionResult.Failed(phase, exception);
-        }
-    }
-#endif
-#if WORKSHOP_USE_REPOSITORY_SOURCES
     {
         ArgumentNullException.ThrowIfNull(consumerScopedProviderResolver);
         var phase = RuntimeCompositionPhase.RequestValidation;
@@ -278,7 +256,31 @@ public sealed class FsmCos : IFsmCos
             return RuntimeCompositionResult.Failed(phase, exception);
         }
     }
-#endif
+#elif WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
+    public RuntimeCompositionResult TryExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver)
+    {
+        ArgumentNullException.ThrowIfNull(consumerScopedProviderResolver);
+        var phase = RuntimeCompositionPhase.RequestValidation;
+        try
+        {
+            var assembly = ExecuteCore(
+                manifest,
+                configurationSource,
+                providerResolver: null,
+                consumerScopedProviderResolver: consumerScopedProviderResolver,
+                onStageChanged: next => phase = next);
+            return RuntimeCompositionResult.Success(assembly);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            return RuntimeCompositionResult.Failed(phase, exception);
+        }
+    }
 #endif
 
     private RuntimeAssembly ExecuteCore(
