@@ -3,7 +3,7 @@
 
 # PortableRuntimeManifestTests
 
-**Source:** [`tests/FSM_COS.Tests/PortableRuntimeManifestTests.cs`](../../../../../../tests/FSM_COS.Tests/PortableRuntimeManifestTests.cs)  
+**Source:** [`tests/FSM_COS.Tests/PortableRuntimeManifestTests.cs`](../../../../tests/FSM_COS.Tests/PortableRuntimeManifestTests.cs)  
 **Test scope:** repository-source integration only (`WORKSHOP_USE_REPOSITORY_SOURCES`).
 
 ## Scenarios
@@ -19,7 +19,7 @@
 
 These tests exercise the source-integration API and test fixture catalog. They do not prove Repository network transport, artifact publisher trust, public-package availability, host activation, or deployment. The Repository integration suite separately exercises the real `RestPortableMicroBundleCatalog` → `IPortableFsmCos` hand-off.
 
-- Source: [PortableRuntimeManifestTests.cs](../../../../../../tests/FSM_COS.Tests/PortableRuntimeManifestTests.cs)
+- Source: [PortableRuntimeManifestTests.cs](../../../../tests/FSM_COS.Tests/PortableRuntimeManifestTests.cs)
 - Implementation: [FsmCos.Portable.cs](../../../../src/FSM_COS/FsmCos.Portable.cs)
 - Real adapter integration: [RestPortableMicroBundleCatalogTests.cs](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/tests/FSM_COS/TheSingularityWorkshop.MicroBundleRepository.FSM_COS.Tests/RestPortableMicroBundleCatalogTests.cs)
 
