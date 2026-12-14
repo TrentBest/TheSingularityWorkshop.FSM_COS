@@ -5,6 +5,25 @@
 
 **Status: initial source/test mapping; not yet a completed release audit.** This file is the working bridge between the public explanation and the implementation. Its purpose is to make undocumented behavior, unsupported claims, and untested contracts visible. A row marked as mapped means a likely source/test location has been identified; it does not mean every edge case has been audited.
 
+## Live audit checkpoint — 2026-12-14 03:40 UTC
+
+This checkpoint supersedes the earlier status entries below for the current development head. It records verified evidence and known ownership gates; it does not claim that the full domain roadmap or Pages experience is complete.
+
+- Development HEAD: `2234e347763f5a87c62d5fb5ab686ae00eb44ddd`.
+- [FSM_COS Pages #49204973231](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49204973231): **success**. .NET restore/build/tests, static Pages checks, captured Assembly Hall trace verification, Jazz Hands HTML stamping, and artifact upload passed. The `deploy` job was **skipped**.
+- [Pack and publish #49204972871](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49204972871): **success**. Build/test, full development source integration, public NuGet consumer compatibility, candidate package contents/metadata, and isolated candidate-package consumer restore/run all passed. `publish_nuget` was **skipped**.
+- [CodeQL #49204972853](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49204972853): **success**.
+- [Sith Policy #49204972867](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49204972867): **failure** because the branch inventory still contains `development`, `master`, and owner-controlled `fix/markdown-footer-validation`; draft PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open. No branch deletion or PR closure was performed.
+- The Pages artifact is verified but not deployed. No package publication, merge, master promotion, or release occurred.
+- The interactive Shipyard Crane remains a deterministic 2D browser exhibit over the four composition fixtures. It explicitly labels itself as an illustrative browser simulation; it does not create a production .NET RuntimeAssembly, execute a vehicle/workflow, or satisfy the proposed first-person 3D scene.
+- StoryBuilder's existing canonical destination remains `assembly-hall`; the crane is a local exhibit, not a new destination. No authored beat roster or canonical route response has been observed; `canonicalRoute` remains unverified.
+- The scheduling-intent chain remains discovery-gated: MicroBundleDomain #20 effective contributions/provenance → #19 versioned work-unit/scheduling declarations → FSM_COS #48 preservation through RuntimeAssembly → FSM_Execution execution scheduling. The current provider-preparation opt-in is not a substitute for that contract. FSM_COS must not invent a local schema or execution scheduler.
+- FSM_Execution #23 still records the separate typed RuntimeAssembly adapter gap. FSM_COS owns composition; FSM_Execution owns execution lifecycle and scheduling.
+
+### Exact-head API surface status
+
+The three consumer contract families remain distinct and verified by the current workflows: default published NuGet consumer; typed-provider preparation opt-in; repository-source integration (which also enables provider preparation and adds the explicit portable Platform-to-Domain binding seam). The current provider-preparation context exposes only the Domain's non-consumer-scoped resolver contract; the newer requester/consumer-scoped grant contract has not been integrated here. That is a source-backed gap to coordinate with MicroBundleDomain, not permission to bypass host authorization or synthesize requester identity.
+
 ## Live audit checkpoint — 2026-12-14 02:47 UTC
 
 This checkpoint records the exact development HEAD observed during the 02:47 UTC continuation. It does not claim that the complete public-API audit or Pages experience is finished.
