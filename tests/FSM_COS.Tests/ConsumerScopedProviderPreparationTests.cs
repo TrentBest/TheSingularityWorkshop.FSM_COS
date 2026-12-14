@@ -43,6 +43,8 @@ public sealed class ConsumerScopedProviderPreparationTests
         Assert.Equal(new MicroBundleRequesterReference(4, "1.0.0"), mismatchedConsumer.Requester);
         Assert.NotSame(allowedConsumer.Context, deniedConsumer.Context);
         Assert.NotSame(deniedConsumer.Context, mismatchedConsumer.Context);
+        Assert.Same(allowedConsumer.Context!.Providers, deniedConsumer.Context!.Providers);
+        Assert.Same(deniedConsumer.Context.Providers, mismatchedConsumer.Context!.Providers);
 
         Assert.True(allowedConsumer.ProviderResolved);
         Assert.Same(capability, allowedConsumer.ResolvedProvider);
