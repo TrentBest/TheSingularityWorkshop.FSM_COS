@@ -72,7 +72,7 @@ FSM_COS also provides optional `RuntimeExperienceHost` and `RuntimeExperienceReg
 | User interaction policy, permissions, credentials, networking, and storage | Host and its chosen infrastructure |
 | Executing a selected assembly, switching a running application/process, activating deferred bundles, refreshing a live assembly, unloading/disposal, and retirement | Not implemented by the current FSM_COS package |
 
-FSM_COS consumes the FSM_API state/context foundation; that does not make it the FSM_API process scheduler. It consumes the MicroBundleDomain contract; that does not make it the owner of the MicroBundle domain. FSM_Execution owns the Workshop workflow execution boundary, but its current workflow contract is not yet connected to `RuntimeAssembly`.
+FSM_COS consumes FSM_API state/context primitives; it does not own application execution. It consumes the MicroBundleDomain contract; that does not make it the owner of the MicroBundle domain. FSM_Execution owns the Workshop workflow execution and scheduling boundary where integrated, but its current workflow contract is not yet connected to `RuntimeAssembly`.
 
 ## 04 — See it in a minute
 
