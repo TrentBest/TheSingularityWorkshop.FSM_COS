@@ -1,6 +1,16 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
+## Source-to-test alignment checkpoint — 2026-12-14 06:35 UTC
+
+- Audited implementation commit: [9047506fd84ae22dceba65195fde7e7697cf7cb8](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/9047506fd84ae22dceba65195fde7e7697cf7cb8).
+- Found and closed a public-surface documentation gap: repository-source builds conditionally expose `RuntimeAssembly.ResolvedConfigurations` and `TryGetResolvedConfiguration`; the default NuGet build does not. `docs/RUNTIME_ASSEMBLY.md` now documents the compile boundary, export contract, defensive byte capture, and limits. The lookup method now has XML summary/parameter/return documentation.
+- Extended conditional `ResolvedRuntimeTests` with a mutation-after-composition regression proving the assembly's captured configuration bytes do not change when the exporting bundle later mutates its backing buffer. Existing tests in that file cover pre-resolved arbitration bypass, dependency closure without promoting dependencies to roots, and fail-closed behavior when a bundle cannot export resolved configuration.
+- Added [the ResolvedRuntimeTests companion](UML/tests/FSM_COS.Tests/ResolvedRuntimeTests.md), linked from the RuntimeAssembly contract page. This is source-integration coverage, not a claim that the default package exports these members.
+- The complete declaration/member inventory and exhaustive behavior audit remain open. Exact-head Pack/build/test, source integration, package compatibility, CodeQL, and Sith workflows for the new commits are queued/pending as last observed; no green result is transferred from an earlier SHA.
+- Pages remains artifact/deployment gated. No current-head Pages artifact or deployment is claimed; StoryBuilder still owns canonical arrival/scene/beat IDs and route authorship.
+
+
 ## Exact-head validation refresh — 2026-12-14 06:20 UTC
 
 - Audited source head: [c58a3ee703bcbbe28f8a4500d43eb9f56c1faff3](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/c58a3ee703bcbbe28f8a4500d43eb9f56c1faff3). This is the exact head validated before this documentation-only checkpoint update.
