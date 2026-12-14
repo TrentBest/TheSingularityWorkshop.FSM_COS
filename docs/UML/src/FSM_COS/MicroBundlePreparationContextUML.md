@@ -3,23 +3,34 @@
 
 # MicroBundlePreparationContext — UML neighborhood
 
-**Evidence class:** source-checked adapter structure and authored resolution flow. **Target:** `TheSingularityWorkshop.FSM_COS.MicroBundlePreparationContext`. **Source revision:** `development`; manually maintained.
+**Evidence class:** source-checked adapter structure and authored resolution flow. **Target:** `TheSingularityWorkshop.FSM_COS.MicroBundlePreparationContext` and `ConsumerScopedMicroBundlePreparationContext`. **Source revision:** `development`; manually maintained.
 
 ```mermaid
 flowchart TB
     Bundle["IMicroBundlePreparable"]
     Contract["Domain IMicroBundlePreparationContext"]
-    Target["MicroBundlePreparationContext"]
+    ScopedContract["IConsumerScopedMicroBundlePreparationContext"]
+    Legacy["MicroBundlePreparationContext"]
+    Scoped["ConsumerScopedMicroBundlePreparationContext"]
     Closure["Resolved MicroBundle dependency closure"]
-    Resolver["Host IMicroBundleProviderResolver"]
+    LegacyResolver["Compatibility IMicroBundleProviderResolver"]
+    ScopedResolver["Host IConsumerScopedMicroBundleProviderResolver"]
+    Requester["Host-derived MicroBundleRequesterReference"]
     Declarations["Version-pinned provider snapshot"]
     Handle["Typed provider handle"]
     Bundle -->|"Prepare(context)"| Contract
-    Target -.->|"implements"| Contract
-    Closure -->|"descriptor scan"| Target
-    Target -->|"Providers"| Declarations
-    Target -->|"exact reference lookup"| Resolver
-    Resolver -->|"typed resolution"| Handle
+    Legacy -.->|"implements"| Contract
+    Scoped -.->|"implements"| ScopedContract
+    ScopedContract -.->|"extends"| Contract
+    Closure -->|"closure snapshot"| Legacy
+    Closure -->|"closure snapshot"| Scoped
+    Legacy -->|"Providers"| Declarations
+    Scoped -->|"Providers"| Declarations
+    Scoped -->|"Requester"| Requester
+    Legacy -->|"compatibility lookup"| LegacyResolver
+    Scoped -->|"requester + exact reference"| ScopedResolver
+    LegacyResolver -->|"typed resolution"| Handle
+    ScopedResolver -->|"grant-checked typed resolution"| Handle
 ```
 
 ## Resolution sequence
@@ -27,26 +38,30 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     participant Fsm as FsmCos
-    participant Context as MicroBundlePreparationContext
     participant Bundle as Preparable MicroBundle
-    participant Resolver as Host provider resolver
-    Fsm->>Context: create after dependency closure validation
-    Fsm->>Bundle: Prepare(context), stable bundle-ID order
-    Bundle->>Context: inspect Providers
-    Bundle->>Context: TryGetProvider<T>(exact reference)
-    Context->>Context: validate owner/version/declaration
-    alt exact declaration and resolver available
-        Context->>Resolver: TryResolve<T>(reference)
-        Resolver-->>Context: typed handle or no match
-    else invalid / undeclared / no resolver
-        Context-->>Bundle: false + null
+    participant Context as ConsumerScoped Context
+    participant Resolver as Host consumer-scoped resolver
+    Fsm->>Fsm: resolve and validate complete dependency closure
+    loop each preparable bundle, ascending ID
+        Fsm->>Context: create distinct context from current materialized bundle
+        Note over Fsm,Context: Requester = bundle.Id + bundle.Descriptor.Version
+        Fsm->>Bundle: Prepare(context)
+        Bundle->>Context: inspect closure-wide Providers
+        Bundle->>Context: TryGetProvider<T>(exact reference)
+        Context->>Context: validate provider owner/version/declaration
+        alt exact declaration
+            Context->>Resolver: TryResolve<T>(Requester, reference)
+            Resolver-->>Context: granted handle or denied
+        else invalid / undeclared
+            Context-->>Bundle: false + null; resolver not called
+        end
     end
-    Fsm->>Fsm: after all Prepare callbacks, begin Load phase
+    Note over Fsm: Only after all preparation callbacks complete does Load begin
 ```
 
 ## Limits
 
-This adapter does not define `IDiegeticGUI`, GUI rendering, creator trust, or provider execution. Those belong to the GUI/authoring host and its adapters. The source-mode contract is intentionally separate from the public package build until the MicroBundleDomain package dependency is advanced.
+The compatibility resolver cannot express consumer-specific grants. Consumer-scoped mode does not fall back to it. A returned handle is not perpetual invocation authorization: providers/hosts still own invocation-time revocation, expiry, quotas, and operation policy. This adapter does not define GUI rendering, provider execution, or execution lifecycle.
 
 See [source companion](MicroBundlePreparationContext.md), [composition sequence](../../SequenceDiagrams/FsmCos-Execute.md), and [typed provider integration](../../../CONSUMING_MICROBUNDLES.md).
 
