@@ -1,3 +1,28 @@
+## Live Sith activity audit — 2026-12-14 05:50 UTC
+
+This is the refreshed live inventory from GitHub refs and exact-head workflow evidence. Older dated inventories below are historical snapshots and must not be used as current state.
+
+### Branch activity — newest first
+
+| UTC committer time | Branch | Author / committer | Latest subject | Head SHA |
+|---|---|---|---|---|
+| 2026-12-14 05:41:03 | [development](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development) | The Singularity Workshop / The Singularity Workshop | docs: link source-only portable manifest from runtime guide | [b0e88c36174e950ec646258288c003ef5aa1066e](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b0e88c36174e950ec646258288c003ef5aa1066e) |
+| 2026-12-13 19:02:20 | [master](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/master) | github-actions[bot] / github-actions[bot] | chore: refresh Sith policy evidence | [c5fd5a6844643f8a57391ffa8f4e6b4e3b534d4d](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/c5fd5a6844643f8a57391ffa8f4e6b4e3b534d4d) |
+| 2026-11-16 05:49:11 | [fix/markdown-footer-validation](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/fix/markdown-footer-validation) | The Singularity Workshop / The Singularity Workshop | fix: safely quote CiAi evidence summary fields | [1e1b139f13d049835ed02e84f75831d9c88580f5](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/1e1b139f13d049835ed02e84f75831d9c88580f5) |
+
+### Reconciliation and exact-head evidence
+
+- Complete live branch inventory: **three refs** — canonical `development` and `master`, plus `fix/markdown-footer-validation`. Sith Policy is **NON-COMPLIANT** on current development HEAD.
+- `development` is **576 commits ahead** of `master`; `master` is **48 commits ahead** of `development`. The histories diverge. Master-only changes include `.github/workflows/sith-policy.yml`, `DOCUMENTATION_STANDARD.md`, `README.md`, Sith policy assets, and `src/FSM_COS/PlatformMicroBundleDomainBinding.cs`. Preserve these differences for owner review; do not merge, reset, replace, or infer package-release alignment from branch names. The exact published-package-to-master-SHA association remains unverified.
+- Exact `development` HEAD: [b0e88c36174e950ec646258288c003ef5aa1066e](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b0e88c36174e950ec646258288c003ef5aa1066e).
+  - [Pack and publish #49221264022](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49221264022): **success**. Build/test (187 tests), public-package compatibility, and repository-source integration passed; `publish_nuget` was **skipped**.
+  - [CodeQL #49221263989](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49221263989): **success**.
+  - [Sith Policy #49221264008](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49221264008): **failure**, correctly enforcing the exact two-branch rule against three live refs.
+  - The current documentation commits repaired Markdown branding and source-only manifest links. They did not authorize publication or deployment.
+- `fix/markdown-footer-validation`: **5 commits ahead / 389 behind development**, merge base [fcf2471e8aec868f43f467769c27c40cd1974d26](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/fcf2471e8aec868f43f467769c27c40cd1974d26). Its five changed files are `.github/workflows/observe-commit.yml`, `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, and `GUILLM.md`. [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains **open/draft**. The current documentation repair independently fixes the just-observed Markdown/package-link failures, but this five-file branch still needs an owner-reviewed disposition; do not call it fully redundant or delete-ready without inspecting its unique workflow and instruction changes. No branch was deleted and PR #56 was not closed.
+- The latest Pages artifact evidence inspected is [run #49209904065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49209904065) on earlier site revision `5b4b95df61d9aa1245344b1e60e532a6b2c1e808`; artifact validation passed and deployment was skipped. No current-head Pages artifact or deployment is claimed.
+- No merge, master rewrite, branch deletion, NuGet publication, or Pages deployment was performed.
+
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
