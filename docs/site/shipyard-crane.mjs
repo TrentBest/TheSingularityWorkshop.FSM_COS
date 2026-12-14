@@ -19,7 +19,9 @@ export function buildShipyardSequence(scenarioId) {
     let state = "ready";
     let evidence = stage.detail;
     if (index === 0) evidence = `${result.roots.length} requested root(s) in the fixture work order.`;
-    if (index === 1) evidence = `The fixture catalog contains ${result.loadOrder.length || "an unresolved set of"} resolved load-plan entries.`;
+    if (index === 1) evidence = result.loadOrder.length
+      ? `Host catalog supplied the fixture entries; ${result.loadOrder.length} capability entries resolved into the load plan.`
+      : "Host catalog supplied the fixture, but dependency closure did not resolve into a load plan.";
     if (index === 2) {
       state = ["missing-root", "missing-dependency", "dependency-cycle", "version-mismatch", "invalid-manifest"].includes(result.outcome) ? "blocked" : "complete";
       evidence = result.outcome === "succeeded" || result.outcome === "arbitration-exhausted"
