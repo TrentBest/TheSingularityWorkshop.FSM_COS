@@ -102,7 +102,7 @@ This checkpoint records the current evidence boundary; it does not mark the full
 ### Current package/build contract observations
 
 - `WorkshopEnableTypedProviderPreparation=true` is used for the development integration test path. The package workflow deliberately rebuilds the distributable FSM_COS surface without that opt-in symbol before packing, then separately proves compatibility against published dependencies and an isolated package consumer.
-- `WorkshopUseRepositorySources=true` is a distinct source-integration mode that conditionally exposes pre-resolved manifest/configuration and portable dependency-projection behavior. These source-only capabilities must not be described as part of the ordinary NuGet consumer surface unless the published package build and API verification explicitly prove that.
+- `WorkshopUseRepositorySources=true` is a distinct source-integration mode that conditionally exposes pre-resolved manifest/configuration, portable dependency-projection behavior, and the direct `PortableRuntimeManifest` / `IPortableFsmCos` entry point. These source-only capabilities must not be described as part of the ordinary NuGet consumer surface unless the published package build and API verification explicitly prove that.
 - The Pages workflow validates the .NET build/test and static exhibit assets, then uploads an artifact. Its manual deployment gate is a deliberate publication boundary, not an automatic push deployment.
 
 ## Build-mode and public-API parity is part of the contract audit
