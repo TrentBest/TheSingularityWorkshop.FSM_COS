@@ -103,6 +103,7 @@ internal sealed class ConsumerScopedMicroBundlePreparationContext :
     public override bool TryGetProvider<TProvider>(
         MicroBundleProviderReference reference,
         out TProvider? provider)
+        where TProvider : class
     {
         provider = null;
         if (!IsDeclaredProvider(reference) ||
