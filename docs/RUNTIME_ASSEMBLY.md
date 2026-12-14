@@ -73,6 +73,11 @@ public sealed class RuntimeAssembly
     public int ArbitrationRounds { get; }
     public SemanticIntent? Intent { get; }
 
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+    public IReadOnlyDictionary<ulong, ReadOnlyMemory<byte>> ResolvedConfigurations { get; }
+    public bool TryGetResolvedConfiguration(ulong bundleId, out ReadOnlyMemory<byte> configuration);
+#endif
+
     public bool TryGetBundle(ulong bundleId, out IMicroBundle? bundle);
     public bool TryGetBundle<TBundle>(ulong bundleId, out TBundle? bundle)
         where TBundle : class, IMicroBundle;
@@ -82,6 +87,17 @@ public sealed class RuntimeAssembly
 ```
 
 The assembly exposes both `Bundles` and the compatibility alias `LoadedBundles`; both return the same read-only snapshot. The `TryGetBundle` overloads locate an already loaded bundle by ID, by ID plus expected CLR type, or by expected CLR type alone. They do not load bundles or resolve provider declarations.
+
+### Repository-source resolved-configuration projection
+
+The repository-source integration build adds two members that are intentionally absent from the default published NuGet API:
+
+- `ResolvedConfigurations` is a read-only map from loaded MicroBundle ID to its exported effective configuration bytes.
+- `TryGetResolvedConfiguration(bundleId, out configuration)` retrieves one exported value without requiring callers to scan the map.
+
+This projection is populated by the repository-source pre-resolved composition path. A bundle must implement the MicroBundleDomain `IMicroBundleResolvedConfiguration` contract to export its effective configuration. FSM_COS copies the exported bytes when capturing the result, and `RuntimeAssembly` copies them again into its result snapshot. The map itself is read-only; the byte payload is exposed as `ReadOnlyMemory<byte>`.
+
+The contract is not a general-purpose configuration store, does not make ordinary package-mode composition export configuration, and does not replace the host's responsibility to persist and later supply published configuration artifacts. The conditional test [ResolvedRuntimeTests.cs](UML/tests/FSM_COS.Tests/ResolvedRuntimeTests.md) covers the pre-resolved path and verifies that later mutation of a bundle's exported buffer does not change the assembly's captured bytes.
 
 The assembly records:
 
