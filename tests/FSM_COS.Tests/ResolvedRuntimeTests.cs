@@ -219,13 +219,13 @@ public sealed class ResolvedRuntimeTests
         public MicroBundleDescriptor Descriptor { get; } = new(id, "1.0.0");
         public IReadOnlyList<MicroBundleDependencyRequest> Dependencies { get; } = Array.Empty<MicroBundleDependencyRequest>();
         public int ArbitrationCalls { get; private set; }
-        private ReadOnlyMemory<byte> _configuration;
+        private byte[] _configuration = [];
 
         public void Load(IMicroBundleLoadContext context)
         {
             _configuration = context.TryGetConfiguration(id, out var configuration)
                 ? configuration.ToArray()
-                : ReadOnlyMemory<byte>.Empty;
+                : [];
         }
 
         public bool Arbitrate(IMicroBundleArbitrationContext context, int roundIndex)
@@ -234,7 +234,7 @@ public sealed class ResolvedRuntimeTests
             return false;
         }
 
-        public void MutateExportedConfiguration(int index, byte value) => _configuration.Span[index] = value;
+        public void MutateExportedConfiguration(int index, byte value) => _configuration[index] = value;
 
         public ReadOnlyMemory<byte> ExportResolvedConfiguration() => _configuration;
     }
