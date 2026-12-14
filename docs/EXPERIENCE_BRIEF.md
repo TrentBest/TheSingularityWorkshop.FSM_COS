@@ -50,7 +50,7 @@ The current repository implements the composition-kernel responsibility within t
 - [ ] Domain-specific guided/static composition observatory
 - [x] Static / guided technical reference (current implementation only)
 
-The current portal is a responsive technical guide with section navigation, a skip link, direct routes to source/contracts/evidence, a captured .NET trace inspector, a fixture-backed composition scenario lab, an illustrative registry gallery, and a fixture-backed shipyard operator console. The operator console walks the crane metaphor through work order, host catalog, dependency closure, validation, prerequisite-first load plan, bounded arbitration, commissioning, and host handoff; it is an interactive browser model, not a 3D scene or live .NET composition. The target experience remains a first-person 3D Assembly Hall. Do not describe the target as implemented until the scene, controls, interaction loop, browser tests, and Pages artifact exist.
+The current portal is a responsive technical guide with section navigation, a skip link, direct routes to source/contracts/evidence, a captured .NET trace inspector, a fixture-backed composition scenario lab, an illustrative registry gallery, and a fixture-backed shipyard operator console. The operator console walks the crane metaphor through work order, host catalog, dependency closure, validation, an optional consumer-scoped provider-preparation checkpoint, prerequisite-first load plan, bounded arbitration, commissioning, and host handoff. The provider checkpoint is deliberately labeled not exercised: the browser fixtures do not invoke a live resolver. The console remains an interactive browser model, not a 3D scene or live .NET composition. The target experience remains a first-person 3D Assembly Hall. Do not describe the target as implemented until the scene, controls, interaction loop, browser tests, and Pages artifact exist.
 
 ## 3D Assembly Hall — experience direction
 
@@ -199,6 +199,7 @@ This is a domain metaphor, not a claim that the browser is already connected to 
 | Cargo bays / inventory registry | Host-supplied IMicroBundleCatalog resolution | Implemented C# contract; catalog owns availability |
 | Cargo labels and dependency tethers | Resolved dependency closure and identity/version relationships | Implemented and tested composition behavior |
 | Inspection gantry | Request validation, graph validation, resource bounds, pre-load checks | Implemented C# phases; exact validation output should be trace-backed |
+| Provider checkpoint | Optional typed provider preparation; per-bundle context; host-derived requester identity; consumer-scoped provider grants | Implemented opt-in .NET path with source-integration tests; not part of the default NuGet surface, and not exercised by the browser fixture; handle acquisition is not invocation-time authorization |
 | Crane load sequence | Prerequisite-first MicroBundle loading and configuration delivery | Implemented C# behavior; order must be trace-derived |
 | Reconciliation instrument | Bounded Arbitrate rounds and convergence | Implemented C# behavior |
 | Commissioning certificate | Successful RuntimeAssembly result | Implemented C# result; not a running application |
