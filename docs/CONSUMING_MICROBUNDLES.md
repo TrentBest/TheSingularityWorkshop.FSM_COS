@@ -150,13 +150,15 @@ FSM_COS does not read the file or interpret its format.
 
 If no configuration exists, the bundle receives no external configuration and uses its own defaults.
 
-### Optional typed provider resolution and preparation
+### Opt-in typed provider resolution and preparation
 
-A host that needs to expose typed capabilities during composition can implement the domain-owned `IMicroBundleProviderResolver` and pass it as the third argument:
+This is an **opt-in build capability**, not part of the default NuGet consumer API. A host that builds FSM_COS with `WorkshopEnableTypedProviderPreparation=true` (or uses the repository-source integration build) can expose typed capabilities during composition by implementing the domain-owned `IMicroBundleProviderResolver` and passing it as the third argument:
 
 ```csharp
 RuntimeAssembly assembly = cos.Execute(manifest, configurationSource, providerResolver);
 ```
+
+A consumer using the ordinary published package without that opt-in symbol cannot call this overload; use the baseline `Execute(manifest, configurationSource)` contract instead. The package compatibility build deliberately verifies that narrower surface.
 
 A provider declaration must include an exact contract version (`new MicroBundleProvider("tooling", "2.1.0")`). The preparation context exposes a deterministic `Providers` snapshot of version-pinned declarations across the resolved dependency closure, so bundles can discover candidates without knowing their host implementation. A reference pins its owning bundle ID and version as well as the provider ID and contract version. FSM_COS validates the exact declaration before asking the host resolver for the requested CLR type.
 
