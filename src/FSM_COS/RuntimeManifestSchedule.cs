@@ -4,9 +4,10 @@ namespace TheSingularityWorkshop.FSM_COS;
 /// Publish-time dependency analysis for a runtime manifest.
 /// </summary>
 /// <remarks>
-/// This is a dependency plan, not a process scheduler. FSM_API remains the
-/// owner of sequential process-group scheduling, while FSM_COS owns runtime
-/// composition. Repository/cache implementations own localization.
+/// This is a dependency plan, not an execution scheduler: it expresses
+/// composition/load prerequisites only. FSM_Execution owns workflow execution
+/// and scheduling where integrated; FSM_API supplies state/context primitives.
+/// Repository/cache implementations own artifact localization.
 /// </remarks>
 public sealed class RuntimeManifestSchedule
 {
