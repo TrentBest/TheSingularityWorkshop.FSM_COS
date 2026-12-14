@@ -1,4 +1,12 @@
 <!-- The Singularity Workshop moniker -->
+
+## Exact-head validation refresh — 2026-12-14 06:05 UTC
+
+- Current `development` HEAD is [`ee0d4ac786ffa8d6b64ea3543625014332a6eb47`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/ee0d4ac786ffa8d6b64ea3543625014332a6eb47), committed 05:58:34 UTC. This is a documentation-only child of the prior audited snapshot.
+- Exact-head [Pack and publish #49223431160](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49223431160) passed build/test, public-package compatibility, and repository-source integration; NuGet publication was skipped. [CodeQL #49223431146](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49223431146) passed.
+- [Sith Policy #49223431135](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49223431135) remains failed because the extra `fix/markdown-footer-validation` ref is still present. It remains associated with open draft [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56); no branch or PR mutation was performed.
+- The full API/source-to-test audit is still open. Pages has not been rebuilt/deployed at this head; the prior artifact/deployment statement below remains historical.
+
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
 ## Live audit checkpoint — 2026-12-14 05:50 UTC
