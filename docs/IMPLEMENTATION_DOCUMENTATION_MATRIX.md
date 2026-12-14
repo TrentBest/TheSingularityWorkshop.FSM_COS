@@ -1,3 +1,17 @@
+## Live audit checkpoint — 2026-12-14 05:50 UTC
+
+This checkpoint supersedes the older exact-head status entries below. It records the documentation-only repair sequence and the validation that followed; it does not close the full API audit or claim a Pages deployment.
+
+- Development HEAD: [`b0e88c36174e950ec646258288c003ef5aa1066e`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b0e88c36174e950ec646258288c003ef5aa1066e).
+- The three commits `fce882917c9ab4ecc499b6a56a503316beb46dbe`, `6642ea8dc835187093090d7b03ddd9321699889b`, and `b0e88c36174e950ec646258288c003ef5aa1066e` repaired the Markdown branding/footer contract and converted links to the source-only portable manifest into absolute repository links. The portable source/docs remain outside the ordinary NuGet package.
+- [Pack and publish #49221264022](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49221264022): **success on this exact SHA**. `build-and-test`, `public-package-compatibility`, and `source-integration` passed; build/test reported 187 passing tests and zero errors. The package verifier accepted `TheSingularityWorkshop.FSM_COS 0.1.0-alpha.7` and its nine required package documentation files. `publish_nuget` was **skipped**; this is artifact verification, not evidence of publication.
+- [CodeQL #49221263989](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49221263989): **success on this exact SHA**.
+- [Sith Policy #49221264008](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49221264008): **failure on this exact SHA** because the live inventory contains `development`, `master`, and `fix/markdown-footer-validation`. The latter remains tied to open draft [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56). No branch deletion or PR closure was performed.
+- Current branch comparison: `development` is 576 commits ahead of `master`, while `master` is 48 commits ahead of `development`; the extra branch is 5 commits ahead and 389 behind `development`, with five changed files. These divergent histories are not permission to merge, reset, or delete anything. The exact published-package-to-`master` association remains unverified.
+- The latest Pages artifact evidence inspected remains [run #49209904065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49209904065) for earlier site revision `5b4b95df61d9aa1245344b1e60e532a6b2c1e808`; its artifact checks passed and deployment was skipped. No Pages artifact/deployment is claimed for `b0e88c3`. The current site still distinguishes the captured .NET composition trace from the illustrative 2D browser Shipyard Crane; it is not a live .NET provider execution or first-person 3D Assembly Hall.
+- StoryBuilder coordination remains in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). Its current canonical destination is `assembly-hall`; no authored beat roster or canonical route/deployment response has been observed. The crane remains a local exhibit, not a new StoryBuilder destination.
+- No NuGet publication, Pages deployment, merge, `master` promotion, branch deletion, or PR closure occurred.
+
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
