@@ -41,7 +41,7 @@ RuntimeAssembly assembly = portableCos.ExecutePortable(portableManifest, binding
 - Source: [IPortableFsmCos.cs](../../../../src/FSM_COS/IPortableFsmCos.cs)
 - Implementation: [FsmCos.Portable](FsmCos.Portable.md)
 - Existing compatibility contract: [IFsmCos](IFsmCos.md)
-- Tests: [PortableRuntimeManifestTests](../tests/FSM_COS.Tests/PortableRuntimeManifestTests.md)
+- Tests: [PortableRuntimeManifestTests](../../tests/FSM_COS.Tests/PortableRuntimeManifestTests.md)
 - Usage guide: [Portable Runtime Manifest](../../../PORTABLE_RUNTIME_MANIFEST.md)
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
