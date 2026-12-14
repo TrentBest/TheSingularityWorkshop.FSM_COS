@@ -175,10 +175,12 @@ public sealed class PortableRuntimeManifestTests
         public bool Arbitrate(IMicroBundleArbitrationContext context, int roundIndex) => false;
     }
 
-    private sealed class TestCatalog(params IMicroBundle[] bundles) : IMicroBundleCatalog
+    private sealed class TestCatalog : IMicroBundleCatalog
     {
-        private readonly IReadOnlyDictionary<ulong, IMicroBundle> _bundles =
-            bundles.ToDictionary(bundle => bundle.Id);
+        private readonly IReadOnlyDictionary<ulong, IMicroBundle> _bundles;
+
+        public TestCatalog(params IMicroBundle[] bundles) =>
+            _bundles = bundles.ToDictionary(bundle => bundle.Id);
 
         public bool TryResolve(ulong bundleId, string version, out IMicroBundle? bundle)
         {
