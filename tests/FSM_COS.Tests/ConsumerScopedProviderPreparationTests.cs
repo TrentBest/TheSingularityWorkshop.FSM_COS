@@ -44,7 +44,7 @@ public sealed class ConsumerScopedProviderPreparationTests
         Assert.NotSame(allowedConsumer.Context, deniedConsumer.Context);
         Assert.NotSame(deniedConsumer.Context, mismatchedConsumer.Context);
         Assert.Same(allowedConsumer.Context!.Providers, deniedConsumer.Context!.Providers);
-        Assert.Same(deniedConsumer.Context.Providers, mismatchedConsumer.Context!.Providers);
+        Assert.Same(deniedConsumer.Context!.Providers, mismatchedConsumer.Context!.Providers);
 
         Assert.True(allowedConsumer.ProviderResolved);
         Assert.Same(capability, allowedConsumer.ResolvedProvider);
