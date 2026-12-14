@@ -87,7 +87,7 @@ internal sealed class ConsumerScopedMicroBundlePreparationContext :
         IReadOnlyDictionary<ulong, IMicroBundle> bundles,
         IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
         IReadOnlyList<MicroBundleProviderReference> providers)
-        : base(runtimeId, bundles, providerResolver: null, providers)
+        : base(runtimeId, bundles, null, providers)
     {
         ArgumentNullException.ThrowIfNull(requesterBundle);
         _consumerScopedProviderResolver = consumerScopedProviderResolver
