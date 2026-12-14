@@ -100,6 +100,47 @@ public sealed class FsmCos : IFsmCos
         => ExecuteCore(manifest, configurationSource, onStageChanged: null);
 #endif
 
+#if WORKSHOP_USE_REPOSITORY_SOURCES || WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
+    /// <summary>
+    /// Composes with a host resolver that applies provider grants to the actual requesting MicroBundle.
+    /// The requester identity is derived by FSM_COS from the bundle being prepared.
+    /// </summary>
+    public RuntimeAssembly ExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver)
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+        => ExecuteCore(
+            manifest,
+            configurationSource,
+            providerResolver: null,
+            consumerScopedProviderResolver: consumerScopedProviderResolver ?? throw new ArgumentNullException(nameof(consumerScopedProviderResolver)),
+            domainBindingSet: null,
+            onStageChanged: null);
+
+    /// <summary>Composes portable MicroBundles after validating their platform-to-Domain binding set.</summary>
+    public RuntimeAssembly ExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
+        PlatformMicroBundleDomainBindingSet domainBindingSet) =>
+        ExecuteCore(
+            manifest,
+            configurationSource,
+            providerResolver: null,
+            consumerScopedProviderResolver: consumerScopedProviderResolver ?? throw new ArgumentNullException(nameof(consumerScopedProviderResolver)),
+            domainBindingSet: domainBindingSet ?? throw new ArgumentNullException(nameof(domainBindingSet)),
+            onStageChanged: null);
+#else
+        => ExecuteCore(
+            manifest,
+            configurationSource,
+            providerResolver: null,
+            consumerScopedProviderResolver: consumerScopedProviderResolver ?? throw new ArgumentNullException(nameof(consumerScopedProviderResolver)),
+            onStageChanged: null);
+#endif
+#endif
+
     /// <summary>
     /// Attempts composition and returns the phase and original exception when composition fails.
     /// This does not change the behavior of Execute; it is an opt-in alternative
@@ -174,11 +215,78 @@ public sealed class FsmCos : IFsmCos
     }
 #endif
 
+#if WORKSHOP_USE_REPOSITORY_SOURCES || WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
+    /// <summary>Attempts composition with host-enforced consumer-scoped provider grants.</summary>
+    public RuntimeCompositionResult TryExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver)
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+        => TryExecuteWithConsumerScopedProviderResolver(
+            manifest,
+            configurationSource,
+            consumerScopedProviderResolver,
+            domainBindingSet: null);
+
+    /// <summary>Attempts portable composition with consumer-scoped provider grants and explicit Domain bindings.</summary>
+    public RuntimeCompositionResult TryExecuteWithConsumerScopedProviderResolver(
+        RuntimeManifest manifest,
+        IMicroBundleConfigurationSource? configurationSource,
+        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
+        PlatformMicroBundleDomainBindingSet? domainBindingSet)
+#else
+    {
+        ArgumentNullException.ThrowIfNull(consumerScopedProviderResolver);
+        var phase = RuntimeCompositionPhase.RequestValidation;
+        try
+        {
+            var assembly = ExecuteCore(
+                manifest,
+                configurationSource,
+                providerResolver: null,
+                consumerScopedProviderResolver: consumerScopedProviderResolver,
+                onStageChanged: next => phase = next);
+            return RuntimeCompositionResult.Success(assembly);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            return RuntimeCompositionResult.Failed(phase, exception);
+        }
+    }
+#endif
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+    {
+        ArgumentNullException.ThrowIfNull(consumerScopedProviderResolver);
+        var phase = RuntimeCompositionPhase.RequestValidation;
+        try
+        {
+            var assembly = ExecuteCore(
+                manifest,
+                configurationSource,
+                providerResolver: null,
+                consumerScopedProviderResolver: consumerScopedProviderResolver,
+                domainBindingSet: domainBindingSet,
+                onStageChanged: next => phase = next);
+            return RuntimeCompositionResult.Success(assembly);
+        }
+#pragma warning disable CA1031
+        catch (Exception exception)
+#pragma warning restore CA1031
+        {
+            return RuntimeCompositionResult.Failed(phase, exception);
+        }
+    }
+#endif
+#endif
+
     private RuntimeAssembly ExecuteCore(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
 #if WORKSHOP_USE_REPOSITORY_SOURCES || WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
         IMicroBundleProviderResolver? providerResolver,
+        IConsumerScopedMicroBundleProviderResolver? consumerScopedProviderResolver,
 #endif
 #if WORKSHOP_USE_REPOSITORY_SOURCES
         PlatformMicroBundleDomainBindingSet? domainBindingSet,
@@ -186,6 +294,12 @@ public sealed class FsmCos : IFsmCos
         Action<RuntimeCompositionPhase>? onStageChanged)
     {
         onStageChanged?.Invoke(RuntimeCompositionPhase.RequestValidation);
+#if WORKSHOP_USE_REPOSITORY_SOURCES || WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
+        if (providerResolver is not null && consumerScopedProviderResolver is not null)
+            throw new ArgumentException(
+                "Use either the compatibility provider resolver or the consumer-scoped resolver, not both.",
+                nameof(consumerScopedProviderResolver));
+#endif
         ArgumentNullException.ThrowIfNull(manifest);
         ArgumentNullException.ThrowIfNull(manifest.Bundles);
 
@@ -299,7 +413,7 @@ public sealed class FsmCos : IFsmCos
 
 #if WORKSHOP_USE_REPOSITORY_SOURCES || WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
         onStageChanged?.Invoke(RuntimeCompositionPhase.ProviderPreparation);
-        PrepareBundles(manifest.RuntimeId, resolvedBundles, providerResolver);
+        PrepareBundles(manifest.RuntimeId, resolvedBundles, providerResolver, consumerScopedProviderResolver);
 #endif
 
         onStageChanged?.Invoke(RuntimeCompositionPhase.BundleLoading);
@@ -435,13 +549,24 @@ public sealed class FsmCos : IFsmCos
     private static void PrepareBundles(
         ulong runtimeId,
         IReadOnlyDictionary<ulong, IMicroBundle> resolvedBundles,
-        IMicroBundleProviderResolver? providerResolver)
+        IMicroBundleProviderResolver? providerResolver,
+        IConsumerScopedMicroBundleProviderResolver? consumerScopedProviderResolver)
     {
-        var context = new MicroBundlePreparationContext(runtimeId, resolvedBundles, providerResolver);
         foreach (var bundle in resolvedBundles.Values.OrderBy(bundle => bundle.Id))
         {
-            if (bundle is IMicroBundlePreparable preparable)
-                preparable.Prepare(context);
+            if (bundle is not IMicroBundlePreparable preparable)
+                continue;
+
+            // Each callback receives its own context. In consumer-scoped mode, the
+            // requester is derived from this exact materialized bundle, never caller input.
+            IMicroBundlePreparationContext context = consumerScopedProviderResolver is null
+                ? new MicroBundlePreparationContext(runtimeId, resolvedBundles, providerResolver)
+                : new ConsumerScopedMicroBundlePreparationContext(
+                    runtimeId,
+                    bundle,
+                    resolvedBundles,
+                    consumerScopedProviderResolver);
+            preparable.Prepare(context);
         }
     }
 #endif
