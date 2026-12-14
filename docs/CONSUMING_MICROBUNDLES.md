@@ -162,9 +162,20 @@ A consumer using the ordinary published package without that opt-in symbol canno
 
 A provider declaration must include an exact contract version (`new MicroBundleProvider("tooling", "2.1.0")`). The preparation context exposes a deterministic `Providers` snapshot of version-pinned declarations across the resolved dependency closure, so bundles can discover candidates without knowing their host implementation. A reference pins its owning bundle ID and version as well as the provider ID and contract version. FSM_COS validates the exact declaration before asking the host resolver for the requested CLR type.
 
-Opt-in bundles implement `IMicroBundlePreparable`. FSM_COS invokes each preparable bundle once, in deterministic bundle-ID order, after the complete dependency closure is validated and before any `Load` callback. Bundles without the optional interface are unchanged. A missing resolver or non-matching declaration returns `false`; resolver exceptions fail composition in the `ProviderPreparation` phase.
+Opt-in bundles implement `IMicroBundlePreparable`. FSM_COS invokes each preparable bundle once, in deterministic bundle-ID order, after the complete dependency closure is validated and before any `Load` callback. Each callback receives its own preparation-context instance. Bundles without the optional interface are unchanged. A missing resolver or non-matching declaration returns `false`; resolver exceptions fail composition in the `ProviderPreparation` phase.
 
-This new contract is enabled for integration tests with `WorkshopEnableTypedProviderPreparation=true` while restoring the local MicroBundleDomain development package; sibling-source builds can use `WorkshopUseRepositorySources=true`. The public-package compatibility build deliberately leaves the feature disabled and continues to target the currently published MicroBundleDomain 1.0.1 surface until the additive domain contract is released and the package dependency is intentionally advanced. No package is published by this work.
+The compatibility `IMicroBundleProviderResolver` overload cannot express consumer-specific grants. When provider access must be authorized per requesting bundle, use the consumer-scoped entry point:
+
+```csharp
+RuntimeAssembly assembly = cos.ExecuteWithConsumerScopedProviderResolver(
+    manifest,
+    configurationSource,
+    consumerScopedProviderResolver);
+```
+
+The `IConsumerScopedMicroBundleProviderResolver` receives both the exact provider reference and a `MicroBundleRequesterReference`. FSM_COS derives that requester from the materialized bundle whose `Prepare` callback it is currently invoking; bundle code cannot supply or substitute the requester identity. The `IConsumerScopedMicroBundlePreparationContext` exposes the same host-derived identity to the preparable bundle. The `Providers` property remains a deterministic, closure-wide discovery snapshot, but each lookup is checked against the exact owner bundle/version/provider contract and then passed to the consumer-aware host resolver. A denied grant returns `false`; an owner/version/contract mismatch is rejected before the host resolver is called. Consumer-scoped mode never falls back to the unscoped resolver. Provider-handle acquisition is not perpetual invocation authorization; hosts/providers retain responsibility for invocation-time revocation, expiry, quotas, and operation policy.
+
+This contract is enabled for integration tests with `WorkshopEnableTypedProviderPreparation=true` against the matching MicroBundleDomain development contract; sibling-source builds use `WorkshopUseRepositorySources=true`. The public-package compatibility build deliberately leaves the feature disabled and continues to target the currently published MicroBundleDomain 1.0.1 surface until the additive domain contract is released and the package dependency is intentionally advanced. No package is published by this work.
 
 > For a fair comparison between direct workload execution and FSM_COS, see [Workload Benchmarking](WORKLOAD_BENCHMARKING.md): composition, activation, warm-up, and steady-state timing are separate measurements.
 
