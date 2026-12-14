@@ -60,27 +60,32 @@ classDiagram
         +TryGetProvider<TProvider>(reference, provider) bool
     }
     class PlatformMicroBundleDomainBindingSet
-    class IPortableFsmCos\n        <<interface>>
+    class IPortableFsmCos
+        <<interface>>
     class PortableRuntimeManifest
     class RuntimeManifest
     class RuntimeAssembly
     class IMicroBundle
 
-    FsmCos ..|> IFsmCos\n    FsmCos ..|> IPortableFsmCos
+    FsmCos ..|> IFsmCos
+    FsmCos ..|> IPortableFsmCos
     FsmCos --> IMicroBundleCatalog : required catalog
     FsmCos ..> IMicroBundleConfigurationSource : optional configuration
     FsmCos ..> IMicroBundleProviderResolver : optional source-integration resolver
     FsmCos ..> IMicroBundlePreparable : pre-load callbacks
     FsmCos ..> IMicroBundlePreparationContext : supplies to preparable bundles
     FsmCos ..> PlatformMicroBundleDomainBindingSet : validates portable closure before activation
-    FsmCos ..> RuntimeManifest : consumes compatibility form\n    FsmCos ..> PortableRuntimeManifest : source-integration roots
+    FsmCos ..> RuntimeManifest : consumes compatibility form
+    FsmCos ..> PortableRuntimeManifest : source-integration roots
     FsmCos ..> RuntimeAssembly : returns
     RuntimeAssembly o-- "0..*" IMicroBundle : assembled bundles
 ~~~
 
 The diagram abbreviates parameter and nullable annotations for readability. For exact signatures, the linked C# source is authoritative.
 
-See [FsmCos.Portable](FsmCos.Portable.md), [IPortableFsmCos](IPortableFsmCos.md), and [PortableRuntimeManifest](PortableRuntimeManifest.md) for the conditional portable-root entry point.\n\n## Important boundaries
+See [FsmCos.Portable](FsmCos.Portable.md), [IPortableFsmCos](IPortableFsmCos.md), and [PortableRuntimeManifest](PortableRuntimeManifest.md) for the conditional portable-root entry point.
+
+## Important boundaries
 
 - **Catalog vs. composition:** `IMicroBundleCatalog` resolves domain-owned bundles. `FsmCos` validates and composes them; it does not own the domain's MicroBundle implementation.
 - **Configuration:** the optional `IMicroBundleConfigurationSource` provides per-runtime, per-bundle configuration. It is not a repository or artifact-localization API.
@@ -93,7 +98,8 @@ See [FsmCos.Portable](FsmCos.Portable.md), [IPortableFsmCos](IPortableFsmCos.md)
 
 1. A host requests a runtime by supplying a `RuntimeManifest`.
 2. A host supplies optional configuration for a particular runtime and resolved bundle version.
-3. A source-integration host supplies portable roots plus a materialized binding set through `IPortableFsmCos`, without constructing numeric root entries itself.\n4. A test injects a catalog and deliberately small resource limits to verify rejection of pathological inputs.
+3. A source-integration host supplies portable roots plus a materialized binding set through `IPortableFsmCos`, without constructing numeric root entries itself.
+4. A test injects a catalog and deliberately small resource limits to verify rejection of pathological inputs.
 
 
 
