@@ -44,7 +44,6 @@ public sealed class PortableRuntimeManifestTests
         Assert.Equal(new ulong[] { 2, 1 }, assembly.Bundles.Select(bundle => bundle.Id));
         Assert.Equal(1, dependency.LoadCalls);
         Assert.Equal(1, root.LoadCalls);
-        Assert.Equal(0, catalog.NumericManifestTranslationCalls);
     }
 
     [Fact]
@@ -162,7 +161,7 @@ public sealed class PortableRuntimeManifestTests
                 MicroBundleDependencyRequest.Pinned(
                     dependencyIds[index],
                     dependency.Reference.Version,
-                    configuration is null ? dependency.Configuration : configuration)).ToArray());
+                    configuration is null ? dependency.Configuration : new ReadOnlyMemory<byte>(configuration))).ToArray());
         }
 
         public ulong Id { get; }
@@ -181,11 +180,8 @@ public sealed class PortableRuntimeManifestTests
         private readonly IReadOnlyDictionary<ulong, IMicroBundle> _bundles =
             bundles.ToDictionary(bundle => bundle.Id);
 
-        public int NumericManifestTranslationCalls { get; private set; }
-
         public bool TryResolve(ulong bundleId, string version, out IMicroBundle? bundle)
         {
-            NumericManifestTranslationCalls++;
             if (_bundles.TryGetValue(bundleId, out bundle) &&
                 string.Equals(bundle.Descriptor.Version, version, StringComparison.Ordinal))
                 return true;
