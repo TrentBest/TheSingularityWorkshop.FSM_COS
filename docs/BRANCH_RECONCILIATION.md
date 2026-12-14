@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 ## Live Sith activity audit — 2026-12-14 05:50 UTC
 
 This is the refreshed live inventory from GitHub refs and exact-head workflow evidence. Older dated inventories below are historical snapshots and must not be used as current state.
@@ -22,9 +25,6 @@ This is the refreshed live inventory from GitHub refs and exact-head workflow ev
 - `fix/markdown-footer-validation`: **5 commits ahead / 389 behind development**, merge base [fcf2471e8aec868f43f467769c27c40cd1974d26](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/fcf2471e8aec868f43f467769c27c40cd1974d26). Its five changed files are `.github/workflows/observe-commit.yml`, `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, and `GUILLM.md`. [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains **open/draft**. The current documentation repair independently fixes the just-observed Markdown/package-link failures, but this five-file branch still needs an owner-reviewed disposition; do not call it fully redundant or delete-ready without inspecting its unique workflow and instruction changes. No branch was deleted and PR #56 was not closed.
 - The latest Pages artifact evidence inspected is [run #49209904065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49209904065) on earlier site revision `5b4b95df61d9aa1245344b1e60e532a6b2c1e808`; artifact validation passed and deployment was skipped. No current-head Pages artifact or deployment is claimed.
 - No merge, master rewrite, branch deletion, NuGet publication, or Pages deployment was performed.
-
-<!-- The Singularity Workshop moniker -->
-<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
 # FSM_COS Branch Reconciliation Ledger
 
