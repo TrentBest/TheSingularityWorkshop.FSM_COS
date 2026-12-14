@@ -163,9 +163,6 @@ A successful RuntimeAssembly proves composition convergence under the documented
 
 ---
 
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
-
 ## Shipyard crane — primary playable metaphor (proposed)
 
 **Direction:** make the Assembly Hall a working orbital shipyard. The visitor begins in the operator's cab of a towering gantry crane, overlooking a dry dock, rail spur, heavy-haul road, fabrication bays, and a field of independently authored MicroBundle cargo modules. A manifest arrives as the build order. The player uses the crane to retrieve, inspect, stage, and place the requested modules into a ship, truck, or train assembly frame.
@@ -217,3 +214,6 @@ This is a domain metaphor, not a claim that the browser is already connected to 
 - **Slice 5 — expanded vehicles and registry:** ship, truck, train frames plus multiple registered assembly bays; tests prove the visual states correspond to actual registry semantics.
 
 Acceptance requires that the crane cannot make an invalid composition appear successful; a failed build remains visibly failed; every stage maps to a real FSM_COS contract or is labeled illustrative; the assembly/execution boundary is unmistakable; keyboard, pointer, reduced-motion, skip, replay, and no-WebGPU fallback are tested; and the exact revision/evidence is visible. The first release should be a polished shipyard vertical slice, not three shallow demos.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
