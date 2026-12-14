@@ -13,12 +13,18 @@ internal class MicroBundlePreparationContext : IMicroBundlePreparationContext
     internal MicroBundlePreparationContext(
         ulong runtimeId,
         IReadOnlyDictionary<ulong, IMicroBundle> bundles,
-        IMicroBundleProviderResolver? providerResolver)
+        IMicroBundleProviderResolver? providerResolver,
+        IReadOnlyList<MicroBundleProviderReference> providers)
     {
         RuntimeId = runtimeId;
         _bundles = bundles;
         _providerResolver = providerResolver;
-        _providers = Array.AsReadOnly(bundles.Values
+        _providers = providers;
+    }
+
+    internal static IReadOnlyList<MicroBundleProviderReference> CreateProviderSnapshot(
+        IReadOnlyDictionary<ulong, IMicroBundle> bundles) =>
+        Array.AsReadOnly(bundles.Values
             .OrderBy(bundle => bundle.Id)
             .SelectMany(bundle => bundle.Descriptor.Providers
                 .Where(provider => !string.IsNullOrWhiteSpace(provider.ContractVersion))
@@ -29,7 +35,6 @@ internal class MicroBundlePreparationContext : IMicroBundlePreparationContext
                     provider.Id,
                     provider.ContractVersion!)))
             .ToArray());
-    }
 
     public ulong RuntimeId { get; }
     public IReadOnlyList<MicroBundleProviderReference> Providers => _providers;
@@ -80,8 +85,9 @@ internal sealed class ConsumerScopedMicroBundlePreparationContext :
         ulong runtimeId,
         IMicroBundle requesterBundle,
         IReadOnlyDictionary<ulong, IMicroBundle> bundles,
-        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver)
-        : base(runtimeId, bundles, providerResolver: null)
+        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver,
+        IReadOnlyList<MicroBundleProviderReference> providers)
+        : base(runtimeId, bundles, providerResolver: null, providers)
     {
         ArgumentNullException.ThrowIfNull(requesterBundle);
         _consumerScopedProviderResolver = consumerScopedProviderResolver
