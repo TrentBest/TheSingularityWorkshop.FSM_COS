@@ -86,7 +86,7 @@ public sealed class FsmCos : IFsmCos
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
         IMicroBundleProviderResolver? providerResolver,
-        PlatformMicroBundleDomainBindingSet domainBindingSet) =>
+        PlatformMicroBundleDomainBindingSet? domainBindingSet) =>
         ExecuteCore(
             manifest,
             configurationSource,
