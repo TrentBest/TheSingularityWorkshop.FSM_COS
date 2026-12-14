@@ -64,7 +64,7 @@ var bindings = await repositoryCatalog.PreloadClosureAsync(
     portableManifest.Bundles,
     cancellationToken);
 
-var cos = new FsmCos(repositoryCatalog);
+IPortableFsmCos cos = new FsmCos(repositoryCatalog);
 RuntimeAssembly assembly = cos.ExecutePortable(
     portableManifest,
     bindings,
