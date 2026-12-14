@@ -411,7 +411,7 @@ if (assembly.TryGetBundle<MyBundle>(bundleId, out var bundle))
 
 FSM_COS stops at the assembly boundary.
 
-[FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) owns the Workshop workflow execution/lifecycle contract. Its current `WorkflowDefinition`/runner/coordinator model is distinct from FSM_COS `RuntimeAssembly`; a direct adapter is not implemented yet. Until that seam is source-backed and tested, the integrating host remains responsible for consuming the assembly and choosing its operational behavior.
+[FSM_Execution](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution) owns the Workshop workflow execution/lifecycle contract. Its current `WorkflowDefinition`/runner/coordinator model is distinct from FSM_COS `RuntimeAssembly`; a direct adapter is not implemented yet. Until that seam is source-backed and tested, a host may inspect or use the assembly through its own integration code. That interim host boundary does not transfer FSM_Execution's intended scheduling/lifecycle ownership to the host and must not be mistaken for a typed RuntimeAssembly execution adapter.
 
 ### Direct package dependencies
 
