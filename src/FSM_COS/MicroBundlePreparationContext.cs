@@ -92,7 +92,7 @@ internal sealed class ConsumerScopedMicroBundlePreparationContext :
                 "The preparing MicroBundle runtime ID must match its materialized descriptor ID.");
 
         Requester = new MicroBundleRequesterReference(
-            requesterBundle.Id,
+            requesterBundle.Descriptor.Id,
             requesterBundle.Descriptor.Version);
         if (!Requester.IsValid)
             throw new InvalidOperationException("The preparing MicroBundle has an invalid requester identity.");
