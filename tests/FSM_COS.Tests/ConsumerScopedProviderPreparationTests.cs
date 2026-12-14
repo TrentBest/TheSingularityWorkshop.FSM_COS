@@ -78,7 +78,7 @@ public sealed class ConsumerScopedProviderPreparationTests
                 consumerScopedProviderResolver: null!));
     }
 
-    private sealed class DemoCapability;
+    private sealed class DemoCapability { }
 
     private sealed class ConsumerBundle(
         ulong id,
