@@ -5,6 +5,21 @@
 
 **Status: initial source/test mapping; not yet a completed release audit.** This file is the working bridge between the public explanation and the implementation. Its purpose is to make undocumented behavior, unsupported claims, and untested contracts visible. A row marked as mapped means a likely source/test location has been identified; it does not mean every edge case has been audited.
 
+## Live audit checkpoint — 2026-12-14 04:09 UTC
+
+This checkpoint supersedes the earlier status entries below for the current development implementation and the current Pages artifact.
+
+- Development HEAD: `abea52652131addae4e6ca4ec6136a507db820ed`.
+- [Pack and publish #49210234440](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49210234440): **all validation jobs passed** — build/test (including typed-provider opt-in tests, analyzers, sample execution, trace regeneration/drift, coverage, and package inspection), complete repository-source integration, and public-package compatibility against published dependencies plus an isolated candidate-package consumer. `publish_nuget` was **skipped**.
+- [CodeQL #49210234401](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49210234401): **success**.
+- [Pages artifact #49209904065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49209904065) on site revision `5b4b95df61d9aa1245344b1e60e532a6b2c1e808`: **success** — .NET build/tests, Pages static checks, captured Assembly Hall trace checks, Jazz Hands stamping, and artifact upload passed. The site changes since then are documentation/evidence-only; `deploy` was **skipped**.
+- [Sith Policy #49210234388](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49210234388): **failure** because the owner-controlled `fix/markdown-footer-validation` branch remains alongside `development` and `master`; draft PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open. No branch deletion or PR closure was performed.
+- Consumer-scoped provider preparation is now implemented in the opt-in development contract: one context per preparable bundle; requester identity derived from the materialized descriptor; a shared immutable closure-wide provider snapshot; scoped resolver receives requester + exact provider reference; no fallback to the unscoped resolver. Tests verify allowed/denied consumers, missing provider, owner-version mismatch, contract-version mismatch, read-only requester identity, and deterministic all-before-load ordering.
+- The ordinary published NuGet consumer surface remains unchanged. The new consumer-scoped API depends on the MicroBundleDomain development contract and is not published.
+- The Shipyard Crane is now a nine-stage, fixture-backed 2D browser console. Its provider checkpoint is explicitly `not-exercised`: the browser fixtures do not invoke a live .NET provider resolver or create a production RuntimeAssembly. It is not the first-person 3D Assembly Hall.
+- StoryBuilder's existing canonical destination remains `assembly-hall`; the crane is a local exhibit, not a new destination. StoryBuilder has not yet assigned/deferred the authored beat roster, atmosphere, or visitor arrival/departure/return route; `canonicalRoute: null` remains correct until an authorized deployment is independently observed.
+- No Pages deployment, NuGet publication, merge, master promotion, release, branch deletion, or PR closure occurred.
+
 ## Live audit checkpoint — 2026-12-14 03:40 UTC
 
 This checkpoint supersedes the earlier status entries below for the current development head. It records verified evidence and known ownership gates; it does not claim that the full domain roadmap or Pages experience is complete.
@@ -32,7 +47,7 @@ This checkpoint records the exact development HEAD observed during the 02:47 UTC
 - The latest Pack and publish run `49191684532` succeeded on this exact HEAD: build-and-test, source-integration, and public-package-compatibility passed; `publish_nuget` was skipped.
 - CodeQL run `49191684459` succeeded on this exact HEAD.
 - Sith Policy run `49191684425` failed because three branches remain (`development`, `master`, and `fix/markdown-footer-validation`). Draft PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open. No branch or PR was changed.
-- The API audit confirmed three contract surfaces, documented below: default NuGet consumer, typed-provider preparation opt-in, and repository-source integration. `ProviderPreparationTests.cs` is conditionally compiled under either provider-preparation or repository-source mode. The default package workflow intentionally validates the package surface without those opt-in symbols.
+- The API audit confirmed three contract surfaces, documented below: default NuGet consumer, typed-provider preparation opt-in (including compatibility and consumer-scoped resolver paths), and repository-source integration. `ProviderPreparationTests.cs` and `ConsumerScopedProviderPreparationTests.cs` are conditionally compiled under either provider-preparation or repository-source mode. The default package workflow intentionally validates the package surface without those opt-in symbols.
 - The Pages site contains a static Assembly Hall, captured .NET composition trace, illustrative browser scenario model, registry interaction model, and a fixture-backed 2D Shipyard Crane operator console. The crane includes a ninth, explicitly `not-exercised` provider-preparation checkpoint; browser fixtures do not invoke the .NET resolver. The exhibit is not a first-person 3D scene or live .NET composition.
 - StoryBuilder #21 has the FSM_COS shipyard/crane coordination request, but no StoryBuilder response to that request was found in the comments inspected. Narrative canon remains StoryBuilder-owned.
 - No NuGet publication or Pages deployment was triggered. Pages deployment remains gated by an explicit manual `workflow_dispatch` input.
