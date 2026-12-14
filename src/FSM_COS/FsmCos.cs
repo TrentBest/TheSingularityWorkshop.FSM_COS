@@ -216,14 +216,13 @@ public sealed class FsmCos : IFsmCos
     }
 #endif
 
-#if WORKSHOP_USE_REPOSITORY_SOURCES || WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
+#if WORKSHOP_USE_REPOSITORY_SOURCES
     /// <summary>Attempts composition with host-enforced consumer-scoped provider grants.</summary>
     public RuntimeCompositionResult TryExecuteWithConsumerScopedProviderResolver(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
-        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver)
-#if WORKSHOP_USE_REPOSITORY_SOURCES
-        => TryExecuteWithConsumerScopedProviderResolver(
+        IConsumerScopedMicroBundleProviderResolver consumerScopedProviderResolver) =>
+        TryExecuteWithConsumerScopedProviderResolver(
             manifest,
             configurationSource,
             consumerScopedProviderResolver,
@@ -257,6 +256,7 @@ public sealed class FsmCos : IFsmCos
         }
     }
 #elif WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
+    /// <summary>Attempts composition with host-enforced consumer-scoped provider grants.</summary>
     public RuntimeCompositionResult TryExecuteWithConsumerScopedProviderResolver(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
@@ -281,7 +281,6 @@ public sealed class FsmCos : IFsmCos
             return RuntimeCompositionResult.Failed(phase, exception);
         }
     }
-#endif
 #endif
 
     private RuntimeAssembly ExecuteCore(
