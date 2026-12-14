@@ -36,7 +36,7 @@ public sealed class ConsumerScopedProviderPreparationTests
                     new MicroBundleManifestEntry(1, "1.0.0")
                 ]),
             configurationSource: null,
-            resolver);
+            consumerScopedProviderResolver: resolver);
 
         Assert.Equal(new MicroBundleRequesterReference(1, "1.0.0"), allowedConsumer.Requester);
         Assert.Equal(new MicroBundleRequesterReference(3, "1.0.0"), deniedConsumer.Requester);
@@ -52,10 +52,11 @@ public sealed class ConsumerScopedProviderPreparationTests
         Assert.Null(mismatchedConsumer.ResolvedProvider);
 
         Assert.Equal(
-            [
+            new[]
+            {
                 new MicroBundleRequesterReference(1, "1.0.0"),
                 new MicroBundleRequesterReference(3, "1.0.0")
-            ],
+            },
             resolver.Requesters);
         Assert.Equal(
             new[] { "prepare:1", "prepare:3", "prepare:4", "load:4", "load:3", "load:2", "load:1" },
