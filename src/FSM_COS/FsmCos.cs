@@ -554,20 +554,29 @@ public sealed class FsmCos : IFsmCos
         IMicroBundleProviderResolver? providerResolver,
         IConsumerScopedMicroBundleProviderResolver? consumerScopedProviderResolver)
     {
-        foreach (var bundle in resolvedBundles.Values.OrderBy(bundle => bundle.Id))
-        {
-            if (bundle is not IMicroBundlePreparable preparable)
-                continue;
+        var preparableBundles = resolvedBundles.Values
+            .OrderBy(bundle => bundle.Id)
+            .Where(bundle => bundle is IMicroBundlePreparable)
+            .ToArray();
+        if (preparableBundles.Length == 0)
+            return;
 
-            // Each callback receives its own context. In consumer-scoped mode, the
-            // requester is derived from this exact materialized bundle, never caller input.
+        // The provider catalogue is one immutable closure-wide discovery snapshot;
+        // contexts remain distinct so each scoped resolver call has its own requester.
+        var providers = MicroBundlePreparationContext.CreateProviderSnapshot(resolvedBundles);
+        foreach (var bundle in preparableBundles)
+        {
+            var preparable = (IMicroBundlePreparable)bundle;
+
+            // The requester is derived from this exact materialized bundle, never caller input.
             IMicroBundlePreparationContext context = consumerScopedProviderResolver is null
-                ? new MicroBundlePreparationContext(runtimeId, resolvedBundles, providerResolver)
+                ? new MicroBundlePreparationContext(runtimeId, resolvedBundles, providerResolver, providers)
                 : new ConsumerScopedMicroBundlePreparationContext(
                     runtimeId,
                     bundle,
                     resolvedBundles,
-                    consumerScopedProviderResolver);
+                    consumerScopedProviderResolver,
+                    providers);
             preparable.Prepare(context);
         }
     }
