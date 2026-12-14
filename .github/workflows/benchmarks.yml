@@ -14,6 +14,7 @@ on:
       - '*.slnx'
       - 'Directory.*'
       - 'NuGet.config'
+      - '.github/workflows/package.yml'
       - '.github/workflows/benchmarks.yml'
   pull_request:
     branches:
