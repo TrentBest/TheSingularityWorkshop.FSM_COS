@@ -165,3 +165,55 @@ A successful RuntimeAssembly proves composition convergence under the documented
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
+
+## Shipyard crane — primary playable metaphor (proposed)
+
+**Direction:** make the Assembly Hall a working orbital shipyard. The visitor begins in the operator's cab of a towering gantry crane, overlooking a dry dock, rail spur, heavy-haul road, fabrication bays, and a field of independently authored MicroBundle cargo modules. A manifest arrives as the build order. The player uses the crane to retrieve, inspect, stage, and place the requested modules into a ship, truck, or train assembly frame.
+
+This is a domain metaphor, not a claim that the browser is already connected to the C# composer. The crane interaction should teach the actual composition contract, while the evidence panel identifies which events come from captured .NET output and which are authored presentation.
+
+### The playable loop
+
+1. **Take the crane:** enter the cab, look over the yard, and inspect the build order. Choose a target frame: ship, truck, or train. These are different visual shells for the same composition lesson, not different FSM_COS runtime types.
+2. **Read the manifest:** the order names requested root MicroBundles and versions. The manifest remains the editable request; it is not the dependency graph and it is not an artifact download queue.
+3. **Locate cargo:** the host-provided catalog is represented by labeled cargo bays. Resolve each requested root, then reveal its transitive dependency closure. Missing cargo, conflicting versions, invalid identities, and dependency cycles must block the build with an explicit reason.
+4. **Stage the load:** the crane moves modules to a staging apron. The player can inspect dependencies and the prerequisite-first order. The authoritative order must come from the actual composition result or a captured minimal-consumer trace; the visual puzzle must not invent a legal order.
+5. **Run inspection:** the preflight gantry checks the declared identity/version/dependency/resource constraints before load callbacks begin. A failed inspection leaves the assembly uncommissioned and shows the actual failure phase.
+6. **Load and reconcile:** place modules in prerequisite-first order, then watch the bounded arbitration instrument report rounds and convergence. The player may observe the process; the player must not be asked to override or falsify the engine's result.
+7. **Commission the assembly:** on success, the cargo resolves into a completed RuntimeAssembly and receives a clear COMPOSED state. On failure, the build remains incomplete and the failure/compensation result is shown honestly.
+8. **Transfer at the handoff gantry:** the completed assembly is presented to the separate FSM_Execution / host boundary. The crane does not start the vehicle, run workflows, or pretend the typed RuntimeAssembly adapter exists. The visitor can inspect the receiving boundary and its current integration status.
+9. **Build another:** the registry gallery can show multiple composed assemblies retained side-by-side. The operator explicitly selects which runtime identity the host wants; selection is metadata, not an engine start/stop action.
+
+### Crane controls and interaction design
+
+- Mouse-look and WASD move the visitor around the yard; interaction is deliberate and contextual.
+- The crane has a simple operator interface: select cargo, raise/lower, traverse, rotate, attach/release. Keyboard and pointer alternatives must exist; no precision twitch gameplay.
+- The load has visible attachment points and dependency links. A dependent module cannot be presented as ready before its prerequisites are satisfied.
+- Inspection can be performed from the cab or at a safe ground-level console. Never require a long crane maneuver merely to read technical details.
+- Keep a direct Run verified composition route for visitors who want to inspect the real trace without playing the crane loop. Skip/replay and reduced-motion options remain first-class.
+- Ship, truck, and train are selectable visual assembly frames. Start with one polished vertical slice; expand the other frames only when the same interaction is reusable and tests cover it.
+
+### Mapping the metaphor to domain truth
+
+| Shipyard element | FSM_COS meaning | Evidence / boundary |
+|---|---|---|
+| Build order / manifest console | RuntimeManifest, root MicroBundle IDs and requested versions | Implemented C# contract |
+| Cargo bays / inventory registry | Host-supplied IMicroBundleCatalog resolution | Implemented C# contract; catalog owns availability |
+| Cargo labels and dependency tethers | Resolved dependency closure and identity/version relationships | Implemented and tested composition behavior |
+| Inspection gantry | Request validation, graph validation, resource bounds, pre-load checks | Implemented C# phases; exact validation output should be trace-backed |
+| Crane load sequence | Prerequisite-first MicroBundle loading and configuration delivery | Implemented C# behavior; order must be trace-derived |
+| Reconciliation instrument | Bounded Arbitrate rounds and convergence | Implemented C# behavior |
+| Commissioning certificate | Successful RuntimeAssembly result | Implemented C# result; not a running application |
+| Multiple dry docks / completed frames | RuntimeExperienceHost and RuntimeExperienceRegistry | Registration and selection are implemented; no execution/unload/disposal claim |
+| Handoff gantry / outbound rail | RuntimeAssembly → FSM_Execution / host integration | Separate boundary; typed adapter remains outstanding in FSM_Execution #23 |
+| Crane animation, sparks, sound, vehicle shell | Visual/narrative presentation | Illustrative until backed by Renderer/Visualize integration and Pages browser evidence |
+
+### Implementation sequence and acceptance gates
+
+- **Slice 1 — yard observatory:** shipyard vista, cab, build-order panel, inspectable cargo modules, clear technical links, accessible static fallback.
+- **Slice 2 — deterministic crane loop:** pick/place interactions driven by fixture data and explicit status labels. This is an illustrative training interaction, not live C# execution.
+- **Slice 3 — verified composition trace:** replay the captured minimal-consumer trace through the same cargo/gantry vocabulary. Every displayed event links to the trace and exact source revision.
+- **Slice 4 — live browser composition:** only if a supported host/API boundary is deliberately implemented and security-reviewed. Do not call a browser simulation live composition.
+- **Slice 5 — expanded vehicles and registry:** ship, truck, train frames plus multiple registered assembly bays; tests prove the visual states correspond to actual registry semantics.
+
+Acceptance requires that the crane cannot make an invalid composition appear successful; a failed build remains visibly failed; every stage maps to a real FSM_COS contract or is labeled illustrative; the assembly/execution boundary is unmistakable; keyboard, pointer, reduced-motion, skip, replay, and no-WebGPU fallback are tested; and the exact revision/evidence is visible. The first release should be a polished shipyard vertical slice, not three shallow demos.
