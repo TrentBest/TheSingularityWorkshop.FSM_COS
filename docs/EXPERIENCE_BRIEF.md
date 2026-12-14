@@ -11,7 +11,8 @@
 - **Purpose in one sentence:** Compose a host-declared request into a validated, dependency-ordered MicroBundle RuntimeAssembly, without becoming the application or its execution engine.
 - **Intended visitor:** Technically fluent builders and game-literate players who can read a space through movement, interaction, and system feedback. This is not a beginner game tutorial or a controller lesson.
 - **What the visitor should understand after the opening:** A manifest expresses what is wanted; a host-supplied catalog makes capabilities resolvable; FSM_COS validates and composes the dependency closure; the result is handed across a separate execution/host boundary.
-- **Primary destination / Pages URL:** https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/
+- **StoryBuilder destination ID:** `assembly-hall` (reuse the existing canonical FSM_COS destination; the shipyard crane is a local exhibit within it, not a new shared destination).
+- **Primary destination / Pages URL:** https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/ (canonical route remains unverified until an authorized deployment is independently observed).
 - **Return path to the Workshop:** [StoryBuilder Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) and the local [Workshop Repository Guide](WORKSHOP_REPOSITORIES.md).
 
 ## Original architecture intent
