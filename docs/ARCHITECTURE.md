@@ -11,7 +11,7 @@ FSM_COS is a small composition kernel. This document describes how its pieces co
 
 ### UML class diagram: composition kernel
 
-This is a simplified, source-reviewed map of the principal composition contracts, not a complete per-type member inventory. Method signatures and collection element types are abbreviated for legibility; the XML-documented source and focused contract pages remain authoritative. The schedule is dependency metadata, not the FSM_API process scheduler. Staged metadata does not itself localize artifacts or activate deferred execution.
+This is a simplified, source-reviewed map of the principal composition contracts, not a complete per-type member inventory. Method signatures and collection element types are abbreviated for legibility; the XML-documented source and focused contract pages remain authoritative. The schedule is composition-dependency metadata, not an execution scheduler. FSM_Execution owns workflow execution and scheduling where integrated; FSM_API supplies state/context primitives consumed by FSM_COS. Staged metadata does not itself localize artifacts or activate deferred execution.
 
 ~~~mermaid
 classDiagram
