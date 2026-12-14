@@ -5,7 +5,18 @@
 
 **Status: initial source/test mapping; not yet a completed release audit.** This file is the working bridge between the public explanation and the implementation. Its purpose is to make undocumented behavior, unsupported claims, and untested contracts visible. A row marked as mapped means a likely source/test location has been identified; it does not mean every edge case has been audited.
 
-## Live audit checkpoint — 2026-12-14 UTC
+## Live audit checkpoint — 2026-12-14 01:03 UTC
+
+This is the latest exact-head check. The earlier checkpoint below is retained as historical evidence for its own revision.
+
+- Current development HEAD: 3f609fb88e70256e87e90d0c90a266c9378da38f.
+- [Pack and publish](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49187555206): **success** on this exact HEAD. build-and-test, source-integration, and public-package-compatibility all passed; publish_nuget was **skipped**.
+- [CodeQL](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49187555316): **success** on this exact HEAD.
+- [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49187555242): **failure** because three branches remain (development, master, and fix/markdown-footer-validation) rather than the required two. PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open/draft. No branch was deleted and no PR was closed.
+- Benchmark and CiAi observer workflows did not run for this documentation-only checkpoint. Their previous successful evidence remains attached to f6909b7c02d3b7a76e8a2acae71257805c926e85, not represented as evidence for this HEAD.
+- Pages remains artifact-build/verification only until an explicitly approved manual deployment. No deployment is claimed.
+
+## Historical audit checkpoint — 2026-12-14 UTC
 
 This checkpoint records the current evidence boundary; it does not mark the full public-API audit complete.
 
