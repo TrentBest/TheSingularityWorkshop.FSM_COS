@@ -19,17 +19,33 @@ public sealed class ConsumerScopedProviderPreparationTests
         var providerReference = new MicroBundleProviderReference(2, "1.0.0", "tooling", "2.1.0");
         var allowedConsumer = new ConsumerBundle(1, events, providerReference);
         var deniedConsumer = new ConsumerBundle(3, events, providerReference);
-        var mismatchedConsumer = new ConsumerBundle(
+        var mismatchedContractConsumer = new ConsumerBundle(
             4,
             events,
             new MicroBundleProviderReference(2, "1.0.0", "tooling", "9.9.9"));
+        var missingProviderConsumer = new ConsumerBundle(
+            5,
+            events,
+            new MicroBundleProviderReference(99, "1.0.0", "tooling", "2.1.0"));
+        var mismatchedOwnerVersionConsumer = new ConsumerBundle(
+            6,
+            events,
+            new MicroBundleProviderReference(2, "9.9.9", "tooling", "2.1.0"));
         var resolver = new ConsumerScopedResolver(capability);
-        var catalog = new TestCatalog(allowedConsumer, deniedConsumer, provider, mismatchedConsumer);
+        var catalog = new TestCatalog(
+            allowedConsumer,
+            deniedConsumer,
+            provider,
+            mismatchedContractConsumer,
+            missingProviderConsumer,
+            mismatchedOwnerVersionConsumer);
 
         var assembly = new FsmCos(catalog).ExecuteWithConsumerScopedProviderResolver(
             new RuntimeManifest(
                 42,
                 [
+                    new MicroBundleManifestEntry(6, "1.0.0"),
+                    new MicroBundleManifestEntry(5, "1.0.0"),
                     new MicroBundleManifestEntry(4, "1.0.0"),
                     new MicroBundleManifestEntry(3, "1.0.0"),
                     new MicroBundleManifestEntry(2, "1.0.0"),
@@ -40,18 +56,30 @@ public sealed class ConsumerScopedProviderPreparationTests
 
         Assert.Equal(new MicroBundleRequesterReference(1, "1.0.0"), allowedConsumer.Requester);
         Assert.Equal(new MicroBundleRequesterReference(3, "1.0.0"), deniedConsumer.Requester);
-        Assert.Equal(new MicroBundleRequesterReference(4, "1.0.0"), mismatchedConsumer.Requester);
+        Assert.Equal(new MicroBundleRequesterReference(4, "1.0.0"), mismatchedContractConsumer.Requester);
+        Assert.Equal(new MicroBundleRequesterReference(5, "1.0.0"), missingProviderConsumer.Requester);
+        Assert.Equal(new MicroBundleRequesterReference(6, "1.0.0"), mismatchedOwnerVersionConsumer.Requester);
         Assert.NotSame(allowedConsumer.Context, deniedConsumer.Context);
-        Assert.NotSame(deniedConsumer.Context, mismatchedConsumer.Context);
+        Assert.NotSame(deniedConsumer.Context, mismatchedContractConsumer.Context);
+        Assert.NotSame(mismatchedContractConsumer.Context, missingProviderConsumer.Context);
+        Assert.NotSame(missingProviderConsumer.Context, mismatchedOwnerVersionConsumer.Context);
         Assert.Same(allowedConsumer.Context!.Providers, deniedConsumer.Context!.Providers);
-        Assert.Same(deniedConsumer.Context!.Providers, mismatchedConsumer.Context!.Providers);
+        Assert.Same(deniedConsumer.Context!.Providers, mismatchedContractConsumer.Context!.Providers);
+        Assert.Same(mismatchedContractConsumer.Context!.Providers, missingProviderConsumer.Context!.Providers);
+        Assert.Same(missingProviderConsumer.Context!.Providers, mismatchedOwnerVersionConsumer.Context!.Providers);
+        Assert.False(typeof(IConsumerScopedMicroBundlePreparationContext)
+            .GetProperty(nameof(IConsumerScopedMicroBundlePreparationContext.Requester))!.CanWrite);
 
         Assert.True(allowedConsumer.ProviderResolved);
         Assert.Same(capability, allowedConsumer.ResolvedProvider);
         Assert.False(deniedConsumer.ProviderResolved);
         Assert.Null(deniedConsumer.ResolvedProvider);
-        Assert.False(mismatchedConsumer.ProviderResolved);
-        Assert.Null(mismatchedConsumer.ResolvedProvider);
+        Assert.False(mismatchedContractConsumer.ProviderResolved);
+        Assert.Null(mismatchedContractConsumer.ResolvedProvider);
+        Assert.False(missingProviderConsumer.ProviderResolved);
+        Assert.Null(missingProviderConsumer.ResolvedProvider);
+        Assert.False(mismatchedOwnerVersionConsumer.ProviderResolved);
+        Assert.Null(mismatchedOwnerVersionConsumer.ResolvedProvider);
 
         Assert.Equal(
             new[]
@@ -61,9 +89,13 @@ public sealed class ConsumerScopedProviderPreparationTests
             },
             resolver.Requesters);
         Assert.Equal(
-            new[] { "prepare:1", "prepare:3", "prepare:4", "load:4", "load:3", "load:2", "load:1" },
+            new[]
+            {
+                "prepare:1", "prepare:3", "prepare:4", "prepare:5", "prepare:6",
+                "load:6", "load:5", "load:4", "load:3", "load:2", "load:1"
+            },
             events);
-        Assert.Equal(4, assembly.Bundles.Count);
+        Assert.Equal(6, assembly.Bundles.Count);
     }
 
     [Fact]
