@@ -3,6 +3,20 @@ name: CiAi Commit Evidence
 on:
   push:
     branches: [development, master]
+    # CiAi requires exact package + benchmark runs. Match the benchmark workflow's
+    # source-relevant paths so documentation-only commits do not demand nonexistent
+    # benchmark evidence, while every benchmark-triggering push gets observed.
+    paths:
+      - 'src/**'
+      - 'benchmarks/**'
+      - 'tests/**'
+      - '*.props'
+      - '*.targets'
+      - '*.slnx'
+      - 'Directory.*'
+      - 'NuGet.config'
+      - '.github/workflows/package.yml'
+      - '.github/workflows/benchmarks.yml'
 
 permissions:
   contents: read
