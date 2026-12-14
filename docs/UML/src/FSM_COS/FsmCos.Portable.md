@@ -34,7 +34,7 @@ This partial source file adds the portable composition implementation to the exi
 - Source: [FsmCos.Portable.cs](../../../../src/FSM_COS/FsmCos.Portable.cs)
 - Type contract: [IPortableFsmCos](IPortableFsmCos.md)
 - Runtime request: [PortableRuntimeManifest](PortableRuntimeManifest.md)
-- Tests: [PortableRuntimeManifestTests](../tests/FSM_COS.Tests/PortableRuntimeManifestTests.md) and [PortableMicroBundleBindingTests](../tests/FSM_COS.Tests/PortableMicroBundleBindingTests.md)
+- Tests: [PortableRuntimeManifestTests](../../tests/FSM_COS.Tests/PortableRuntimeManifestTests.md) and [PortableMicroBundleBindingTests](../../tests/FSM_COS.Tests/PortableMicroBundleBindingTests.md)
 - Usage: [Portable Runtime Manifest](../../../PORTABLE_RUNTIME_MANIFEST.md)
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
