@@ -101,6 +101,12 @@ public sealed partial class FsmCos : IFsmCos
     /// Composes a runtime with an optional host-supplied resolver for exact typed provider handles.
     /// Provider preparation completes before any MicroBundle Load callback is invoked.
     /// </summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <param name="providerResolver">Optional host resolver for typed provider handles.</param>
+    /// <returns>The fully composed runtime assembly.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="manifest"/> is <see langword="null"/>.</exception>
+    /// <exception cref="InvalidOperationException">Validation, dependency resolution, provider preparation, loading, or arbitration fails.</exception>
     public RuntimeAssembly Execute(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
@@ -112,6 +118,13 @@ public sealed partial class FsmCos : IFsmCos
     /// Composes a runtime after validating the complete portable dependency projection
     /// against explicit platform-slot and Domain-ID bindings.
     /// </summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <param name="providerResolver">Optional host resolver for typed provider handles.</param>
+    /// <param name="domainBindingSet">The explicit platform-slot and Domain-ID bindings required for portable validation.</param>
+    /// <returns>The fully composed runtime assembly.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="manifest"/> or <paramref name="domainBindingSet"/> is <see langword="null"/>.</exception>
+    /// <exception cref="InvalidOperationException">Validation, dependency resolution, provider preparation, loading, or arbitration fails.</exception>
     public RuntimeAssembly Execute(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
@@ -136,6 +149,12 @@ public sealed partial class FsmCos : IFsmCos
     /// Composes with a host resolver that applies provider grants to the actual requesting MicroBundle.
     /// The requester identity is derived by FSM_COS from the bundle being prepared.
     /// </summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <param name="consumerScopedProviderResolver">Host resolver that evaluates grants for the actual requesting MicroBundle.</param>
+    /// <returns>The fully composed runtime assembly.</returns>
+    /// <exception cref="ArgumentNullException">The manifest or consumer-scoped provider resolver is <see langword="null"/>.</exception>
+    /// <exception cref="InvalidOperationException">Validation, dependency resolution, provider preparation, loading, or arbitration fails.</exception>
     public RuntimeAssembly ExecuteWithConsumerScopedProviderResolver(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
@@ -150,6 +169,13 @@ public sealed partial class FsmCos : IFsmCos
             onStageChanged: null);
 
     /// <summary>Composes portable MicroBundles after validating their platform-to-Domain binding set.</summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <param name="consumerScopedProviderResolver">Host resolver that evaluates grants for the actual requesting MicroBundle.</param>
+    /// <param name="domainBindingSet">The explicit platform-slot and Domain-ID bindings required for portable validation.</param>
+    /// <returns>The fully composed runtime assembly.</returns>
+    /// <exception cref="ArgumentNullException">The manifest, resolver, or binding set is <see langword="null"/>.</exception>
+    /// <exception cref="InvalidOperationException">Validation, dependency resolution, provider preparation, loading, or arbitration fails.</exception>
     public RuntimeAssembly ExecuteWithConsumerScopedProviderResolver(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
@@ -177,6 +203,9 @@ public sealed partial class FsmCos : IFsmCos
     /// This does not change the behavior of Execute; it is an opt-in alternative
     /// for hosts that want to report composition failures without parsing exception messages.
     /// </summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <returns>A result containing the assembly on success or the failure phase and original exception on failure.</returns>
     public RuntimeCompositionResult TryExecute(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource = null)
@@ -204,6 +233,10 @@ public sealed partial class FsmCos : IFsmCos
 #if WORKSHOP_USE_REPOSITORY_SOURCES || WORKSHOP_ENABLE_TYPED_PROVIDER_PREPARATION
 #if WORKSHOP_USE_REPOSITORY_SOURCES
     /// <summary>Attempts composition with an optional typed provider resolver.</summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <param name="providerResolver">Optional host resolver for typed provider handles.</param>
+    /// <returns>A result containing the assembly on success or the failure phase and original exception on failure.</returns>
     public RuntimeCompositionResult TryExecute(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
@@ -211,6 +244,11 @@ public sealed partial class FsmCos : IFsmCos
         TryExecute(manifest, configurationSource, providerResolver, domainBindingSet: null);
 
     /// <summary>Attempts portable composition with an explicit platform-to-Domain binding set.</summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <param name="providerResolver">Optional host resolver for typed provider handles.</param>
+    /// <param name="domainBindingSet">The explicit platform-slot and Domain-ID bindings required for portable validation.</param>
+    /// <returns>A result containing the assembly on success or the failure phase and original exception on failure.</returns>
     public RuntimeCompositionResult TryExecute(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource,
