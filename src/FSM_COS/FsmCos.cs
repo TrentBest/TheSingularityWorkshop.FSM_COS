@@ -5,9 +5,13 @@ namespace TheSingularityWorkshop.FSM_COS;
 /// <summary>Composition engine that assembles domain-owned MicroBundles into a runtime.</summary>
 public sealed partial class FsmCos : IFsmCos
 {
+    /// <summary>Default maximum number of arbitration rounds allowed for one composition.</summary>
     public const int DefaultMaximumArbitrationRounds = 10;
+    /// <summary>Default maximum number of distinct bundles accepted in one composition.</summary>
     public const int DefaultMaximumBundleCount = 10_000;
+    /// <summary>Default maximum number of dependency requests accepted in one composition.</summary>
     public const int DefaultMaximumDependencyRequestCount = 100_000;
+    /// <summary>Default maximum aggregate configuration payload size, in bytes, accepted in one composition.</summary>
     public const long DefaultMaximumConfigurationBytes = 64L * 1024 * 1024;
 
     private readonly IMicroBundleCatalog _catalog;
@@ -16,6 +20,11 @@ public sealed partial class FsmCos : IFsmCos
     private readonly int _maximumDependencyRequestCount;
     private readonly long _maximumConfigurationBytes;
 
+    /// <summary>Creates a composition engine using the default bundle, dependency, and configuration limits.</summary>
+    /// <param name="catalog">Host-supplied catalog used to resolve requested MicroBundles.</param>
+    /// <param name="maximumArbitrationRounds">Maximum arbitration rounds; must be at least one.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="catalog"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="maximumArbitrationRounds"/> is less than one.</exception>
     public FsmCos(
         IMicroBundleCatalog catalog,
         int maximumArbitrationRounds = DefaultMaximumArbitrationRounds)
@@ -28,6 +37,13 @@ public sealed partial class FsmCos : IFsmCos
     {
     }
 
+    /// <summary>Creates a composition engine with explicit arbitration, bundle, and dependency limits.</summary>
+    /// <param name="catalog">Host-supplied catalog used to resolve requested MicroBundles.</param>
+    /// <param name="maximumArbitrationRounds">Maximum arbitration rounds; must be at least one.</param>
+    /// <param name="maximumBundleCount">Maximum distinct bundles accepted; must be at least one.</param>
+    /// <param name="maximumDependencyRequestCount">Maximum dependency requests accepted; must be at least one.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="catalog"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A numeric limit is below its permitted minimum.</exception>
     public FsmCos(
         IMicroBundleCatalog catalog,
         int maximumArbitrationRounds,
@@ -42,6 +58,14 @@ public sealed partial class FsmCos : IFsmCos
     {
     }
 
+    /// <summary>Creates a composition engine with explicit limits for all bounded composition inputs.</summary>
+    /// <param name="catalog">Host-supplied catalog used to resolve requested MicroBundles.</param>
+    /// <param name="maximumArbitrationRounds">Maximum arbitration rounds; must be at least one.</param>
+    /// <param name="maximumBundleCount">Maximum distinct bundles accepted; must be at least one.</param>
+    /// <param name="maximumDependencyRequestCount">Maximum dependency requests accepted; must be at least one.</param>
+    /// <param name="maximumConfigurationBytes">Maximum aggregate configuration payload size in bytes; must be non-negative.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="catalog"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A numeric limit is below its permitted minimum.</exception>
     public FsmCos(
         IMicroBundleCatalog catalog,
         int maximumArbitrationRounds,
