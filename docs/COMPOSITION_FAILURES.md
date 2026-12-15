@@ -25,6 +25,8 @@ A successful result contains an assembly and no failure details. A failed result
 
 ### Failure phases
 
+The table is ordered by the actual composition pipeline. `RuntimeCompositionPhase` retains explicit numeric values as stable public identifiers; those integers are not execution-order ranks (so `ProviderPreparation` remains value `4` even though it runs before `BundleLoading`). The regression test `Runtime_composition_phase_values_remain_stable_public_identifiers` protects those values.
+
 | Phase | What was happening | Typical causes |
 |---|---|---|
 | RequestValidation | Checking manifest roots and published planning metadata | Invalid manifest, conflicting requested versions, malformed plan metadata, input limits |
