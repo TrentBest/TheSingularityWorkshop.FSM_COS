@@ -349,5 +349,17 @@ The audit now includes all 27 top-level `src/FSM_COS/*.cs` files for a declarati
 
 These edits are documentation-only. Exact-head Pack/build/test, source/public-package compatibility, CodeQL, benchmark evidence, and Sith policy remain pending for the new head; prior-SHA results are not inherited. The extra `fix/markdown-footer-validation` branch remains owner-controlled and untouched.
 
+## Exact-head verification — 2026-12-15 07:37 UTC
+
+Development source: [`aaa5a53c709b8a525e3a605ea37bc173720f844b`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/aaa5a53c709b8a525e3a605ea37bc173720f844b).
+
+- [Pack/build/test #49489507561](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49489507561): **success**. The build/test job passed branding and UML companion validation, development-dependency restore/build, security analyzers, minimal consumer, captured composition trace, tests/coverage, package rebuild/pack, and package metadata verification. The complete repository-source integration job passed restore, build, consumer, and tests. The public-package compatibility job passed restore, dependency audit, build, consumer, tests, pack, package metadata, and isolated candidate-package consumer. NuGet publication was skipped.
+- [CodeQL #49489507638](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49489507638): **success** at the same source SHA.
+- [Sith Policy #49489507669](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49489507669): **failure** only at the permanent-branch inventory step. The observed refs are `development`, `master`, and owner-controlled `fix/markdown-footer-validation`; no branch or PR was deleted or closed.
+- The footer-ordering correction in this source revision is documentation-only. The preceding public API declaration/XML-doc audit covered all 27 top-level `src/FSM_COS/*.cs` files; nested/conditional public surfaces and semantic declaration-to-test traceability remain open.
+- Slot persistence coverage now has focused tests for stale compare-and-swap, malformed/ambiguous snapshots, lock timeout, independent store instances, and concurrent allocation; runtime-experience tests cover reservation, duplicate rejection, failure release, explicit selection, retained assemblies, and removal semantics. These are verified source/test correspondences, not a claim that every public member has an exhaustive edge-case matrix.
+- The captured .NET composition trace and deterministic browser exhibits remain distinct from live browser composition. The first-person 3D Assembly Hall, live browser registry, and RuntimeAssembly-to-FSM_Execution adapter remain unimplemented. StoryBuilder retains canonical destination `assembly-hall`; its scene/beat authorship and route remain StoryBuilder-owned.
+- No NuGet publication, Pages deployment, merge, release, master promotion, branch deletion, or PR closure occurred.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
