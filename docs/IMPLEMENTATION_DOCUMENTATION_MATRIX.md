@@ -1,5 +1,4 @@
-<!-- The Singularity Workshop moniker -->
-
+![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
 
 ## Live implementation / Pages / policy checkpoint — 2026-12-15 01:05 UTC
 
