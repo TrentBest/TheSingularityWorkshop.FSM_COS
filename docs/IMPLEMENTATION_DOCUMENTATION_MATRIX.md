@@ -322,3 +322,17 @@ Start with the source of truth, not the current prose: inspect `FsmCos.cs` and e
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
+
+## Public API declaration audit — 2026-12-15
+
+A second declaration-to-XML-documentation scan covered the core composition, manifest, portable binding, and preparation-context source files. It found and closed ten missing member contracts without changing runtime behavior or public signatures:
+
+- `RuntimeAssembly`: both generic `TryGetBundle<TBundle>` lookup overloads.
+- `RuntimeManifestEntry` and `RuntimeManifestDependency`: the public `IsValid` properties and their validation meaning.
+- `PlatformMicroBundleDomainBinding`: its validating constructor and materialized `Bundle` property; `PlatformMicroBundleDomainBindingSet`: its validating constructor.
+- `ArbitrationContext`: the runtime identity property.
+- Conditional preparation context: base and consumer-scoped provider lookup contracts.
+
+The scan deliberately does not count private implementation details as public API. It is a focused source-surface pass, not a claim that the full repository's generated API/UML inventory or every semantic declaration-to-test relationship is complete. Continue the audit across the remaining source files and conditional compilation surfaces, then verify generated XML documentation and package/source compatibility on the exact resulting head.
+
+All changes in this pass are XML documentation only. No composition, portable binding, provider resolution, or runtime execution behavior was changed. Exact-head Pack/build/test, CodeQL, benchmark evidence, and policy results remain pending for the final documentation checkpoint; no result from an earlier SHA is inherited.
