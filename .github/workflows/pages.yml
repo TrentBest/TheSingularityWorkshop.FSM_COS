@@ -90,6 +90,9 @@ jobs:
         run: |
           test -s docs/site/index.html
           grep -q 'RuntimeAssembly' docs/site/index.html
+          grep -q 'Three honest levels of proof' docs/site/index.html
+          grep -q 'First-person 3D Assembly Hall' docs/site/index.html
+          grep -q 'Nine deterministic fixture stages' docs/site/index.html
           grep -q 'not itself a runtime host' docs/site/index.html
           grep -q 'StoryBuilder' docs/site/index.html
           grep -q 'FSM_Execution' docs/site/index.html
