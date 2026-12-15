@@ -39,6 +39,8 @@ public sealed class FileSystemPlatformMicroBundleSlotStore : IPlatformMicroBundl
         _lockPath = Path.Combine(fullRoot, LockFileName);
     }
 
+    /// <summary>Reads and validates the persisted snapshot, or returns an empty snapshot when no file exists.</summary>
+    /// <returns>The latest validated platform slot snapshot.</returns>
     public PlatformMicroBundleSlotSnapshot Read()
     {
         if (!File.Exists(_snapshotPath))
@@ -104,6 +106,11 @@ public sealed class FileSystemPlatformMicroBundleSlotStore : IPlatformMicroBundl
         }
     }
 
+    /// <summary>Atomically persists a replacement snapshot when the current revision matches the expected revision.</summary>
+    /// <param name="expectedRevision">The revision the caller expects to replace.</param>
+    /// <param name="replacement">The complete next snapshot; its revision must advance by exactly one.</param>
+    /// <param name="current">Receives the latest snapshot, whether the write succeeds or conflicts.</param>
+    /// <returns><see langword="true"/> when the replacement is persisted; otherwise, <see langword="false"/> on revision conflict.</returns>
     public bool TryWrite(
         long expectedRevision,
         PlatformMicroBundleSlotSnapshot replacement,
