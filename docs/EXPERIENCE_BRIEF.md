@@ -14,6 +14,7 @@
 - **StoryBuilder destination ID:** `assembly-hall` (reuse the existing canonical FSM_COS destination; the shipyard crane is a local exhibit within it, not a new shared destination).
 - **Primary destination / Pages URL:** https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/ (canonical route remains unverified until an authorized deployment is independently observed).
 - **Return path to the Workshop:** [StoryBuilder Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) and the local [Workshop Repository Guide](WORKSHOP_REPOSITORIES.md).
+- **StoryBuilder-authored scene/beat handoff:** the existing `assembly-hall` destination is confirmed in StoryBuilder's roster. The destination ID is not awaiting invention; its authored beat roster, atmosphere/continuity notes, and arrival/departure/return route remain StoryBuilder-owned and are requested in [StoryBuilder #28](https://github.com/TrentBest/StoryBuilder/issues/28). Until those records are authored or explicitly deferred, this brief's opening sequence is a local technical proposal, not shared canon.
 
 ## Original architecture intent
 
