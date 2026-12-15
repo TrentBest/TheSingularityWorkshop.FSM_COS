@@ -16,6 +16,17 @@
 - **Return path to the Workshop:** [StoryBuilder Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) and the local [Workshop Repository Guide](WORKSHOP_REPOSITORIES.md).
 - **StoryBuilder-authored scene/beat handoff:** the existing `assembly-hall` destination is confirmed in StoryBuilder's roster. The destination ID is not awaiting invention; its authored beat roster, atmosphere/continuity notes, and arrival/departure/return route remain StoryBuilder-owned and are requested in [StoryBuilder #28](https://github.com/TrentBest/StoryBuilder/issues/28). Until those records are authored or explicitly deferred, this brief's opening sequence is a local technical proposal, not shared canon.
 
+## StoryBuilder authored-scene consumer contract
+
+StoryBuilder now defines the read-only `storybuilder.authored-scene-beat.v1` consumer manifest in its [Authored Scene/Beat Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/AUTHORED_SCENE_BEAT_CONTRACT.md) and [JSON Schema](https://github.com/TrentBest/StoryBuilder/blob/development/contracts/authored-scene-beat.v1.schema.json). FSM_COS will consume the existing `assembly-hall` scene identity and a specific exported revision only after StoryBuilder authors or explicitly defers its canonical beat treatment.
+
+- StoryBuilder owns the scene/beat IDs, revision and supersession chain, authored order and intent, actor/action/dialogue, event references, caption/transcript/accessibility alternatives, and exact visual-asset revision plus declared rights provenance.
+- FSM_COS owns the local technical stations, composition semantics, deterministic demonstrations, source/test evidence, and the mapping from StoryBuilder beat IDs to those local stations. It will not create parallel scene IDs, persist a duplicate story schema, or promote a proposed beat into canon.
+- When a canonical export is supplied, retain its exact JSON bytes, SHA-256 digest, StoryBuilder source revision, scene revision ID, and schema identifier. A manifest is authored data—not proof that a beat was played, that a world event occurred, or that a renderer/host consumed it.
+- StoryBuilder timing is editorial presentation intent; it does not become MicroBundle scheduling or FSM_Execution policy. Renderer/Visualize own representation and manifestation; FSM_COS does not claim a live first-person scene until the local implementation and browser evidence exist.
+
+The Assembly Hall beat roster and shared arrival/departure/return route are still outstanding in [StoryBuilder #28](https://github.com/TrentBest/StoryBuilder/issues/28). Until that handoff arrives, the opening sequence below remains a technical proposal only.
+
 ## Original architecture intent
 
 The Assembly Hall is one part of a larger system vision, not the whole destination. The original owner-described sketch placed FSM_API at the heart, grouped memory, REST, serialization, and micro packages into FSM_Layer, connected that layer to AnyApp and MyVR, and treated ontology as a cross-cutting foundation for creating corresponding digiverses. The broader vision was named FSM_COS — Finite State Machine Compute Operating System.
