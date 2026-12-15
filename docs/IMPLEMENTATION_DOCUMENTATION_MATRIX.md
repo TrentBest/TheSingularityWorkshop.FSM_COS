@@ -1,3 +1,5 @@
+![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
+
 ## Conditional composition entry-point XML contract follow-up — 2026-12-15
 
 A further pass over the conditional compilation surfaces found that the public `Execute` and `TryExecute` overloads had summaries but incomplete parameter/return contracts. The typed-provider, portable domain-binding, and consumer-scoped provider overloads now document their inputs, outputs, and applicable failure behavior.
@@ -6,7 +8,6 @@ A further pass over the conditional compilation surfaces found that the public `
 
 This is XML documentation only; it does not change signatures, runtime behavior, conditional symbols, or the published/source-only boundary. The audit remains open for a complete public-member inventory across all conditional source-only files and semantic declaration-to-test traceability. Exact-head validation for this follow-up is pending.
 
-![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
 
 ## Constructor and bounded-input API documentation follow-up — 2026-12-15
 
