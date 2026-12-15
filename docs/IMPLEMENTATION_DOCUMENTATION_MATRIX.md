@@ -1,5 +1,18 @@
 ![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
 
+## Public API documentation alignment — 2026-12-15
+
+Latest source/documentation HEAD: `0ec37991ed4f171087ef48d5af22eb3e7d1449c1`.
+
+- A declaration-to-XML-doc pass found undocumented public members in the assembly result, staged load-plan, schedule, platform/domain binding, load/preparation context, and composition entry-point surfaces. XML summaries and parameter/return/exception contracts have now been added without changing runtime behavior or public signatures.
+- The additions explicitly describe composition ordering, state transitions, prerequisite checks, lookup behavior, and the distinction between the default published API and conditional repository-source members. Existing conditional compile guards remain unchanged.
+- Source commits: [RuntimeAssembly](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/8104157f79a4ddbaf4194e9b82538a1e91202677), [load plan](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/cf6d772a3e76a9aa5de0d9524e274aa889ba2c11), [schedule](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/ae252e94d6fe56ba70257f641703928abfe3beeb), [platform/domain binding](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/f67e5da24c1c3e659e39f9f43ad1ad6cacdb321c), [load context](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/78b3c6a02d573dfeffa9bda420505970161afac3), [preparation context](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/733d5f2cb0599afc41bb91a4cdb305fcb9141b7e), [Execute entry point](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/6e7e850c6277616ca4ab4a86670e60bacc0cb2ca), and [empty manifest factory](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/0ec37991ed4f171087ef48d5af22eb3e7d1449c1).
+- This closes the specific missing-XML-doc findings above; it does **not** close the full semantic declaration-to-test audit. Remaining audit work includes checking each public behavior and edge case against focused tests, reviewing package-vs-source conditional surfaces, and reconciling generated UML/API inventories.
+- The exact-head workflow set for the preceding source checkpoint was still queued/pending when observed; the final two source commits require their own exact-head validation. No validation result is inherited from an earlier SHA.
+- StoryBuilder issue #21 still has no StoryBuilder-authored `assembly-hall` scene/beat roster or arrival/return route in the inspected comments. Other repository contributions are not a substitute for StoryBuilder's canonical authorship. The existing destination and IDs remain unchanged.
+- No Pages deployment, NuGet publication, merge, release, master promotion, branch deletion, or PR closure occurred.
+
+
 ## Exact-head verification refresh — 2026-12-15 01:55 UTC
 
 Latest `development` HEAD: [`ff06eef7c72e10fd590cd375ca87c4debb86d369`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/ff06eef7c72e10fd590cd375ca87c4debb86d369).
