@@ -76,13 +76,21 @@ public sealed class RuntimeManifestLoadPlan
             _ => MicroBundleRuntimeState.Published);
     }
 
+    /// <summary>Gets the immutable entries that define this staged load plan.</summary>
     public IReadOnlyList<RuntimeManifestEntry> Entries { get; }
 
+    /// <summary>Gets the current localization/load state for a planned bundle.</summary>
+    /// <param name="bundleId">The planned bundle identity.</param>
+    /// <returns>The current state.</returns>
+    /// <exception cref="KeyNotFoundException">The identity is not in this plan.</exception>
     public MicroBundleRuntimeState GetState(ulong bundleId) =>
         _states.TryGetValue(bundleId, out var state)
             ? state
             : throw new KeyNotFoundException($"MicroBundle {bundleId} is not present in the load plan.");
 
+    /// <summary>Marks a known planned bundle as localized and ready for loading.</summary>
+    /// <param name="bundleId">The planned bundle identity.</param>
+    /// <exception cref="KeyNotFoundException">The identity is not in this plan.</exception>
     public void MarkLocalized(ulong bundleId)
     {
         EnsureKnown(bundleId);
@@ -90,6 +98,10 @@ public sealed class RuntimeManifestLoadPlan
         _states[bundleId] = MicroBundleRuntimeState.Localized;
     }
 
+    /// <summary>Marks a localized bundle as loaded after its scheduled prerequisites are loaded.</summary>
+    /// <param name="bundleId">The planned bundle identity.</param>
+    /// <exception cref="KeyNotFoundException">The identity is not in this plan.</exception>
+    /// <exception cref="InvalidOperationException">The bundle is not localized or its prerequisites are not loaded.</exception>
     public void MarkLoaded(ulong bundleId)
     {
         EnsureKnown(bundleId);
@@ -107,6 +119,11 @@ public sealed class RuntimeManifestLoadPlan
         _states[bundleId] = MicroBundleRuntimeState.Loaded;
     }
 
+    /// <summary>Evaluates which staged entries may be promoted under the supplied load evaluator.</summary>
+    /// <param name="evaluator">The host/domain evaluator used to assess promotion.</param>
+    /// <param name="experienceContext">The optional experience context supplied to the evaluator.</param>
+    /// <param name="schedule">An optional dependency schedule; defaults to the plan's schedule.</param>
+    /// <returns>The entries eligible for promotion in deterministic plan order.</returns>
     public IEnumerable<RuntimeManifestEntry> EvaluatePromotions(
         IManifestLoadEvaluator evaluator,
         IStateContext? experienceContext,
