@@ -1,9 +1,9 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
-## Current exact-head audit checkpoint — 2026-12-15 UTC
+## Implementation and Pages checkpoint — 2026-12-15 UTC
 
-- Current `development` HEAD: [`2b451a69ce08163755f7013aad5da8533e324f46`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/2b451a69ce08163755f7013aad5da8533e324f46).
+- Implementation/site source checkpoint: [`2b451a69ce08163755f7013aad5da8533e324f46`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/2b451a69ce08163755f7013aad5da8533e324f46). The evidence-ledger refresh was then committed at [`b4c6f1cae18ff8aa04d7e31d160700313d314e58`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b4c6f1cae18ff8aa04d7e31d160700313d314e58); that follow-up changes documentation only.
 - The README now describes the existing Pages destination as an interactive technical portal rather than a static guide. The Assembly Hall landing page adds a three-part proof ladder: captured .NET trace, illustrative nine-stage Shipyard Crane fixture, and the still-planned first-person 3D experience.
 - The Pages workflow now asserts the presence of all three proof labels. Exact artifact verification is queued at site/workflow commit [`a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a): [Pages run #49434477247](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434477247). The README-only follow-up commit does not change the site or workflow.
 - Latest-head package/build/test validation is queued: [Pack and publish #49434481323](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434481323). Latest-head CodeQL is queued: [#49434481217](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434481217). Latest-head Sith Policy is pending: [#49434481204](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434481204). No result is claimed until each run completes.
