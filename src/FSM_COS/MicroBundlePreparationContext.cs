@@ -36,7 +36,9 @@ internal class MicroBundlePreparationContext : IMicroBundlePreparationContext
                     provider.ContractVersion!)))
             .ToArray());
 
+    /// <summary>Gets the runtime identity associated with this preparation pass.</summary>
     public ulong RuntimeId { get; }
+    /// <summary>Gets the immutable provider declarations discovered across the resolved dependency closure.</summary>
     public IReadOnlyList<MicroBundleProviderReference> Providers => _providers;
 
     public virtual bool TryGetProvider<TProvider>(
@@ -104,6 +106,7 @@ internal sealed class ConsumerScopedMicroBundlePreparationContext :
             throw new InvalidOperationException("The preparing MicroBundle has an invalid requester identity.");
     }
 
+    /// <summary>Gets the exact bundle identity whose preparation callback is currently executing.</summary>
     public MicroBundleRequesterReference Requester { get; }
 
     public override bool TryGetProvider<TProvider>(
