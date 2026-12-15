@@ -12,6 +12,15 @@ namespace TheSingularityWorkshop.FSM_COS;
 /// </remarks>
 public sealed class PlatformMicroBundleDomainBinding
 {
+    /// <summary>Creates an explicit binding after validating the materialized bundle's Domain identity and exact version.</summary>
+    /// <param name="canonicalOntology">The canonical portable ontology identity.</param>
+    /// <param name="platformSlot">The platform-local slot assigned to the artifact.</param>
+    /// <param name="domainBundleId">The explicit Domain-owned MicroBundle identity.</param>
+    /// <param name="bundle">The materialized bundle whose identity and descriptor are validated.</param>
+    /// <param name="expectedVersion">The exact version required by the portable reference.</param>
+    /// <param name="verifiedSha256">The artifact SHA-256 verified by the platform materializer, when available.</param>
+    /// <exception cref="ArgumentException">A binding value, bundle descriptor, version, or digest is invalid or inconsistent.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The Domain bundle identity is zero.</exception>
     public PlatformMicroBundleDomainBinding(
         string canonicalOntology,
         PlatformMicroBundleSlot platformSlot,
@@ -60,6 +69,7 @@ public sealed class PlatformMicroBundleDomainBinding
     public string Version { get; }
     /// <summary>Gets the artifact digest verified by the platform materializer. Portable composition rejects a missing digest.</summary>
     public string? VerifiedSha256 { get; }
+    /// <summary>Gets the materialized MicroBundle validated by this binding.</summary>
     public IMicroBundle Bundle { get; }
 }
 
@@ -72,6 +82,10 @@ public sealed class PlatformMicroBundleDomainBindingSet
     private readonly IReadOnlyDictionary<ulong, PlatformMicroBundleDomainBinding> _bySlot;
     private readonly IReadOnlyDictionary<ulong, PlatformMicroBundleDomainBinding> _byDomainId;
 
+    /// <summary>Creates an immutable index of bindings and rejects duplicate ontology, platform-slot, or Domain identities.</summary>
+    /// <param name="bindings">The explicit bindings to validate and index.</param>
+    /// <exception cref="ArgumentNullException">The binding sequence is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">A binding is null or duplicates an identity already present in the set.</exception>
     public PlatformMicroBundleDomainBindingSet(IEnumerable<PlatformMicroBundleDomainBinding> bindings)
     {
         ArgumentNullException.ThrowIfNull(bindings);
