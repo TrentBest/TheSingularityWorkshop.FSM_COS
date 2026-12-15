@@ -13,6 +13,7 @@ public readonly record struct MicroBundleReference(
     string Version,
     string ContentHash)
 {
+    /// <summary>Gets whether this reference contains a valid non-zero ID, version, and SHA-256 hash.</summary>
     public bool IsValid =>
         BundleId != 0 &&
         !string.IsNullOrWhiteSpace(Version) &&
