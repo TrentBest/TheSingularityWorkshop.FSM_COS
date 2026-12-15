@@ -21,4 +21,5 @@
 These tests are conditional source-integration tests, not evidence that the default published NuGet package exposes `ResolvedConfigurations` or `TryGetResolvedConfiguration`. The API is intentionally compiled only when `WORKSHOP_USE_REPOSITORY_SOURCES` is enabled.
 
 The tests cover the source-side composition and result projection. They do not prove a complete repository publication workflow, external artifact persistence, cross-process configuration storage, or host execution lifecycle.
-
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
