@@ -1,8 +1,19 @@
 ![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
 
+## Constructor and bounded-input API documentation follow-up — 2026-12-15
+
+A second declaration scan found additional public API documentation gaps that the first XML-doc pass had not closed: the `FsmCos` default-limit constants and three constructors, `RuntimeManifestSchedule` limits and constructor, `RuntimeManifestLoadPlan` constructor, and `RuntimeExperienceHost` constructor.
+
+- [FsmCos limits and constructors](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/fe16826672e8ce31cb615627b50e0639eb404502)
+- [RuntimeManifestSchedule limits and constructor](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/cd8828910106afcf24ea65cac4a04afdd8fc7482)
+- [RuntimeManifestLoadPlan constructor](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/98ac187d73b37801db079f1b9ed22ca67e56b9de)
+- [RuntimeExperienceHost constructor](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/314db763acf4fa82d49f97bbba4c126500a77ae5)
+
+These are XML documentation-only changes: no runtime behavior, public signatures, default values, or conditional compilation paths changed. The declaration-to-doc audit remains open for overload parameter/exception completeness and all remaining public types/conditional source-only APIs. Exact-head workflows for source commit `314db763acf4fa82d49f97bbba4c126500a77ae5` were queued/pending at the time of this update; no result is inherited from an earlier SHA.
+
 ## Public API documentation alignment — 2026-12-15
 
-Latest source/documentation HEAD: `0ec37991ed4f171087ef48d5af22eb3e7d1449c1`.
+Initial public-member XML-doc pass ended at source commit `0ec37991ed4f171087ef48d5af22eb3e7d1449c1`; subsequent constructor/limit documentation is recorded below.
 
 - A declaration-to-XML-doc pass found undocumented public members in the assembly result, staged load-plan, schedule, platform/domain binding, load/preparation context, and composition entry-point surfaces. XML summaries and parameter/return/exception contracts have now been added without changing runtime behavior or public signatures.
 - The additions explicitly describe composition ordering, state transitions, prerequisite checks, lookup behavior, and the distinction between the default published API and conditional repository-source members. Existing conditional compile guards remain unchanged.
