@@ -336,3 +336,18 @@ A second declaration-to-XML-documentation scan covered the core composition, man
 The scan deliberately does not count private implementation details as public API. It is a focused source-surface pass, not a claim that the full repository's generated API/UML inventory or every semantic declaration-to-test relationship is complete. Continue the audit across the remaining source files and conditional compilation surfaces, then verify generated XML documentation and package/source compatibility on the exact resulting head.
 
 All changes in this pass are XML documentation only. No composition, portable binding, provider resolution, or runtime execution behavior was changed. Exact-head Pack/build/test, CodeQL, benchmark evidence, and policy results remain pending for the final documentation checkpoint; no result from an earlier SHA is inherited.
+
+## Public API declaration audit — platform identity and persistence contracts — 2026-12-15
+
+A further pass across the remaining public source contracts closed fifteen missing XML member summaries/parameter/return contracts, with no signature or behavior changes:
+
+- `MicroBundleManifestEntry`: legacy constructor and identity properties.
+- `MicroBundleReference`: validity predicate.
+- `PlatformMicroBundleSlot` and `PlatformMicroBundleSlotSnapshot`: constructors and value/snapshot properties.
+- `IPlatformMicroBundleSlotStore`: snapshot read contract.
+- `PlatformMicroBundleSlotIndex`: constructor, resolve-or-assign, and non-creating lookup contracts.
+- `FileSystemPlatformMicroBundleSlotStore`: read and compare-and-swap write contracts.
+
+The audit now includes all 27 top-level `src/FSM_COS/*.cs` files for a declaration-oriented XML-doc pass. This is still not an exhaustive semantic review of every public type/member in every build configuration: nested implementation types, conditional members, test correspondence, and generated package XML remain separate verification work. The public members inside the private `FsmCos.LoadFrame` implementation type are intentionally not treated as externally visible API.
+
+These edits are documentation-only. Exact-head Pack/build/test, source/public-package compatibility, CodeQL, benchmark evidence, and Sith policy remain pending for the new head; prior-SHA results are not inherited. The extra `fix/markdown-footer-validation` branch remains owner-controlled and untouched.
