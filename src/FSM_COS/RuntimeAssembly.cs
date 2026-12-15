@@ -73,6 +73,11 @@ public sealed class RuntimeAssembly
         return bundle is not null;
     }
 
+    /// <summary>Attempts to retrieve a loaded bundle of the requested type by runtime identity.</summary>
+    /// <typeparam name="TBundle">The MicroBundle implementation type to locate.</typeparam>
+    /// <param name="bundleId">The identity of the bundle to find.</param>
+    /// <param name="bundle">Receives the matching bundle when found; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when a loaded bundle of the requested type and identity exists.</returns>
     public bool TryGetBundle<TBundle>(ulong bundleId, out TBundle? bundle)
         where TBundle : class, IMicroBundle
     {
@@ -80,6 +85,10 @@ public sealed class RuntimeAssembly
         return bundle is not null;
     }
 
+    /// <summary>Attempts to retrieve the first loaded bundle of the requested type.</summary>
+    /// <typeparam name="TBundle">The MicroBundle implementation type to locate.</typeparam>
+    /// <param name="bundle">Receives the first matching loaded bundle when found; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when at least one loaded bundle of the requested type exists.</returns>
     public bool TryGetBundle<TBundle>(out TBundle? bundle)
         where TBundle : class, IMicroBundle
     {
