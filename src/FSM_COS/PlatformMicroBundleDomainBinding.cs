@@ -50,9 +50,13 @@ public sealed class PlatformMicroBundleDomainBinding
         VerifiedSha256 = verifiedSha256?.ToLowerInvariant();
     }
 
+    /// <summary>Gets the canonical ontology identity associated with this platform slot.</summary>
     public string CanonicalOntology { get; }
+    /// <summary>Gets the platform-owned slot identity.</summary>
     public PlatformMicroBundleSlot PlatformSlot { get; }
+    /// <summary>Gets the Domain-owned bundle identity projected from the platform slot.</summary>
     public ulong DomainBundleId { get; }
+    /// <summary>Gets the expected version of the bound bundle.</summary>
     public string Version { get; }
     /// <summary>Gets the artifact digest verified by the platform materializer. Portable composition rejects a missing digest.</summary>
     public string? VerifiedSha256 { get; }
@@ -92,15 +96,28 @@ public sealed class PlatformMicroBundleDomainBindingSet
         _byDomainId = new ReadOnlyDictionary<ulong, PlatformMicroBundleDomainBinding>(domainIds);
     }
 
+    /// <summary>Gets all validated bindings in deterministic ontology order.</summary>
     public IReadOnlyCollection<PlatformMicroBundleDomainBinding> Bindings =>
         Array.AsReadOnly(_byOntology.Values.ToArray());
 
+    /// <summary>Attempts to find a binding by its canonical ontology identity.</summary>
+    /// <param name="canonicalOntology">The canonical ontology identity.</param>
+    /// <param name="binding">Receives the binding when found; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when a binding exists.</returns>
     public bool TryGetByOntology(string canonicalOntology, out PlatformMicroBundleDomainBinding? binding) =>
         _byOntology.TryGetValue(canonicalOntology, out binding);
 
+    /// <summary>Attempts to find a binding by its platform slot identity.</summary>
+    /// <param name="slot">The platform slot identity.</param>
+    /// <param name="binding">Receives the binding when found; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when a binding exists.</returns>
     public bool TryGetByPlatformSlot(PlatformMicroBundleSlot slot, out PlatformMicroBundleDomainBinding? binding) =>
         _bySlot.TryGetValue(slot.Value, out binding);
 
+    /// <summary>Attempts to find a binding by its Domain bundle identity.</summary>
+    /// <param name="domainBundleId">The Domain bundle identity.</param>
+    /// <param name="binding">Receives the binding when found; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when a binding exists.</returns>
     public bool TryGetByDomainBundleId(ulong domainBundleId, out PlatformMicroBundleDomainBinding? binding) =>
         _byDomainId.TryGetValue(domainBundleId, out binding);
 
