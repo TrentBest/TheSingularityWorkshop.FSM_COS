@@ -1,4 +1,23 @@
 ![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
+## Live Sith activity audit — 2026-12-15 05:10 UTC
+
+### Complete branch inventory — newest first
+
+| UTC committer time | Branch | Author / committer | Latest subject | Head SHA |
+|---|---|---|---|---|
+| 2026-12-15 05:09:55 | [development](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development) | TrentBest / TrentBest | docs(experience): clarify StoryBuilder scene authorship handoff | [b52119465c121af8249cc1c239cd8df1fa144e96](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b52119465c121af8249cc1c239cd8df1fa144e96) |
+| 2026-12-14 20:48:29 | [master](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/master) | github-actions[bot] / github-actions[bot] | chore: refresh Sith policy evidence | [b2802b9a16678114ca2aa5530fa52a5e4919ec13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b2802b9a16678114ca2aa5530fa52a5e4919ec13) |
+| 2026-11-16 05:49:11 | [fix/markdown-footer-validation](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/fix/markdown-footer-validation) | TrentBest / TrentBest | fix: safely quote CiAi evidence summary fields | [1e1b139f13d049835ed02e84f75831d9c88580f5](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/1e1b139f13d049835ed02e84f75831d9c88580f5) |
+
+### Divergence, PR state, and exact-head evidence
+
+- The live inventory contains **three refs**, not the required two: `development`, `master`, and `fix/markdown-footer-validation`. Sith Policy remains **NON-COMPLIANT**; no branch or PR was changed.
+- `development` is **630 commits behind / 49 ahead of `master`**; GitHub reports divergent histories. Master-only paths are `.github/workflows/sith-policy.yml`, `DOCUMENTATION_STANDARD.md`, `README.md`, `assets/sith-policy.json`, `assets/sith-policy.svg`, and `src/FSM_COS/PlatformMicroBundleDomainBinding.cs`. The exact published-package-to-master-SHA association remains unverified. Preserve both refs for owner review; do not merge, reset, or replace either ref.
+- `fix/markdown-footer-validation` is **5 commits ahead / 443 behind `development`**. Its five unique paths remain `.github/workflows/observe-commit.yml`, `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, and `GUILLM.md`. Draft [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open and GitHub currently reports `mergeable: false`. These changes have not been declared redundant or safe to retire; owner disposition is required.
+- At the immediately preceding source checkpoint [`856e9797eb373b86888e57b19d54dd0a6da2e935`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/856e9797eb373b86888e57b19d54dd0a6da2e935), Pack/build/test [#49468147503](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49468147503) and CodeQL [#49468147454](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49468147454) passed; Sith Policy [#49468147402](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49468147402) failed on the extra branch.
+- The current documentation-only checkpoint [`b52119465c121af8249cc1c239cd8df1fa144e96`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b52119465c121af8249cc1c239cd8df1fa144e96) has Pack/build/test [#49468761274](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49468761274), CodeQL [#49468761270](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49468761270), and Sith Policy [#49468761281](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49468761281) queued/pending at capture. Pages artifact verification is running separately against site commit [`531450cfa184b6e7b3d4bf6818fdfa0aee6d166c`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/531450cfa184b6e7b3d4bf6818fdfa0aee6d166c): [#49468732299](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49468732299).
+- No Pages deployment, NuGet publication, merge, master promotion, branch deletion, or PR closure occurred.
+
 
 ## Live Sith activity audit — 2026-12-15 05:04 UTC
 
