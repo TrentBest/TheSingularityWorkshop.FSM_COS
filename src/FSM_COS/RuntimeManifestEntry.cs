@@ -7,5 +7,6 @@ public sealed record RuntimeManifestEntry(
     MicroBundleReference Reference,
     ManifestLoadStage Stage = ManifestLoadStage.Resident)
 {
+    /// <summary>Gets whether the reference is valid and the requested load stage is defined.</summary>
     public bool IsValid => Reference.IsValid && Enum.IsDefined(Stage);
 }
