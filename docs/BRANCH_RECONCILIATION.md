@@ -1,4 +1,23 @@
 <!-- The Singularity Workshop moniker -->
+
+
+## Live Sith activity audit — 2026-12-15 01:05 UTC
+
+### Complete live branch inventory — newest first
+
+| UTC committer time | Branch | Author / committer | Latest subject | Head SHA |
+|---|---|---|---|---|
+| 2026-12-15 01:02:28 | [development](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development) | TrentBest / TrentBest | docs: clarify FSM_COS validation checkpoint scope | [04c7b17873ef49646887102019ba8a7392808f64](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/04c7b17873ef49646887102019ba8a7392808f64) |
+| 2026-12-14 20:48:29 | [master](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/master) | github-actions[bot] / github-actions[bot] | chore: refresh Sith policy evidence | [b2802b9a16678114ca2aa5530fa52a5e4919ec13](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/b2802b9a16678114ca2aa5530fa52a5e4919ec13) |
+| 2026-11-16 05:49:11 | [fix/markdown-footer-validation](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/fix/markdown-footer-validation) | TrentBest / TrentBest | fix: safely quote CiAi evidence summary fields | [1e1b139f13d049835ed02e84f75831d9c88580f5](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/1e1b139f13d049835ed02e84f75831d9c88580f5) |
+
+### Reconciliation and exact-head evidence
+
+- The complete live inventory contains **three refs**: `development`, `master`, and `fix/markdown-footer-validation`. The canonical two-branch policy is not compliant.
+- Exact `development` HEAD is `04c7b17873ef49646887102019ba8a7392808f64`; exact `master` HEAD is `b2802b9a16678114ca2aa5530fa52a5e4919ec13`. Compare reports `development` 599 commits ahead of `master`, while `master` is 49 commits ahead of `development`; histories diverge. Master-only paths include `.github/workflows/sith-policy.yml`, `DOCUMENTATION_STANDARD.md`, `README.md`, `assets/sith-policy.json`, `assets/sith-policy.svg`, and `src/FSM_COS/PlatformMicroBundleDomainBinding.cs`. The published-package-to-master-SHA association remains unverified. Preserve these differences for owner review; do not merge, reset, replace, or infer release alignment from branch names.
+- [Pack and publish #49434645193](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434645193) is **queued** at exact development HEAD; [CodeQL #49434645153](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434645153) **passed** at exact HEAD; [Sith Policy #49434645167](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434645167) is **pending** at exact HEAD. [Pages #49434477247](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434477247) is queued at site/workflow SHA `a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a`; no artifact or deployment is claimed.
+- `fix/markdown-footer-validation` is **5 commits ahead / 412 behind development**. Its five changed paths are `.github/workflows/observe-commit.yml`, `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, and `GUILLM.md`. [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open/draft. The branch has not been declared redundant or safe to retire; the unique workflow/instruction changes remain for owner-reviewed disposition. No branch was deleted and PR #56 was not closed.
+- No merge, master rewrite, branch deletion, NuGet publication, or Pages deployment was performed.
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
 ## Live Sith activity audit — 2026-12-14 05:50 UTC
