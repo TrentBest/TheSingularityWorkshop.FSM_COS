@@ -1,5 +1,19 @@
 ![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
 
+## Exact-head verification refresh — 2026-12-15 01:55 UTC
+
+Latest `development` HEAD: [`ff06eef7c72e10fd590cd375ca87c4debb86d369`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/ff06eef7c72e10fd590cd375ca87c4debb86d369).
+
+- [Pack and publish #49441971358](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49441971358): **success**. `build-and-test`, `source-integration`, and `public-package-compatibility` passed. `publish_nuget` was **skipped**.
+- [CodeQL #49441971423](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49441971423): **success** at the exact same HEAD.
+- [Sith Policy #49441971452](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49441971452): **failure** because the live inventory still contains three refs: `development`, `master`, and `fix/markdown-footer-validation`. PR [#56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56) remains open/draft. Owner disposition is required; no ref or PR was changed.
+- [Pages artifact verification #49434477247](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434477247): **success** at site/workflow SHA `a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a`. Artifact `github-pages` is 17,926 bytes, SHA-256 `dc78311848ac0ab994ca51179f151bce64367eea6ac0a7f3b1324706d1cb25b2`; deployment job was **skipped**. This proves artifact assembly, not publication to Pages.
+- The previous exact-head Pack failure was caused by missing moniker SVGs in the first eight lines of two Markdown ledgers. Both headers were repaired in commits `0fe6cf7` and `ff06eef`; the repaired exact-head Pack workflow now passes.
+
+This is a documentation/verification checkpoint. It does not change the composition domain audit: FSM_COS resolves and assembles a `RuntimeAssembly`; it does not own workflow execution or scheduling. Scheduling still awaits MicroBundleDomain #19/#20; the execution adapter awaits FSM_Execution #23; the first-person presentation seam awaits Renderer #29 and Visualize #52/#53. StoryBuilder retains authority over `assembly-hall` canon and scene/beat/route identities; no StoryBuilder-authored scene/beat roster or route was found in the coordination thread. Do not invent narrative IDs or claim a deployment.
+
+No merge, release, NuGet publication, Pages deployment, master promotion, branch deletion, or PR closure occurred.
+
 ## Live implementation / Pages / policy checkpoint — 2026-12-15 01:05 UTC
 
 - Audited source/branch snapshot HEAD: [`04c7b17873ef49646887102019ba8a7392808f64`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/04c7b17873ef49646887102019ba8a7392808f64). The implementation/site source checkpoint remains `2b451a69ce08163755f7013aad5da8533e324f46`, with the proof-ladder workflow assertion at `a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a`. The live branch and implementation ledgers were then refreshed by documentation-only commits `9bb3a554c5df51929f8a9f53636b0e60dd742bb4` and `42aa3dec899e266bc36c5639c988c35a10ed1e03`; the branch inventory below is explicitly the snapshot captured before those two ledger commits.
