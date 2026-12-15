@@ -11,12 +11,19 @@ namespace TheSingularityWorkshop.FSM_COS;
 /// </remarks>
 public sealed class RuntimeManifestSchedule
 {
+    /// <summary>Default maximum number of manifest entries accepted by a schedule.</summary>
     public const int DefaultMaximumEntryCount = 10_000;
+    /// <summary>Default maximum number of dependency edges accepted by a schedule.</summary>
     public const int DefaultMaximumDependencyCount = 100_000;
 
     private readonly HashSet<ulong> _entryIds;
     private readonly Dictionary<ulong, IReadOnlyList<RuntimeManifestDependency>> _dependenciesByBundle;
 
+    /// <summary>Creates a validated, immutable snapshot of manifest entries and dependency edges.</summary>
+    /// <param name="entries">Published manifest entries; identities must be valid and unique.</param>
+    /// <param name="dependencies">Dependency edges whose endpoints must both occur in <paramref name="entries"/>.</param>
+    /// <exception cref="ArgumentNullException">An input collection is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">An input exceeds its bound or contains invalid, duplicate, missing, or cyclic graph data.</exception>
     public RuntimeManifestSchedule(
         IReadOnlyList<RuntimeManifestEntry> entries,
         IReadOnlyList<RuntimeManifestDependency> dependencies)
