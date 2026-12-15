@@ -363,7 +363,7 @@ Development source: [`aaa5a53c709b8a525e3a605ea37bc173720f844b`](https://github.
 - The captured .NET composition trace and deterministic browser exhibits remain distinct from live browser composition. The first-person 3D Assembly Hall, live browser registry, and RuntimeAssembly-to-FSM_Execution adapter remain unimplemented. StoryBuilder retains canonical destination `assembly-hall`; its scene/beat authorship and route remain StoryBuilder-owned.
 - No NuGet publication, Pages deployment, merge, release, master promotion, branch deletion, or PR closure occurred.
 
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
+
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
 
 
@@ -377,3 +377,6 @@ The documentation-only evidence-ledger commit `3ee8e821306851af6aaff04d2ecc1887c
 - [Pages artifact #49493401735](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49493401735) remains the validated artifact for unchanged site commit `2a10b6c`: 18,350 bytes, SHA-256 `96d617258b200a1f0156fbbcdb170d6b1f3d8e2be24db496720160995feeed27`. Its deploy job was skipped. This validates the current site subtree but is not a deployment or an exact-HEAD Pages run.
 - The StoryBuilder `assembly-hall` destination remains `readiness: partial` and `canonicalRoute: null`. StoryBuilder's current development head has advanced to `fcf6ce4fe8da5b996999533a4ffe92763e49f13b`; its exact-head .NET, Pages, and Sith workflows were still running/pending when checked at 08:10 UTC. Its authored-scene-beat v1 consumer boundary is recorded in [Experience Brief](EXPERIENCE_BRIEF.md) and [StoryBuilder #28](https://github.com/TrentBest/StoryBuilder/issues/28#issuecomment-7727948815). The canonical beat roster, atmosphere/continuity notes, and arrival/departure/return route remain StoryBuilder-owned and outstanding.
 - No NuGet publication, Pages deployment, merge, release, master promotion, branch deletion, or PR closure occurred.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
