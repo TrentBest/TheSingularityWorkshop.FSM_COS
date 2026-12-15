@@ -320,9 +320,6 @@ The audit is complete only when every public claim and meaningful contract has b
 
 Start with the source of truth, not the current prose: inspect `FsmCos.cs` and every public contract type; then walk the tests by behavior category. Update the matrix only when a source/test location has been verified. Where a contract is missing in the implementation, decide whether to implement it, narrow the public promise, or explicitly defer it.
 
-<!-- THE SINGULARITY WORKSHOP FOOTER -->
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
-
 ## Public API declaration audit — 2026-12-15
 
 A second declaration-to-XML-documentation scan covered the core composition, manifest, portable binding, and preparation-context source files. It found and closed ten missing member contracts without changing runtime behavior or public signatures:
@@ -351,3 +348,6 @@ A further pass across the remaining public source contracts closed fifteen missi
 The audit now includes all 27 top-level `src/FSM_COS/*.cs` files for a declaration-oriented XML-doc pass. This is still not an exhaustive semantic review of every public type/member in every build configuration: nested implementation types, conditional members, test correspondence, and generated package XML remain separate verification work. The public members inside the private `FsmCos.LoadFrame` implementation type are intentionally not treated as externally visible API.
 
 These edits are documentation-only. Exact-head Pack/build/test, source/public-package compatibility, CodeQL, benchmark evidence, and Sith policy remain pending for the new head; prior-SHA results are not inherited. The extra `fix/markdown-footer-validation` branch remains owner-controlled and untouched.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
