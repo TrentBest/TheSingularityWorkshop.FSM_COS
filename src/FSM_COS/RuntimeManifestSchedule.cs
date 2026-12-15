@@ -101,9 +101,13 @@ public sealed class RuntimeManifestSchedule
         ValidateAcyclic(ids, nameof(dependencies));
     }
 
+    /// <summary>Gets all scheduled entries in their declared order.</summary>
     public IReadOnlyList<RuntimeManifestEntry> Entries { get; }
+    /// <summary>Gets the dependency edges in their declared order.</summary>
     public IReadOnlyList<RuntimeManifestDependency> Dependencies { get; }
+    /// <summary>Gets entries that have no prerequisite edges.</summary>
     public IReadOnlyList<RuntimeManifestEntry> IndependentEntries { get; }
+    /// <summary>Gets entries that declare one or more prerequisites.</summary>
     public IReadOnlyList<RuntimeManifestEntry> DependencyEntries { get; }
 
     /// <summary>Gets the prerequisites for a bundle in original edge order.</summary>
@@ -113,6 +117,12 @@ public sealed class RuntimeManifestSchedule
             ? dependencies
             : Array.Empty<RuntimeManifestDependency>();
 
+    /// <summary>Determines whether every prerequisite of a scheduled bundle is loaded.</summary>
+    /// <param name="bundleId">The scheduled bundle identity.</param>
+    /// <param name="isLoaded">Callback that reports whether a dependency identity is loaded.</param>
+    /// <returns><see langword="true"/> when all prerequisites are loaded.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="isLoaded"/> is <see langword="null"/>.</exception>
+    /// <exception cref="KeyNotFoundException">The bundle identity is not in the schedule.</exception>
     public bool IsDependencyReady(ulong bundleId, Func<ulong, bool> isLoaded)
     {
         ArgumentNullException.ThrowIfNull(isLoaded);
