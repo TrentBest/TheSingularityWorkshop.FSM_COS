@@ -1972,6 +1972,16 @@ public sealed class FsmCosTests
         Assert.Same(bundle, assembly.Bundles[0]);
     }
     [Fact]
+    public void Runtime_composition_phase_values_remain_stable_public_identifiers()
+    {
+        Assert.Equal(0, (int)RuntimeCompositionPhase.RequestValidation);
+        Assert.Equal(1, (int)RuntimeCompositionPhase.DependencyResolution);
+        Assert.Equal(2, (int)RuntimeCompositionPhase.BundleLoading);
+        Assert.Equal(3, (int)RuntimeCompositionPhase.Arbitration);
+        Assert.Equal(4, (int)RuntimeCompositionPhase.ProviderPreparation);
+    }
+
+    [Fact]
     public void TryExecute_returns_assembly_on_success()
     {
         var result = new FsmCos(new TestCatalog(new TestBundle(1)))
