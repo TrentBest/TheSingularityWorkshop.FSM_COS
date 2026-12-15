@@ -18,6 +18,7 @@ public sealed class ArbitrationContext : IMicroBundleArbitrationContext
         ExperienceContext = experienceContext;
     }
 
+    /// <summary>Gets the runtime identity associated with the current arbitration pass.</summary>
     public ulong RuntimeId { get; }
 
     /// <summary>Optional host FSM_API state context supplied for this composition.</summary>
