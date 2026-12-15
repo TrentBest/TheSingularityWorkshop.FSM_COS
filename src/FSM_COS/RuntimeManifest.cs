@@ -30,6 +30,11 @@ public sealed record RuntimeManifest(
     SemanticIntent? Intent = null)
 #endif
 {
+    /// <summary>Creates a runtime manifest with no root bundles.</summary>
+    /// <param name="runtimeId">The identity assigned to the runtime.</param>
+    /// <param name="experienceContext">Optional host-supplied experience context.</param>
+    /// <param name="intent">Optional semantic intent associated with the request.</param>
+    /// <returns>An empty manifest carrying the supplied runtime metadata.</returns>
     public static RuntimeManifest Empty(
         ulong runtimeId,
         IStateContext? experienceContext = null,
