@@ -1,4 +1,17 @@
 <!-- The Singularity Workshop moniker -->
+
+
+## Live implementation / Pages / policy checkpoint — 2026-12-15 01:05 UTC
+
+- Current `development` HEAD: [`04c7b17873ef49646887102019ba8a7392808f64`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/04c7b17873ef49646887102019ba8a7392808f64). This is the current documentation-ledger commit; the implementation/site source checkpoint remains `2b451a69ce08163755f7013aad5da8533e324f46`, with the proof-ladder workflow assertion at `a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a`.
+- [FSM_COS Pages #49434477247](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434477247): **queued** at `a41dc7e`; no artifact result or deployment is claimed.
+- [Pack and publish #49434645193](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434645193): **queued** at current HEAD `04c7b17`; build-and-test, source-integration, and public-package-compatibility jobs are queued. NuGet publication remains disabled/skipped by policy.
+- [CodeQL #49434645153](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434645153): **success** at exact current HEAD `04c7b17`.
+- [Sith Policy #49434645167](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434645167): **pending** at exact current HEAD `04c7b17`; the live branch inventory still has three refs, so the two-branch policy is not yet compliant.
+- Live branches: `development` = `04c7b17873ef49646887102019ba8a7392808f64`; `master` = `b2802b9a16678114ca2aa5530fa52a5e4919ec13`; extra `fix/markdown-footer-validation` = `1e1b139f13d049835ed02e84f75831d9c88580f5`. Relative to development, master is 49 commits ahead / 599 behind; the extra branch is 5 ahead / 412 behind. The extra branch changes `.github/workflows/observe-commit.yml`, `AGENTS.md`, `CiAiLLM.md`, `FiAiLLM.md`, and `GUILLM.md`; draft PR #56 remains owner-controlled. No branch, PR, or history was modified.
+- StoryBuilder [coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) still identifies `assembly-hall` as the canonical FSM_COS destination. The latest FSM_COS request for authored arrival/scene/beat identities and entrance → Assembly Hall → downstream consumer → return-to-Workshop route has no StoryBuilder-authored response in the inspected thread. The Shipyard Crane remains an exhibit, not a new destination.
+- Source review confirms the implemented composition boundary includes dependency-closure resolution, bounded arbitration/resource limits, staged manifests, portable identity binding, optional consumer-scoped provider preparation, and runtime-experience registration/selection. The `RuntimeAssembly` → FSM_Execution adapter remains an explicit cross-repository gap; the first-person 3D scene remains planned pending Renderer/Visualize observer-to-presentation integration.
+- This is a live evidence snapshot, not a complete public-member/source-to-test audit or release-readiness declaration. No Pages deployment, NuGet publication, merge, master promotion, branch deletion, or PR closure was performed.
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
 ## Implementation and Pages checkpoint — 2026-12-15 UTC
