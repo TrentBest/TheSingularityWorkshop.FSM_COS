@@ -41,6 +41,11 @@ internal class MicroBundlePreparationContext : IMicroBundlePreparationContext
     /// <summary>Gets the immutable provider declarations discovered across the resolved dependency closure.</summary>
     public IReadOnlyList<MicroBundleProviderReference> Providers => _providers;
 
+    /// <summary>Attempts to resolve a provider only when its exact declaration belongs to the resolved closure.</summary>
+    /// <typeparam name="TProvider">The provider contract type requested by the preparing bundle.</typeparam>
+    /// <param name="reference">The provider declaration, including its owner and exact versions.</param>
+    /// <param name="provider">Receives the resolved provider when successful; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when the declaration is valid and the configured resolver supplies a provider.</returns>
     public virtual bool TryGetProvider<TProvider>(
         MicroBundleProviderReference reference,
         out TProvider? provider)
@@ -109,6 +114,11 @@ internal sealed class ConsumerScopedMicroBundlePreparationContext :
     /// <summary>Gets the exact bundle identity whose preparation callback is currently executing.</summary>
     public MicroBundleRequesterReference Requester { get; }
 
+    /// <summary>Attempts to resolve a provider using the exact identity of the currently preparing consumer.</summary>
+    /// <typeparam name="TProvider">The provider contract type requested by the preparing bundle.</typeparam>
+    /// <param name="reference">The provider declaration, including its owner and exact versions.</param>
+    /// <param name="provider">Receives the resolved provider when successful; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when the consumer-scoped resolver supplies the declared provider.</returns>
     public override bool TryGetProvider<TProvider>(
         MicroBundleProviderReference reference,
         out TProvider? provider)
