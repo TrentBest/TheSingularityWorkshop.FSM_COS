@@ -1,6 +1,19 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
 
+## Current exact-head audit checkpoint — 2026-12-15 UTC
+
+- Current `development` HEAD: [`2b451a69ce08163755f7013aad5da8533e324f46`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/2b451a69ce08163755f7013aad5da8533e324f46).
+- The README now describes the existing Pages destination as an interactive technical portal rather than a static guide. The Assembly Hall landing page adds a three-part proof ladder: captured .NET trace, illustrative nine-stage Shipyard Crane fixture, and the still-planned first-person 3D experience.
+- The Pages workflow now asserts the presence of all three proof labels. Exact artifact verification is queued at site/workflow commit [`a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a`](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/a41dc7ef600d7bf6bfb883e6180f95a9bc38d10a): [Pages run #49434477247](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434477247). The README-only follow-up commit does not change the site or workflow.
+- Latest-head package/build/test validation is queued: [Pack and publish #49434481323](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434481323). Latest-head CodeQL is queued: [#49434481217](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434481217). Latest-head Sith Policy is pending: [#49434481204](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49434481204). No result is claimed until each run completes.
+- The last successful Pages artifact remains [run #49209904065](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49209904065) at site revision `5b4b95df61d9aa1245344b1e60e532a6b2c1e808`; the current proof-ladder revision still requires its queued exact-source artifact verification. Deployment was skipped in the earlier run; no current Pages deployment is claimed.
+- The first-person 3D scene remains unimplemented pending the agreed Renderer observer/presentation seam and Visualize host-controlled observer contract ([Renderer #29](https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29), [Visualize #52](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52), [Visualize #53](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/53)). The separate RuntimeAssembly execution adapter remains open in [FSM_Execution #23](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/23).
+- StoryBuilder coordination was refreshed in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7719411016). The canonical destination remains `assembly-hall`; StoryBuilder owns scene/beat identities, atmosphere, continuity, and visitor routing. FSM_COS does not create competing canon.
+- Sith Policy remains owner-controlled: `fix/markdown-footer-validation` still exists alongside `development` and `master`, with stale draft [PR #56](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/pull/56). No branch deletion, PR closure, merge, master promotion, NuGet publication, or Pages deployment occurred.
+- The complete declaration/member inventory and exhaustive source-to-test audit remain open. This checkpoint records verified state and queued work; it is not a release-readiness declaration.
+
+
 ## Source-to-test alignment checkpoint — 2026-12-14 06:35 UTC
 
 - Audited implementation commit: [9047506fd84ae22dceba65195fde7e7697cf7cb8](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/9047506fd84ae22dceba65195fde7e7697cf7cb8).
