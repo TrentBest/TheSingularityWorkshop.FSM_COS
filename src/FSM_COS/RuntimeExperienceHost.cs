@@ -12,6 +12,10 @@ public sealed class RuntimeExperienceHost
 {
     private readonly IFsmCos _composer;
 
+    /// <summary>Creates a host coordinator for composing and retaining runtime assemblies.</summary>
+    /// <param name="composer">Composition engine used to produce runtime assemblies.</param>
+    /// <param name="registry">Optional registry to use; a new registry is created when omitted.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="composer"/> is <see langword="null"/>.</exception>
     public RuntimeExperienceHost(IFsmCos composer, RuntimeExperienceRegistry? registry = null)
     {
         _composer = composer ?? throw new ArgumentNullException(nameof(composer));
