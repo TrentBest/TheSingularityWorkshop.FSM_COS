@@ -15,6 +15,11 @@ public sealed class RuntimeManifestLoadPlan
     private readonly Dictionary<ulong, MicroBundleRuntimeState> _states;
     private readonly RuntimeManifestSchedule? _schedule;
 
+    /// <summary>Creates a host-reported load-state tracker for a validated set of published entries.</summary>
+    /// <param name="entries">Published entries to track; identities must be valid and unique.</param>
+    /// <param name="schedule">Optional dependency schedule used to enforce prerequisite-first loaded-state transitions.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="entries"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">Entries exceed the supported bound, contain invalid or duplicate identities, or disagree with the supplied schedule.</exception>
     public RuntimeManifestLoadPlan(
         IReadOnlyList<RuntimeManifestEntry> entries,
         RuntimeManifestSchedule? schedule = null)
