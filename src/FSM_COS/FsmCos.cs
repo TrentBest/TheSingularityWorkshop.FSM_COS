@@ -61,6 +61,12 @@ public sealed partial class FsmCos : IFsmCos
         _maximumConfigurationBytes = maximumConfigurationBytes;
     }
 
+    /// <summary>Composes a runtime from the requested manifest and optional external configuration.</summary>
+    /// <param name="manifest">The runtime manifest describing root bundles and composition metadata.</param>
+    /// <param name="configurationSource">Optional source of external bundle configuration.</param>
+    /// <returns>The fully composed runtime assembly.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="manifest"/> is <see langword="null"/>.</exception>
+    /// <exception cref="InvalidOperationException">Validation, dependency resolution, loading, provider preparation, or arbitration fails.</exception>
     public RuntimeAssembly Execute(
         RuntimeManifest manifest,
         IMicroBundleConfigurationSource? configurationSource = null)
