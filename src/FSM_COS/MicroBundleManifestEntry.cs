@@ -7,6 +7,9 @@ namespace TheSingularityWorkshop.FSM_COS;
 /// </summary>
 public readonly record struct MicroBundleManifestEntry
 {
+    /// <summary>Creates a legacy manifest entry pinned to a bundle ID and version, without a content hash.</summary>
+    /// <param name="bundleId">The non-zero MicroBundle identifier.</param>
+    /// <param name="version">The required artifact version.</param>
     public MicroBundleManifestEntry(ulong bundleId, string version)
         : this(bundleId, version, null)
     {
@@ -35,7 +38,9 @@ public readonly record struct MicroBundleManifestEntry
 #pragma warning restore CA1308
     }
 
+    /// <summary>Gets the non-zero MicroBundle identifier.</summary>
     public ulong BundleId { get; }
+    /// <summary>Gets the required artifact version.</summary>
     public string Version { get; }
 
     /// <summary>Gets the expected SHA-256 hash, or null for a legacy version-only entry.</summary>
