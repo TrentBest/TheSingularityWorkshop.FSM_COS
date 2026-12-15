@@ -8,6 +8,8 @@ namespace TheSingularityWorkshop.FSM_COS;
 /// </summary>
 public readonly record struct PlatformMicroBundleSlot
 {
+    /// <summary>Creates a platform-local slot value.</summary>
+    /// <param name="value">The non-zero slot number; zero is reserved.</param>
     public PlatformMicroBundleSlot(ulong value)
     {
         if (value == 0)
@@ -16,6 +18,7 @@ public readonly record struct PlatformMicroBundleSlot
         Value = value;
     }
 
+    /// <summary>Gets the non-zero platform-local slot number.</summary>
     public ulong Value { get; }
 }
 
@@ -24,6 +27,9 @@ public readonly record struct PlatformMicroBundleSlot
 /// </summary>
 public sealed class PlatformMicroBundleSlotSnapshot
 {
+    /// <summary>Creates an immutable snapshot after validating unique ontology and slot assignments.</summary>
+    /// <param name="revision">The non-negative persisted revision.</param>
+    /// <param name="assignments">The ontology-to-slot assignments to copy and validate.</param>
     public PlatformMicroBundleSlotSnapshot(
         long revision,
         IReadOnlyDictionary<string, PlatformMicroBundleSlot> assignments)
@@ -49,7 +55,9 @@ public sealed class PlatformMicroBundleSlotSnapshot
         Assignments = new ReadOnlyDictionary<string, PlatformMicroBundleSlot>(copy);
     }
 
+    /// <summary>Gets the persisted snapshot revision.</summary>
     public long Revision { get; }
+    /// <summary>Gets the immutable ontology-to-platform-slot assignments.</summary>
     public IReadOnlyDictionary<string, PlatformMicroBundleSlot> Assignments { get; }
 }
 
@@ -59,6 +67,7 @@ public sealed class PlatformMicroBundleSlotSnapshot
 /// </summary>
 public interface IPlatformMicroBundleSlotStore
 {
+    /// <summary>Reads the latest persisted snapshot, returning an empty revision-zero snapshot when none exists.</summary>
     PlatformMicroBundleSlotSnapshot Read();
 
     /// <summary>
@@ -83,9 +92,13 @@ public sealed class PlatformMicroBundleSlotIndex
     private const int MaximumWriteAttempts = 64;
     private readonly IPlatformMicroBundleSlotStore _store;
 
+    /// <summary>Creates an index backed by the supplied durable compare-and-swap store.</summary>
+    /// <param name="store">The platform-local slot snapshot store.</param>
     public PlatformMicroBundleSlotIndex(IPlatformMicroBundleSlotStore store) =>
         _store = store ?? throw new ArgumentNullException(nameof(store));
 
+    /// <summary>Returns the stable platform-local slot for one canonical ontology, assigning it if absent.</summary>
+    /// <param name="canonicalOntology">The canonical ontology identity to resolve.</param>
     public PlatformMicroBundleSlot ResolveOrAssign(string canonicalOntology) =>
         ResolveOrAssignMany([canonicalOntology])[canonicalOntology];
 
@@ -183,6 +196,10 @@ public sealed class PlatformMicroBundleSlotIndex
         return new ReadOnlyDictionary<string, PlatformMicroBundleSlot>(result);
     }
 
+    /// <summary>Attempts to resolve an existing platform-local slot without creating a new assignment.</summary>
+    /// <param name="canonicalOntology">The canonical ontology identity to resolve.</param>
+    /// <param name="slot">Receives the existing slot when found.</param>
+    /// <returns><see langword="true"/> when an assignment exists; otherwise, <see langword="false"/>.</returns>
     public bool TryResolve(string canonicalOntology, out PlatformMicroBundleSlot slot)
     {
         ValidateCanonicalOntology(canonicalOntology);
