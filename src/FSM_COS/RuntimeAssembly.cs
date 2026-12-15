@@ -35,9 +35,13 @@ public sealed class RuntimeAssembly
 #endif
     }
 
+    /// <summary>Gets the identity of the runtime represented by this assembly.</summary>
     public ulong RuntimeId { get; }
+    /// <summary>Gets the loaded bundles in dependency-safe composition order.</summary>
     public IReadOnlyList<IMicroBundle> Bundles { get; }
+    /// <summary>Gets the loaded bundles; equivalent to <see cref="Bundles"/>.</summary>
     public IReadOnlyList<IMicroBundle> LoadedBundles => Bundles;
+    /// <summary>Gets the number of arbitration rounds performed during composition.</summary>
     public int ArbitrationRounds { get; }
 
     /// <summary>Gets the semantic interaction intent carried by the runtime request, when one was supplied.</summary>
@@ -59,6 +63,10 @@ public sealed class RuntimeAssembly
         ResolvedConfigurations.TryGetValue(bundleId, out configuration);
 
 #endif
+    /// <summary>Attempts to retrieve a loaded bundle by its runtime identity.</summary>
+    /// <param name="bundleId">The identity of the bundle to find.</param>
+    /// <param name="bundle">Receives the bundle when found; otherwise <see langword="null"/>.</param>
+    /// <returns><see langword="true"/> when a loaded bundle with the requested identity exists.</returns>
     public bool TryGetBundle(ulong bundleId, out IMicroBundle? bundle)
     {
         bundle = Bundles.FirstOrDefault(candidate => candidate.Id == bundleId);
