@@ -45,6 +45,9 @@ for (const [id, label] of [
   ["success", "Commission a ship"],
   ["missing", "Missing cargo"],
   ["cycle", "Crossed rigging"],
+  ["missing-root", "Requested root missing"],
+  ["version-mismatch", "Wrong cargo version"],
+  ["invalid-manifest", "Invalid work order"],
   ["exhaustion", "Crane budget exhausted"]
 ]) {
   const button = element("button", "scenario-button", label);
