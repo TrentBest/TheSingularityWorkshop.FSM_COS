@@ -17,7 +17,7 @@ test("successful fixture reaches the host handoff boundary without executing it"
 });
 
 test("provider preparation is disclosed but never simulated by the browser fixtures", () => {
-  for (const scenarioId of ["success", "missing", "cycle", "exhaustion"]) {
+  for (const scenarioId of ["success", "missing", "cycle", "exhaustion", "missing-root", "version-mismatch", "invalid-manifest"]) {
     const sequence = buildShipyardSequence(scenarioId);
     assert.equal(sequence.stages[4].id, "provider-preparation");
     assert.equal(sequence.stages[4].state, "not-exercised");
@@ -39,4 +39,21 @@ test("arbitration exhaustion preserves the resolved load plan but blocks commiss
   assert.equal(sequence.stages[6].state, "blocked");
   assert.equal(sequence.stages[7].state, "blocked");
   assert.equal(sequence.runtimeAssemblyCreated, false);
+});
+
+test("missing roots, wrong versions, and invalid manifests stop at intake", () => {
+  for (const [scenarioId, expectedOutcome] of [
+    ["missing-root", "missing-root"],
+    ["version-mismatch", "version-mismatch"],
+    ["invalid-manifest", "invalid-manifest"]
+  ]) {
+    const sequence = buildShipyardSequence(scenarioId);
+    assert.equal(sequence.outcome, expectedOutcome);
+    assert.equal(sequence.stages[2].state, "blocked");
+    assert.equal(sequence.stages[3].state, "blocked");
+    assert.equal(sequence.stages[5].state, "blocked");
+    assert.equal(sequence.stages[7].state, "blocked");
+    assert.equal(sequence.stages[8].state, "not-reached");
+    assert.equal(sequence.runtimeAssemblyCreated, false);
+  }
 });
