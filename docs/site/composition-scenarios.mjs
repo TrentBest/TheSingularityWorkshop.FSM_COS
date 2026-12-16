@@ -44,6 +44,42 @@ const SCENARIOS = Object.freeze([
       Object.freeze({ bundleId: 40, name: "Coordinator", version: "1.0.0", dependencies: Object.freeze([]) })
     ]),
     arbitration: Object.freeze({ requiredRounds: 4, maximumRounds: 2 })
+  }),
+  Object.freeze({
+    id: "missing-root",
+    title: "Requested root missing",
+    description: "The manifest requests a capability that the host catalog does not contain.",
+    runtimeId: 4105,
+    roots: Object.freeze([{ bundleId: 50, version: "1.0.0" }]),
+    catalog: Object.freeze([
+      Object.freeze({ bundleId: 51, name: "Unrelated capability", version: "1.0.0", dependencies: Object.freeze([]) })
+    ]),
+    arbitration: Object.freeze({ requiredRounds: 1, maximumRounds: 5 })
+  }),
+  Object.freeze({
+    id: "version-mismatch",
+    title: "Requested version mismatch",
+    description: "The host catalog resolves the requested identity but supplies a different version.",
+    runtimeId: 4106,
+    roots: Object.freeze([{ bundleId: 60, version: "2.0.0" }]),
+    catalog: Object.freeze([
+      Object.freeze({ bundleId: 60, name: "Versioned capability", version: "1.0.0", dependencies: Object.freeze([]) })
+    ]),
+    arbitration: Object.freeze({ requiredRounds: 1, maximumRounds: 5 })
+  }),
+  Object.freeze({
+    id: "invalid-manifest",
+    title: "Invalid manifest",
+    description: "The manifest repeats a requested root identity and must be rejected before dependency resolution.",
+    runtimeId: 4107,
+    roots: Object.freeze([
+      { bundleId: 70, version: "1.0.0" },
+      { bundleId: 70, version: "1.0.0" }
+    ]),
+    catalog: Object.freeze([
+      Object.freeze({ bundleId: 70, name: "Repeated capability", version: "1.0.0", dependencies: Object.freeze([]) })
+    ]),
+    arbitration: Object.freeze({ requiredRounds: 1, maximumRounds: 5 })
   })
 ]);
 
