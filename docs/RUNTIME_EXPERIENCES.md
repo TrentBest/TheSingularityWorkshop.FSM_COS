@@ -83,7 +83,7 @@ Do not depict `TryActivate` as starting a game, launching an application, or exe
 
 - Implementation: `src/FSM_COS/RuntimeExperienceHost.cs` and `src/FSM_COS/RuntimeExperienceRegistry.cs`.
 - Contract tests: `tests/FSM_COS.Tests/RuntimeExperienceRegistryTests.cs`.
-- The tests cover retaining and switching between multiple assemblies, duplicate identity rejection before a second bundle load, reservation release after failed composition, failed activation preserving selection, removal semantics, immutable membership snapshots, and host composition-before-activation.
+- The tests cover retaining and switching between multiple assemblies, duplicate identity rejection before a second bundle load (including rejection of direct registry registration while a host reservation is held), reservation release after failed composition, failed activation preserving selection, removal semantics, immutable membership snapshots, and host composition-before-activation.
 - See [Architecture](ARCHITECTURE.md), [Domain](DOMAIN.md), and [Runtime Boundary](RUNTIME_BOUNDARY.md) for the neighboring ownership boundaries.
 
 
