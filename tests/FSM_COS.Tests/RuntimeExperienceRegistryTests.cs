@@ -289,6 +289,7 @@ public sealed class RuntimeExperienceRegistryTests
         {
             Assert.True(bundle.WaitUntilLoadEntered(TimeSpan.FromSeconds(5)));
             Assert.Throws<InvalidOperationException>(() => host.ComposeAndRegister(manifest));
+            Assert.False(host.Registry.TryRegister(ComposeEmpty(505)));
             Assert.Equal(1, bundle.LoadCalls);
         }
         finally
