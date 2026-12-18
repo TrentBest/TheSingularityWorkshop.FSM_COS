@@ -142,13 +142,49 @@ jobs:
           print(f"Jazz Hands verified on {len(pages)} published HTML page(s).")
           PY
 
+      - name: Stamp source revision onto every published HTML page
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          sha = os.environ["SOURCE_SHA"]
+          branch = os.environ["SOURCE_BRANCH"]
+          if len(sha) != 40 or any(char not in "0123456789abcdef" for char in sha.lower()):
+              raise SystemExit("GitHub did not provide a full commit SHA.")
+          if not branch:
+              raise SystemExit("GitHub did not provide a source branch.")
+          style = """<style id=\"fsm-cos-build-provenance-style\">#fsm-cos-build-provenance{position:fixed;right:12px;bottom:12px;z-index:2147483000;padding:8px 11px;border:1px solid #75e3ed;border-radius:999px;background:rgba(10,14,25,.94);color:#dffaff;box-shadow:0 0 22px #75e3ed22;font:700 10px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em}#fsm-cos-build-provenance code{color:#75e3ed}@media(max-width:520px){#fsm-cos-build-provenance{right:7px;bottom:7px;font-size:9px}}</style>"""
+          stamp = f'<aside id="fsm-cos-build-provenance" title="Source revision: {sha}" aria-label="Published build from {branch}, commit {sha}">BUILD <code>{sha[:12]}</code> · {branch}</aside>'
+          pages = list(Path("docs/site").rglob("*.html"))
+          if not pages:
+              raise SystemExit("No HTML pages found under docs/site.")
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              if "</head>" not in html or "</body>" not in html:
+                  raise SystemExit(f"Cannot stamp provenance into malformed page: {page}")
+              if 'id="fsm-cos-build-provenance"' in html:
+                  raise SystemExit(f"Unexpected pre-existing provenance stamp in clean build: {page}")
+              html = html.replace("</head>", style + chr(10) + "</head>", 1)
+              html = html.replace("</body>", stamp + chr(10) + "</body>", 1)
+              page.write_text(html, encoding="utf-8")
+          print(f"Stamped {len(pages)} HTML page(s) with source revision {sha}.")
+          PY
+          grep -R -q "${GITHUB_SHA:0:12}" docs/site --include='*.html'
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs/site
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
+    # A push deploys only when its commit message carries the explicit [deploy-pages] authorization marker.
+    # Manual dispatch remains opt-in through deploy=true. Ordinary development pushes only verify artifacts.
+    if: github.ref == 'refs/heads/development' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy-pages]')) || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
     needs: verify
     permissions:
       pages: write
