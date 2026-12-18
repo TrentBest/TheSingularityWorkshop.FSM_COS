@@ -17,6 +17,7 @@ Start with the concept before learning the vocabulary.
 - [Runtime Boundary](docs/RUNTIME_BOUNDARY.md) — the contract between composition and the host.
 - [Workshop Repository Guide](docs/WORKSHOP_REPOSITORIES.md) — which neighboring package owns which concern.
 - [Repository Experience Brief](docs/EXPERIENCE_BRIEF.md) — the first-person 3D Assembly Hall direction, spatial grammar, evidence classifications, and current static-site limits.
+- [Pages Publication and Evidence](docs/PAGES_PUBLICATION.md) — owner-gated deployment controls, verification scope, provenance stamps, and the latest verified publication.
 
 ## 02 — Why is it designed this way?
 
