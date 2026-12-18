@@ -184,7 +184,7 @@ jobs:
   deploy:
     # A push deploys only when its commit message carries the explicit [deploy-pages] authorization marker.
     # Manual dispatch remains opt-in through deploy=true. Ordinary development pushes only verify artifacts.
-    if: github.ref == 'refs/heads/development' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy-pages]')) || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
+    if: github.ref == 'refs/heads/development' && ((github.event_name == 'push' && github.actor == 'TrentBest' && contains(github.event.head_commit.message, '[deploy-pages]')) || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
     needs: verify
     permissions:
       pages: write
