@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" /></a></p>
+
 # FSM_COS Pages publication and evidence
 
 ## Publication boundary
@@ -42,3 +45,8 @@ At the verified source checkpoint, the branch inventory is exactly `development`
 The published destination is the existing static, interactive technical portal: a captured .NET trace inspector, seven deterministic composition/failure fixtures, an illustrative runtime-registry model, and a nine-stage Shipyard Crane operator console. The browser scenario model does not execute MicroBundles or create a production RuntimeAssembly.
 
 The first-person 3D Assembly Hall remains planned work tracked in [FSM_COS #61](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/61). StoryBuilder coordinates the shared visitor journey and authored scene beats for the existing `assembly-hall` destination; FSM_COS retains ownership of composition semantics, implementation, and technical evidence. See [StoryBuilder #28](https://github.com/TrentBest/StoryBuilder/issues/28) and the [Experience Brief](EXPERIENCE_BRIEF.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
