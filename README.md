@@ -120,6 +120,7 @@ You do not need to read the whole documentation set before building.
 - **See what the kernel does:** [Living Gallery](docs/GALLERY.md).
 - **Check a specific contract or boundary:** use the [documentation index](DOCUMENTATION_INDEX.md) to open the relevant reference when you need it.
 - **Follow the shared publication, theory, and graphics rules:** [Workshop Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md).
+- **Check Pages publication controls and evidence:** [Pages publication guide](docs/PAGES_PUBLICATION.md).
 - **Check release and trust limits:** [Alpha.7 candidate notes](docs/releases/0.1.0-alpha.7.md) · [Security](SECURITY.md).
 
 ---
