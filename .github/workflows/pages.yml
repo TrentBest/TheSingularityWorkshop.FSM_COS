@@ -118,7 +118,7 @@ jobs:
           grep -q 'shipyard-crane-ui.mjs' docs/site/index.html
           grep -q 'ILLUSTRATIVE BROWSER SIMULATION' docs/site/index.html
           grep -q 'The crane does not lift until the load is proven' docs/site/index.html
-          if grep -Fq '\\n<script type="module"' docs/site/index.html; then
+          if grep -Fq '\n<script type="module"' docs/site/index.html; then
             echo "Literal escaped newline found between module script elements." >&2
             exit 1
           fi
