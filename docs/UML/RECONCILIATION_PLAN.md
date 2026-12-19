@@ -11,18 +11,19 @@ This plan is an implementation ledger, not a claim that the work is already comp
 
 ## Decision: reconcile in place, preserve useful work
 
-Do not delete and recreate the UML tree wholesale. The current tree has companion Markdown pages for the 24 core C# source files, a limited set of SVG diagrams, focused view specifications, and a manual coverage inventory. Reuse verified content and migrate artifacts deliberately. Replace or retire an individual artifact only when its replacement is validated and its inbound links have been reconciled.
+Do not delete and recreate the UML tree wholesale. The current tree has companion Markdown pages for all 27 core C# source files, a limited set of SVG diagrams, focused view specifications, and a manual coverage inventory. The companion-presence count is a file-level measure, not a declaration-level completeness claim. Reuse verified content and migrate artifacts deliberately. Replace or retire an individual artifact only when its replacement is validated and its inbound links have been reconciled.
 
 The canonical target families are defined in [the Artifact Catalog](Standard/ARTIFACT_CATALOG.md). Existing `ClassDiagram/`, `src/`, and `tests/` locations remain valid during reconciliation; avoid a broad move that creates link churn before the target inventory is real.
 
 ## Baseline observed
 
-- The core project tree contains 20 C# source files.
-- The current UML inventory reports companion pages for all 24 source files and UML-neighborhood companions for the declarations represented by those files.
+- The current `src/FSM_COS/` tree contains 27 C# source files.
+- The current UML inventory reports companion Markdown pages and UML-neighborhood companions for all 27 source files. This is file-level presence only; it does not establish that every declaration in a multi-type or nested source file has a dedicated, semantically complete diagram.
 - Dedicated SVGs exist for only a small subset of the source surface; presence alone does not prove that a diagram satisfies the new layout, semantic-relationship, provenance, accessibility, or visual-review requirements.
 - Sequence, activity/control-flow, state/lifecycle, use-case, architecture, data-lineage, and traceability coverage is described as partial in the current inventory.
+- A CI-enforced file-level companion-presence check exists (`scripts/verify_uml_file_coverage.py`); it does not parse compiler declarations, verify semantic relationships, or detect stale diagram content.
 - The repository does not currently claim a repository-wide source-derived generator or stale-output CI gate.
-- No build or CI result is implied by this manual tree inspection.
+- These counts come from the current source/document tree inventory, not compiler-backed declaration analysis; no build or CI result is implied by this manual inspection.
 
 Recheck this baseline whenever the source revision changes. Do not treat the counts above as compiler-derived declaration coverage: one source file can contain multiple or nested declarations.
 
