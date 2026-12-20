@@ -5,6 +5,7 @@ on:
     branches: [development]
     paths:
       - "docs/site/**"
+      - "tests/Pages/**"
       - ".github/workflows/pages.yml"
   pull_request:
     branches: [development]
