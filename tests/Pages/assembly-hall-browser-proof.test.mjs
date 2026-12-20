@@ -16,7 +16,7 @@ test("Assembly Hall browser fixture is an exporter-produced Visualize v1 frame",
   assert.equal(submission.geometries.length, 1);
   assert.equal(submission.materials.length, 3);
   assert.ok(submission.commands.every(command => command.entityId > 0 && command.partId > 0));
-  assert.ok(submission.commands.every(command => ["interactive", "near"].includes(command.representation)));
+  assert.ok(submission.commands.every(command => ["interactive", "near"].includes(command.representation)));\n  assert.ok(submission.commands.some(command => command.representation === "interactive"));\n  assert.ok(submission.commands.some(command => command.representation === "near"));
 });
 
 test("Assembly Hall proof preserves StoryBuilder identity and honest maturity boundaries", () => {
