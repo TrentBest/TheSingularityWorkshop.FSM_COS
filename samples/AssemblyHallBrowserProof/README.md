@@ -1,6 +1,6 @@
 # Assembly Hall browser frame proof
 
-This sample builds the first bounded Assembly Hall scene slice: the StoryBuilder-authored threshold and Host Intake station.
+This sample builds the first bounded Assembly Hall scene slice: the StoryBuilder-authored threshold and Host Intake station. At build time, the C# proof reads the checked-in StoryBuilder JSON and takes its scene/revision/beat identities from that file; it does not maintain a parallel set of narrative IDs.
 
 ## Ownership and data path
 
