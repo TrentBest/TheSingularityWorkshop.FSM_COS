@@ -7,10 +7,29 @@ using TheSingularityWorkshop.Visualize.GPU;
 
 const string sourceId = "FSM_COS.AssemblyHall.SceneFixture";
 const long sourceRevision = 1;
-const string sceneId = "10000000-0000-4000-8000-000000000002";
-const string sceneRevisionId = "10000000-0000-4000-8000-000000000003";
-const string thresholdBeatId = "20000000-0000-4000-8000-000000000001";
-const string intakeBeatId = "20000000-0000-4000-8000-000000000002";
+var storyBuilderManifestPath = Path.GetFullPath("docs/site/data/assembly-hall.storybuilder.v1.json");
+using var storyBuilderDocument = JsonDocument.Parse(await File.ReadAllTextAsync(storyBuilderManifestPath));
+var storyBuilderManifest = storyBuilderDocument.RootElement;
+if (storyBuilderManifest.GetProperty("schema").GetString() != "storybuilder.authored-scene-beat.v1" ||
+    storyBuilderManifest.GetProperty("status").GetString() != "readyForReview")
+{
+    throw new InvalidOperationException("The checked-in StoryBuilder Assembly Hall manifest is not the expected review-ready v1 scene.");
+}
+var storyBeats = storyBuilderManifest.GetProperty("beats");
+if (storyBeats.GetArrayLength() != 9 ||
+    storyBeats[0].GetProperty("status").GetString() != "proposed" ||
+    storyBeats[1].GetProperty("status").GetString() != "proposed")
+{
+    throw new InvalidOperationException("The StoryBuilder Assembly Hall beat identities or review states changed unexpectedly.");
+}
+var sceneId = storyBuilderManifest.GetProperty("sceneId").GetString()
+    ?? throw new InvalidOperationException("StoryBuilder sceneId is missing.");
+var sceneRevisionId = storyBuilderManifest.GetProperty("sceneRevisionId").GetString()
+    ?? throw new InvalidOperationException("StoryBuilder sceneRevisionId is missing.");
+var thresholdBeatId = storyBeats[0].GetProperty("id").GetString()
+    ?? throw new InvalidOperationException("StoryBuilder threshold beat ID is missing.");
+var intakeBeatId = storyBeats[1].GetProperty("id").GetString()
+    ?? throw new InvalidOperationException("StoryBuilder intake beat ID is missing.");
 
 var outputPath = Path.GetFullPath(args.Length > 0 ? args[0] : "artifacts/assembly-hall.browser-submission.json");
 var outputDirectory = Path.GetDirectoryName(outputPath) ?? throw new InvalidOperationException("The output path must have a parent directory.");
@@ -114,8 +133,8 @@ var proof = new
         schema = "storybuilder.authored-scene-beat.v1",
         sceneId,
         sceneRevisionId,
-        status = "readyForReview",
-        beatStatus = "proposed",
+        status = storyBuilderManifest.GetProperty("status").GetString(),
+        beatStatus = storyBeats[0].GetProperty("status").GetString(),
         thresholdBeatId,
         intakeBeatId
     },
