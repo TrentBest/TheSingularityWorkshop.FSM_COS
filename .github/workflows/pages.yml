@@ -6,11 +6,14 @@ on:
     paths:
       - "docs/site/**"
       - "tests/Pages/**"
+      - "samples/AssemblyHallBrowserProof/**"
       - ".github/workflows/pages.yml"
   pull_request:
     branches: [development]
     paths:
       - "docs/site/**"
+      - "tests/Pages/**"
+      - "samples/AssemblyHallBrowserProof/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
     inputs:
@@ -41,6 +44,41 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
           ref: development
           path: _dependencies/MicroBundleDomain
+
+      - name: Check out Renderer development dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Renderer
+          ref: development
+          path: TheSingularityWorkshop.Renderer
+
+      - name: Check out Visualize development dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: development
+          path: TheSingularityWorkshop.Visualize
+
+      - name: Check out FSM_API development dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: FSM_API
+
+      - name: Check out ProtocolAi development dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: development
+          path: TheSingularityWorkshop.ProtocolAi
+
+      - name: Check out MicroBundleDomain source dependency
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: TheSingularityWorkshop.MicroBundleDomain
 
       - name: Install .NET 10
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
@@ -87,6 +125,20 @@ jobs:
       - name: Test FSM_COS
         run: dotnet test tests/FSM_COS.Tests/FSM_COS.Tests.csproj --configuration Release --no-build --verbosity normal -p:WorkshopEnableTypedProviderPreparation=true
 
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Build native Renderer to Visualize Assembly Hall frame
+        run: |
+          set -euo pipefail
+          dotnet build samples/AssemblyHallBrowserProof/AssemblyHallBrowserProof.csproj --configuration Release -p:BuildInParallel=false
+          mkdir -p docs/site/assembly-hall
+          dotnet run --no-build --project samples/AssemblyHallBrowserProof/AssemblyHallBrowserProof.csproj --configuration Release -- docs/site/assembly-hall/submission.json
+          cp TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs docs/site/assembly-hall/
+          cp TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-webgpu-backend.mjs docs/site/assembly-hall/
+
       - name: Verify static Pages entry point
         run: |
           test -s docs/site/index.html
@@ -97,6 +149,7 @@ jobs:
           grep -q 'not itself a runtime host' docs/site/index.html
           grep -q 'StoryBuilder' docs/site/index.html
           grep -q 'FSM_Execution' docs/site/index.html
+          grep -q 'assembly-hall/' docs/site/index.html
 
       - name: Verify captured Assembly Hall trace instrument
         run: |
@@ -108,7 +161,7 @@ jobs:
           node --check docs/site/composition-scenarios-ui.mjs
           node --check docs/site/shipyard-crane.mjs
           node --check docs/site/shipyard-crane-ui.mjs
-          node --test tests/Pages/assembly-trace-view.test.mjs tests/Pages/runtime-registry-model.test.mjs tests/Pages/composition-scenarios.test.mjs tests/Pages/shipyard-crane.test.mjs tests/Pages/assembly-hall-manifest.test.mjs
+          node --test tests/Pages/assembly-trace-view.test.mjs tests/Pages/runtime-registry-model.test.mjs tests/Pages/composition-scenarios.test.mjs tests/Pages/shipyard-crane.test.mjs tests/Pages/assembly-hall-manifest.test.mjs tests/Pages/assembly-hall-browser-proof.test.mjs
           grep -q 'CAPTURED .NET COMPOSITION' docs/site/index.html
           grep -q 'assembly-trace-ui.mjs' docs/site/index.html
           grep -q 'runtime-registry-ui.mjs' docs/site/index.html
@@ -123,6 +176,16 @@ jobs:
             echo "Literal escaped newline found between module script elements." >&2
             exit 1
           fi
+
+      - name: Install headless browser proof dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Verify Assembly Hall Renderer → Visualize browser pixels
+        env:
+          PLAYWRIGHT_MODULE_PATH: ${{ github.workspace }}/node_modules/playwright/index.mjs
+        run: node tests/Pages/assembly-hall-browser-smoke.mjs
 
       - name: Stamp Jazz Hands onto every published HTML page
         shell: bash
