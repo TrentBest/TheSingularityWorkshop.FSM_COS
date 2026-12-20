@@ -25,8 +25,8 @@ var view = new RenderView(
 
 var horizons = new[]
 {
-    new EventHorizon("Interactive", 12d, 60d),
-    new EventHorizon("Near", 20d, 30d),
+    new EventHorizon("Interactive", 6d, 60d),
+    new EventHorizon("Near", 12d, 30d),
     new EventHorizon("Distant", 100d, 10d),
     new EventHorizon("Semantic", 1_000d, 0.25d)
 };
@@ -38,9 +38,9 @@ var geometry = CreateBoxGeometry();
 
 var specs = new[]
 {
-    new EntitySpec(1001, 1, "threshold-left-pillar", new Vector3(-2.5f, 1.5f, -4f), new Vector3(0.55f, 3f, 0.65f), bronzeMaterialId, thresholdBeatId),
-    new EntitySpec(1002, 1, "threshold-right-pillar", new Vector3(2.5f, 1.5f, -4f), new Vector3(0.55f, 3f, 0.65f), bronzeMaterialId, thresholdBeatId),
-    new EntitySpec(1003, 1, "threshold-lintel", new Vector3(0f, 3.05f, -4f), new Vector3(5.55f, 0.62f, 0.65f), bronzeMaterialId, thresholdBeatId),
+    new EntitySpec(1001, 1, "threshold-left-pillar", new Vector3(-2.5f, 1.5f, 3f), new Vector3(0.55f, 3f, 0.65f), bronzeMaterialId, thresholdBeatId),
+    new EntitySpec(1002, 1, "threshold-right-pillar", new Vector3(2.5f, 1.5f, 3f), new Vector3(0.55f, 3f, 0.65f), bronzeMaterialId, thresholdBeatId),
+    new EntitySpec(1003, 1, "threshold-lintel", new Vector3(0f, 3.05f, 3f), new Vector3(5.55f, 0.62f, 0.65f), bronzeMaterialId, thresholdBeatId),
     new EntitySpec(2001, 1, "host-intake-dais", new Vector3(0f, 0.35f, -1.5f), new Vector3(2.8f, 0.7f, 1.6f), darkMaterialId, intakeBeatId),
     new EntitySpec(2002, 1, "host-intake-console", new Vector3(0f, 1.25f, -2.05f), new Vector3(1.85f, 1.1f, 0.28f), cyanMaterialId, intakeBeatId),
     new EntitySpec(2003, 1, "host-intake-core", new Vector3(0f, 1.02f, -1.25f), new Vector3(0.62f, 1.05f, 0.62f), bronzeMaterialId, intakeBeatId),
