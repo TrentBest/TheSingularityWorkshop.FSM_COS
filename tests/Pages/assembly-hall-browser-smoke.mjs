@@ -19,7 +19,8 @@ const mimeTypes = new Map([
 const server = createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-    const filePath = resolve(siteRoot, "." + pathname);
+    const requestedPath = resolve(siteRoot, "." + pathname);
+    const filePath = pathname.endsWith("/") ? resolve(requestedPath, "index.html") : requestedPath;
     if (filePath !== siteRoot && !filePath.startsWith(siteRoot + sep)) {
       response.writeHead(403).end("Forbidden");
       return;
