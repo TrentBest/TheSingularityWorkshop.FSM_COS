@@ -25,7 +25,7 @@ var view = new RenderView(
 
 var horizons = new[]
 {
-    new EventHorizon("Interactive", 8d, 60d),
+    new EventHorizon("Interactive", 12d, 60d),
     new EventHorizon("Near", 20d, 30d),
     new EventHorizon("Distant", 100d, 10d),
     new EventHorizon("Semantic", 1_000d, 0.25d)
