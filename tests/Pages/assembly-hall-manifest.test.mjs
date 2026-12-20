@@ -42,5 +42,5 @@ test("every proposed beat retains caption and accessibility text without inventi
 test("the authored proposal keeps the execution and registry truth boundaries explicit", () => {
   assert.match(manifest.beats[6].captureNote, /remains unimplemented/);
   assert.match(manifest.beats[7].captureNote, /selection metadata/);
-  assert.match(manifest.beats[7].captureNote, /does not unload or dispose/);
+  assert.match(manifest.beats[7].captureNote, /removal is not disposal/);
 });
