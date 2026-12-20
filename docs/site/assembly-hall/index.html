@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Assembly Hall · Threshold & Host Intake · The Singularity Workshop</title>
+<style>
+:root{color-scheme:dark;background:#0b111b;color:#edf4ff;font:16px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#263b55 0,#0b111b 58%);min-height:100vh}
+main{width:min(1180px,calc(100% - 32px));margin:auto;padding:30px 0 60px}
+.kicker{color:#e6c77f;font:800 .72rem ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,4rem);line-height:1.05;letter-spacing:-.04em;margin:.25em 0}
+p{color:#b5c4d7;max-width:78ch}
+a{color:#75e3ed}
+.surface{margin:24px 0;border:1px solid #48627d;border-radius:18px;padding:12px;background:#101c2b;box-shadow:0 25px 80px #0008}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#030811;border:1px solid #38516a;border-radius:10px}
+.status{margin:12px 0 2px;padding:12px 14px;background:#0a1420;border-left:3px solid #75e3ed;color:#bfe9ed;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.meta a{border:1px solid #48627d;border-radius:999px;padding:7px 12px;text-decoration:none}
+.boundary{border-left:3px solid #e6c77f;padding:10px 14px;background:#211f1a;color:#d6c8a7}
+small{color:#92a5ba}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">FSM_COS · Renderer → Visualize · browser WebGPU proof</p>
+<h1>The Assembly Hall<br>Threshold → Host Intake</h1>
+<p>This first bounded scene is built from the StoryBuilder Assembly Hall proposal and a source-owned Renderer scene snapshot. Renderer selects the observer-relative representation; Visualize validates the exported frame and submits it through its shared WebGPU backend. The image below is generated from that exact build-time frame—not a hand-drawn browser substitute.</p>
+<section class="surface" aria-label="Rendered Assembly Hall threshold and intake station">
+<canvas id="surface" width="1440" height="810" aria-label="WebGPU rendering of the Assembly Hall threshold and host intake station"></canvas>
+<div id="status" class="status" role="status" aria-live="polite">Preparing the Renderer frame and Visualize WebGPU backend…</div>
+</section>
+<div class="meta">
+<a href="./submission.json">Download exact Renderer → Visualize frame</a>
+<a href="./submission.proof.json">Inspect source and StoryBuilder provenance</a>
+<a href="./browser-evidence.json">Inspect browser pixel evidence</a>
+<a href="../index.html">Return to FSM_COS Assembly Hall portal</a>
+</div>
+<p class="boundary"><strong>Scope boundary:</strong> this is a fixed exported observer view of the threshold and one nearby station. It proves the native Renderer frame → Visualize exporter → shared Visualize WebGPU backend → browser pixels path. WASD/mouse locomotion, live repeated frames, semantic station interaction, and the typed FSM_COS → FSM_Execution adapter remain separate work; no live bundle execution is implied.</p>
+<small>WebGPU device and canvas lifecycle belong to this Pages host. Scene/frame manifestation and GPU resource management belong to Visualize.</small>
+</main>
+<script type="module">
+import { parseVisualizerBrowserSubmission } from "./browser-submission.mjs";
+import { createVisualizerWebGpuBackend } from "./browser-webgpu-backend.mjs";
+
+const canvas = document.querySelector("#surface");
+const status = document.querySelector("#status");
+let device = null;
+let context = null;
+let backend = null;
+let disposed = false;
+let resizeObserver = null;
+
+function report(message) { status.textContent = message; }
+
+function resizeSurface() {
+  if (!context || !device || disposed) return;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+  const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+  if (canvas.width === width && canvas.height === height) return;
+  canvas.width = width;
+  canvas.height = height;
+  context.configure({ device, format: navigator.gpu.getPreferredCanvasFormat(), alphaMode: "opaque" });
+}
+
+async function initializeHost() {
+  if (backend) return;
+  if (!navigator.gpu) throw new Error("WebGPU is unavailable. Open this Pages experience in a WebGPU-capable browser.");
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) throw new Error("No WebGPU adapter is available.");
+  device = await adapter.requestDevice();
+  context = canvas.getContext("webgpu");
+  if (!context) throw new Error("The host could not acquire a WebGPU canvas context.");
+  const format = navigator.gpu.getPreferredCanvasFormat();
+  context.configure({ device, format, alphaMode: "opaque" });
+  backend = createVisualizerWebGpuBackend({ device, context, format });
+  resizeObserver = new ResizeObserver(resizeSurface);
+  resizeObserver.observe(canvas);
+  device.lost.then(info => {
+    backend?.dispose();
+    backend = null;
+    report("WebGPU device lost: " + info.message + ". Reload to create a new host device.");
+  });
+}
+
+async function renderAssemblyHall() {
+  try {
+    const response = await fetch("./submission.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("The generated Renderer submission could not be loaded (HTTP " + response.status + ").");
+    const submission = parseVisualizerBrowserSubmission(await response.text());
+    await initializeHost();
+    resizeSurface();
+    const result = backend.render(submission);
+    const details = result.draws.map(draw =>
+      "#" + draw.commandIndex + " entity/part " + draw.entityId + "/" + draw.partId +
+      " · " + draw.representation + " · geometry " + draw.geometryId + "@" + draw.geometryRevision
+    ).join("\n");
+    report("SUBMITTED\n" +
+      "source: " + result.sourceId + " @ revision " + result.sourceRevision + "\n" +
+      "source revision identity: 10000000-0000-4000-8000-000000000003\n" +
+      "ordered draw calls: " + result.drawCalls + "\n" +
+      "total indices: " + result.indexCount + "\n" +
+      "geometry uploads this frame: " + result.geometryUploadCount + "\n" +
+      details);
+  } catch (error) {
+    report("RENDER FAILED: " + (error?.stack ?? error?.message ?? String(error)) +
+      "\nThe static FSM_COS portal remains available at ../index.html.");
+  }
+}
+
+function disposeHost() {
+  if (disposed) return;
+  disposed = true;
+  resizeObserver?.disconnect();
+  backend?.dispose();
+  backend = null;
+  context?.unconfigure();
+  context = null;
+  device?.destroy();
+  device = null;
+}
+window.addEventListener("pagehide", disposeHost, { once: true });
+await renderAssemblyHall();
+</script>
+</body>
+</html>
