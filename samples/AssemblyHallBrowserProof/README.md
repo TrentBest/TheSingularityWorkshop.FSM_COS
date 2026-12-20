@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
 # Assembly Hall browser frame proof
 
 This sample builds the first bounded Assembly Hall scene slice: the StoryBuilder-authored threshold and Host Intake station. At build time, the C# proof reads the checked-in StoryBuilder JSON and takes its scene/revision/beat identities from that file; it does not maintain a parallel set of narrative IDs.
@@ -31,6 +33,15 @@ dotnet run --no-build --project samples/AssemblyHallBrowserProof/AssemblyHallBro
 
 The output is a CPU-side, validated frame envelope. Browser pixels are proven separately by the Pages Playwright/SwiftShader smoke, which consumes the exact generated envelope through Visualize's WebGPU backend.
 
+## Host and observer follow-on
+
+The strongest existing first-person observer reference is Visualize's [Starbase 01 WebGPU runner](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/Starbase01/WebGpuRunner). It accepts a host-supplied pose, projection, and viewport and demonstrates a bounded camera walkabout. Its own documentation explicitly excludes Physics locomotion/collision and a live Renderer-selected frame; it is a provider sample, not a reusable cross-host controller.
+
+FSM_UserIO's [first-person consumer issue #15](https://github.com/TrentBest/FSM_UserIO/issues/15) now records a host-owned input-lease lifecycle fixture for key-up, touch cancellation, focus loss, stale-lease rejection, and no movement after source release. Browser/device acquisition, camera/player state, and collision remain host responsibilities. [Bunnies #8](https://github.com/TrentBest/SingularityBunnies/issues/8) tracks the native Renderer + Visualize migration and explicitly rejects its legacy Three.js exhibit as production architecture.
+
 ## Explicit maturity boundary
 
-This first slice is a fixed exported observer view of the threshold and one nearby station. It is not yet an FPS locomotion host, live repeated-frame stream, semantic station interaction loop, or typed `RuntimeAssembly` → FSM_Execution adapter. It does not claim that a MicroBundle executes in the browser. Keep those capabilities in their owning host/provider integration work.
+This first slice is a fixed exported observer view of the threshold and one nearby station. It is not yet an FPS locomotion host, live repeated-frame stream, semantic station interaction loop, or typed `RuntimeAssembly` → FSM_Execution adapter. It does not claim that a MicroBundle executes in the browser. The next Assembly Hall increment depends on the reusable host-controlled observer/input lifecycle and Visualize's provider-owned repeated-frame handoff; FSM_COS will consume those contracts rather than fork camera control or a browser renderer.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
