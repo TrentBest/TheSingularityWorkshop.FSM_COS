@@ -112,7 +112,9 @@ public sealed class PlatformMicroBundleDomainBindingSet
 
     /// <summary>Gets all validated bindings in deterministic ontology order.</summary>
     public IReadOnlyCollection<PlatformMicroBundleDomainBinding> Bindings =>
-        Array.AsReadOnly(_byOntology.Values.ToArray());
+        Array.AsReadOnly(_byOntology.OrderBy(pair => pair.Key, StringComparer.Ordinal)
+            .Select(pair => pair.Value)
+            .ToArray());
 
     /// <summary>Attempts to find a binding by its canonical ontology identity.</summary>
     /// <param name="canonicalOntology">The canonical ontology identity.</param>
