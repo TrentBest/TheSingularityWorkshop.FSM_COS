@@ -206,6 +206,22 @@ public sealed class PortableMicroBundleBindingTests
         Assert.Equal(0, root.LoadCalls);
     }
 
+    [Fact]
+    public void Binding_set_exposes_bindings_in_ordinal_ontology_order_independent_of_input_order()
+    {
+        var zeta = new TestPortableBundle(1, "workshop:capability/zeta", "1.0.0");
+        var alpha = new TestPortableBundle(2, "workshop:capability/alpha", "1.0.0");
+        var bindings = new PlatformMicroBundleDomainBindingSet(
+        [
+            Binding(zeta, 10),
+            Binding(alpha, 20)
+        ]);
+
+        Assert.Equal(
+            new[] { "workshop:capability/alpha", "workshop:capability/zeta" },
+            bindings.Bindings.Select(binding => binding.CanonicalOntology));
+    }
+
     private static PlatformMicroBundleDomainBinding Binding(TestPortableBundle bundle, ulong slot) =>
         new(
             bundle.PortableIdentity.Ontology,
